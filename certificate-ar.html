@@ -2,45 +2,203 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>الشهادة | Cyberixa</title>
+
+  <!-- Favicon -->
   <link rel="icon" href="images/wlogo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/wlogo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/wlogo.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/wlogo.png">
+
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <style>
     @page { size: A4 landscape; margin: 0; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Alexandria', sans-serif; background: #eef2f7; padding: 20px; }
-    .certificate {
-      width: 297mm; height: 210mm; margin: auto; background: white; position: relative;
-      border: 12px solid #004e92; padding: 20mm; display: flex; flex-direction: column;
-      justify-content: center; align-items: center; text-align: center;
-      background-image: radial-gradient(circle at top left, rgba(0,198,255,0.08), transparent 60%),
-                        radial-gradient(circle at bottom right, rgba(0,78,146,0.08), transparent 60%);
+    body {
+      margin: 0;
+      font-family: 'Alexandria', sans-serif;
+      background: #eef2f7;
+      padding: 20px;
     }
-    .certificate::before {
-      content: ''; position: absolute; inset: 8mm; border: 2px solid #00c6ff; pointer-events: none;
+
+    .actions {
+      text-align: center;
+      margin: 20px auto;
     }
-    .logo { height: 70px; margin-bottom: 15px; }
-    h1 { font-family: 'Orbitron', sans-serif; color: #004e92; font-size: 2.2rem; margin: 0 0 10px; }
-    .subtitle { color: #666; font-size: 1rem; margin-bottom: 25px; }
-    .name { font-size: 2.4rem; font-weight: 700; color: #1a1a1a; margin: 10px 0 20px; border-bottom: 2px solid #00c6ff; padding-bottom: 10px; min-width: 60%; }
-    .course { font-size: 1.4rem; color: #004e92; font-weight: 600; margin: 10px 0; }
-    .date { color: #777; margin-top: 25px; font-size: 0.95rem; }
-    .signatures { display: flex; justify-content: space-between; width: 80%; margin-top: 50px; }
-    .sig { text-align: center; font-size: 0.9rem; color: #444; }
-    .sig-line { width: 200px; border-top: 1px solid #333; margin-bottom: 6px; }
-    .actions { text-align: center; margin: 20px auto; }
-    .btn { padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem; background: #004e92; color: white; margin: 0 5px; font-family: inherit; }
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      background: #004e92;
+      color: white;
+      margin: 0 5px;
+      font-family: inherit;
+    }
     .btn:hover { background: #00c6ff; }
-    .error { color: #e74c3c; text-align: center; font-size: 1.2rem; }
+    .btn-secondary { background: #333; }
+    .btn-secondary:hover { background: #555; }
+
+    .error {
+      color: #e74c3c;
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 50px;
+    }
+
+    /* Certificate Container */
+    .certificate {
+      width: 297mm;
+      height: 210mm;
+      margin: auto;
+      background: white;
+      position: relative;
+      border: 12px solid #004e92;
+      padding: 18mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background-image:
+        radial-gradient(circle at top left, rgba(0,198,255,0.08), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(0,78,146,0.08), transparent 60%);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .certificate::before {
+      content: '';
+      position: absolute;
+      inset: 7mm;
+      border: 2px solid #00c6ff;
+      pointer-events: none;
+    }
+
+    .certificate-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .logo {
+      height: 70px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      color: #004e92;
+      font-size: 2.1rem;
+      margin: 0 0 6px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .name {
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin: 6px 0 18px;
+      border-bottom: 2px solid #00c6ff;
+      padding-bottom: 8px;
+      min-width: 60%;
+    }
+
+    .course {
+      font-size: 1.35rem;
+      color: #004e92;
+      font-weight: 600;
+      margin: 6px 0;
+    }
+
+    .certificate-body {
+      z-index: 1;
+    }
+
+    .certificate-footer {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 20px;
+      z-index: 1;
+    }
+
+    .signatures {
+      display: flex;
+      gap: 40px;
+      align-items: flex-end;
+    }
+
+    .sig {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .sig-line {
+      width: 180px;
+      border-top: 1px solid #333;
+      margin-bottom: 6px;
+    }
+
+    /* QR Block */
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #qrcode {
+      width: 110px;
+      height: 110px;
+      padding: 4px;
+      background: white;
+      border: 2px solid #004e92;
+      border-radius: 6px;
+    }
+
+    .qr-label {
+      font-size: 0.7rem;
+      color: #666;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .meta {
+      font-size: 0.8rem;
+      color: #777;
+      margin-top: 6px;
+    }
+
     @media print {
       body { background: white; padding: 0; }
       .actions { display: none; }
-      .certificate { box-shadow: none; margin: 0; width: 100vw; height: 100vh; }
+      .certificate {
+        box-shadow: none;
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+      }
     }
   </style>
 </head>
 <body>
+
   <div id="root"></div>
+
   <script>
     const API_ENDPOINT = '/api/verify';
     const params = new URLSearchParams(location.search);
@@ -54,7 +212,7 @@
     }
 
     async function loadCertificate(certId) {
-      root.innerHTML = '<p style="text-align:center;">جارٍ تحميل الشهادة...</p>';
+      root.innerHTML = '<p style="text-align:center; margin-top:40px;">جارٍ تحميل الشهادة...</p>';
       try {
         const res = await fetch(`${API_ENDPOINT}?id=${encodeURIComponent(certId)}`);
         const data = await res.json();
@@ -68,22 +226,54 @@
         root.innerHTML = `
           <div class="actions">
             <button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-            <button class="btn" onclick="window.close()">إغلاق</button>
+            <button class="btn btn-secondary" onclick="window.close()">إغلاق</button>
           </div>
+
           <div class="certificate">
-            <img class="logo" src="images/logo.png" onerror="this.style.display='none'">
-            <h1>شهادة إتمام</h1>
-            <div class="subtitle">تشهد الشركة بأن</div>
-            <div class="name">${escapeHtml(data.name)}</div>
-            <div class="subtitle">قد أتم بنجاح الدورة</div>
-            <div class="course">${escapeHtml(data.course)}</div>
-            <div class="date">تاريخ الإصدار: ${escapeHtml(dateStr)} | رقم الشهادة: ${escapeHtml(certId)}</div>
-            <div class="signatures">
-              <div class="sig"><div class="sig-line"></div>Cyberixa</div>
-              <div class="sig"><div class="sig-line"></div>التوقيع المعتمد</div>
+            <div class="certificate-header">
+              <img class="logo" src="images/logo.png" onerror="this.style.display='none'">
+              <h1>شهادة إتمام</h1>
+            </div>
+
+            <div class="certificate-body">
+              <div class="subtitle">تشهد الشركة بأن</div>
+              <div class="name">${escapeHtml(data.name)}</div>
+              <div class="subtitle">قد أتم بنجاح الدورة</div>
+              <div class="course">${escapeHtml(data.course)}</div>
+            </div>
+
+            <div class="certificate-footer">
+              <div class="signatures">
+                <div class="sig">
+                  <div class="sig-line"></div>
+                  Cyberixa
+                </div>
+                <div class="sig">
+                  <div class="sig-line"></div>
+                  التوقيع المعتمد
+                </div>
+              </div>
+
+              <div class="qr-block">
+                <div id="qrcode"></div>
+                <div class="qr-label">امسح للتحقق</div>
+                <div class="meta">الرقم: ${escapeHtml(certId)} | ${escapeHtml(dateStr)}</div>
+              </div>
             </div>
           </div>
         `;
+
+        // Generate QR code pointing to Arabic verify page
+        const verifyUrl = `https://cyberixa.vercel.app/verify-ar.html?id=${encodeURIComponent(certId)}`;
+        new QRCode(document.getElementById("qrcode"), {
+          text: verifyUrl,
+          width: 110,
+          height: 110,
+          colorDark: "#004e92",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.H
+        });
+
       } catch (e) {
         root.innerHTML = '<p class="error">خطأ في الاتصال.</p>';
       }
@@ -91,7 +281,11 @@
 
     function escapeHtml(s) {
       return String(s || '').replace(/[&<>"']/g, c => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
       }[c]));
     }
   </script>
