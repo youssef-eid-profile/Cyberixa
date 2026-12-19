@@ -57,12 +57,12 @@
             color: white;
         }
 
-        .logo { margin-bottom: 20px; }
-        .logo img { height: 50px; }
+        .logo { margin-bottom: 25px; }
+        .logo img { height: 75px; } /* Increased logo size */
         .logo-fallback {
             display: none;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             font-weight: 700;
             color: var(--primary-color);
         }
@@ -83,9 +83,9 @@
         .date { font-size: 0.9rem; color: #999; }
         .hidden { display: none; }
         
-        /* Fixed Button Styling */
+        /* Button Styling */
         .btn-action {
-            display: flex; /* Flex ensures content is centered perfectly */
+            display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
@@ -101,11 +101,20 @@
             border: none;
             cursor: pointer;
             font-family: inherit;
+            font-size: 1rem;
         }
         .btn-action:hover { background-color: var(--secondary-color); }
         .btn-secondary { background-color: #333; }
         .btn-secondary:hover { background-color: #555; }
+        .btn-upload { background-color: #007bff; }
+        .btn-upload:hover { background-color: #0056b3; }
         .btn-danger { background-color: var(--error); }
+        .btn-danger:hover { background-color: #c0392b; }
+
+        /* Hidden file input */
+        #qr-file-input {
+            display: none;
+        }
 
         .report-link {
             display: inline-block;
@@ -173,9 +182,8 @@
         </div>
 
         <div id="no-input" class="hidden">
-            <i class="fas fa-certificate" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px;"></i>
             <h1>Verify Certificate</h1>
-            <p>Enter the ID below or scan the QR code.</p>
+            <p>Enter the ID below, scan the QR code, or upload a QR image.</p>
             
             <div class="input-group">
                 <input type="text" id="input-cert-id" class="input-field" placeholder="e.g., CYB-2026-0985">
@@ -184,6 +192,12 @@
                 </button>
                 <button onclick="startScanner()" class="btn-action btn-secondary">
                     <i class="fas fa-qrcode"></i> Scan QR Code
+                </button>
+                
+                <!-- Upload from Gallery Button -->
+                <input type="file" id="qr-file-input" accept="image/*" onchange="handleFileUpload(event)">
+                <button onclick="document.getElementById('qr-file-input').click()" class="btn-action btn-upload">
+                    <i class="fas fa-image"></i> Upload QR Image
                 </button>
             </div>
         </div>
@@ -249,6 +263,38 @@
             if (html5QrCode && html5QrCode.isScanning) {
                 html5QrCode.stop().then(() => { scannerEl.classList.add('hidden'); noInputEl.classList.remove('hidden'); });
             } else { scannerEl.classList.add('hidden'); noInputEl.classList.remove('hidden'); }
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Show loading while scanning image
+            noInputEl.classList.add('hidden');
+            loadingEl.style.display = 'block';
+            document.querySelector('#loading p').innerText = "Scanning image...";
+
+            // Create temporary reader for file scanning
+            const fileScanner = new Html5Qrcode("reader");
+            fileScanner.scanFile(file, true)
+                .then(decodedText => {
+                    loadingEl.style.display = 'none';
+                    document.querySelector('#loading p').innerText = "Verifying Certificate...";
+                    let idToVerify = decodedText;
+                    if (decodedText.includes("id=")) {
+                        try { idToVerify = new URL(decodedText).searchParams.get("id"); } catch (e) {}
+                    }
+                    window.history.replaceState({}, '', `verify.html?id=${idToVerify}`);
+                    verifyCertificate(idToVerify);
+                })
+                .catch(err => {
+                    loadingEl.style.display = 'none';
+                    noInputEl.classList.remove('hidden');
+                    alert("Could not detect a QR code in the uploaded image. Please try a clearer image.");
+                });
+
+            // Reset file input so user can upload same file again if needed
+            event.target.value = '';
         }
 
         function onScanSuccess(decodedText) {

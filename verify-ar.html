@@ -57,12 +57,12 @@
             color: white;
         }
 
-        .logo { margin-bottom: 20px; }
-        .logo img { height: 50px; }
+        .logo { margin-bottom: 25px; }
+        .logo img { height: 75px; } /* Increased logo size */
         .logo-fallback {
             display: none;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.8rem;
+            font-size: 2.2rem;
             font-weight: 700;
             color: var(--primary-color);
         }
@@ -83,7 +83,7 @@
         .date { font-size: 0.9rem; color: #999; }
         .hidden { display: none; }
         
-        /* Fixed Button Styling */
+        /* Button Styling */
         .btn-action {
             display: flex;
             align-items: center;
@@ -101,11 +101,20 @@
             border: none;
             cursor: pointer;
             font-family: inherit;
+            font-size: 1rem;
         }
         .btn-action:hover { background-color: var(--secondary-color); }
         .btn-secondary { background-color: #333; }
         .btn-secondary:hover { background-color: #555; }
+        .btn-upload { background-color: #007bff; }
+        .btn-upload:hover { background-color: #0056b3; }
         .btn-danger { background-color: var(--error); }
+        .btn-danger:hover { background-color: #c0392b; }
+
+        /* Hidden file input */
+        #qr-file-input {
+            display: none;
+        }
 
         .report-link {
             display: inline-block;
@@ -146,7 +155,7 @@
 
         <div id="loading">
             <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color);"></i>
-            <p>جارٍ التحقق من الشهادة...</p>
+            <p id="loading-text">جارٍ التحقق من الشهادة...</p>
         </div>
 
         <div id="valid-cert" class="hidden">
@@ -170,9 +179,8 @@
         </div>
 
         <div id="no-input" class="hidden">
-            <i class="fas fa-certificate" style="font-size: 4rem; color: var(--primary-color); margin-bottom: 20px;"></i>
             <h1>التحقق من الشهادة</h1>
-            <p>أدخل الرقم التعريفي أدناه أو قم بمسح رمز QR.</p>
+            <p>أدخل الرقم التعريفي أدناه، أو امسح رمز QR، أو ارفع صورة لرمز QR.</p>
             
             <div class="input-group">
                 <input type="text" id="input-cert-id" class="input-field" placeholder="مثال: CYB-2026-0985">
@@ -181,6 +189,12 @@
                 </button>
                 <button onclick="startScanner()" class="btn-action btn-secondary">
                     <i class="fas fa-qrcode"></i> مسح رمز QR
+                </button>
+                
+                <!-- Upload from Gallery Button -->
+                <input type="file" id="qr-file-input" accept="image/*" onchange="handleFileUpload(event)">
+                <button onclick="document.getElementById('qr-file-input').click()" class="btn-action btn-upload">
+                    <i class="fas fa-image"></i> رفع صورة رمز QR
                 </button>
             </div>
         </div>
@@ -204,6 +218,7 @@
         const urlId = params.get('id'); 
 
         const loadingEl = document.getElementById('loading');
+        const loadingText = document.getElementById('loading-text');
         const validEl = document.getElementById('valid-cert');
         const invalidEl = document.getElementById('invalid-cert');
         const noInputEl = document.getElementById('no-input');
@@ -226,6 +241,7 @@
             window.history.replaceState({}, '', `verify-ar.html?id=${inputId}`);
             noInputEl.classList.add('hidden');
             loadingEl.style.display = 'block';
+            loadingText.innerText = "جارٍ التحقق من الشهادة...";
             verifyCertificate(inputId);
         }
 
@@ -248,6 +264,36 @@
             } else { scannerEl.classList.add('hidden'); noInputEl.classList.remove('hidden'); }
         }
 
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            noInputEl.classList.add('hidden');
+            loadingEl.style.display = 'block';
+            loadingText.innerText = "جارٍ مسح الصورة...";
+
+            const fileScanner = new Html5Qrcode("reader");
+            fileScanner.scanFile(file, true)
+                .then(decodedText => {
+                    loadingEl.style.display = 'block';
+                    loadingText.innerText = "جارٍ التحقق من الشهادة...";
+                    let idToVerify = decodedText;
+                    if (decodedText.includes("id=")) {
+                        try { idToVerify = new URL(decodedText).searchParams.get("id"); } catch (e) {}
+                    }
+                    window.history.replaceState({}, '', `verify-ar.html?id=${idToVerify}`);
+                    verifyCertificate(idToVerify);
+                })
+                .catch(err => {
+                    loadingEl.style.display = 'none';
+                    noInputEl.classList.remove('hidden');
+                    loadingText.innerText = "جارٍ التحقق من الشهادة...";
+                    alert("تعذر اكتشاف رمز QR في الصورة المرفوعة. يرجى تجربة صورة أوضح.");
+                });
+
+            event.target.value = '';
+        }
+
         function onScanSuccess(decodedText) {
             html5QrCode.stop().then(() => {
                 scannerEl.classList.add('hidden');
@@ -256,6 +302,7 @@
                     try { idToVerify = new URL(decodedText).searchParams.get("id"); } catch (e) {}
                 }
                 loadingEl.style.display = 'block';
+                loadingText.innerText = "جارٍ التحقق من الشهادة...";
                 window.history.replaceState({}, '', `verify-ar.html?id=${idToVerify}`);
                 verifyCertificate(idToVerify);
             });
