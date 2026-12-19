@@ -1,8 +1,8 @@
 {
-  "name": "Cyberixa",
+  "name": "cyberixa",
   "version": "1.0.0",
-  "type": "module",
+  "private": true,
   "dependencies": {
-    "@upstash/redis": "^1.28.4"
+    "@libsql/client": "^0.14.0"
   }
 }

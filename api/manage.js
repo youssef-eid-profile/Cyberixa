@@ -1,82 +1,71 @@
-// api/manage.js
-import { Redis } from '@upstash/redis';
+import { createClient } from '@libsql/client';
 
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN,
+const db = createClient({
+  url: process.env.TURSO_DATABASE_URL,
+  authToken: process.env.TURSO_AUTH_TOKEN,
 });
 
 export default async function handler(req, res) {
-    // 1. Security Check
-    const authHeader = req.headers.authorization;
-    const secret = process.env.ADMIN_SECRET;
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
 
-    if (!secret) {
-        return res.status(500).json({ error: "Server config error." });
+  if (req.method === 'OPTIONS') return res.status(200).end();
+
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.replace('Bearer ', '');
+  const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+
+  if (!ADMIN_PASSWORD || token !== ADMIN_PASSWORD) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  try {
+    await db.execute(`
+      CREATE TABLE IF NOT EXISTS certificates (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        course TEXT NOT NULL,
+        date TEXT
+      )
+    `);
+
+    if (req.method === 'GET') {
+      const result = await db.execute(
+        'SELECT id, name, course, date FROM certificates ORDER BY date DESC'
+      );
+      return res.status(200).json(result.rows);
     }
-    if (!authHeader || authHeader !== `Bearer ${secret}`) {
-        return res.status(401).json({ error: 'Unauthorized' });
+
+    if (req.method === 'POST') {
+      const { id, name, course, date } = req.body || {};
+      if (!id || !name || !course) {
+        return res.status(400).json({ error: 'Missing required fields' });
+      }
+
+      await db.execute({
+        sql: 'INSERT INTO certificates (id, name, course, date) VALUES (?, ?, ?, ?)',
+        args: [id, name, course, date || ''],
+      });
+
+      return res.status(201).json({ success: true });
     }
 
-    try {
-        if (req.method === 'GET') {
-            // LIST CERTIFICATES
-            const [cursor, keys] = await redis.scan(0, { match: 'cert:*', count: 100 });
-            const certificates = [];
+    if (req.method === 'DELETE') {
+      const { id } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'Missing certificate ID' });
 
-            for (const key of keys) {
-                const data = await redis.get(key);
-                if (data) {
-                    // Calculate link if it's missing in old records
-                    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://your-site.vercel.app';
-                    const link = data.link || `${baseUrl}/verify.html?id=${key.replace('cert:', '')}`;
-                    
-                    certificates.push({ 
-                        id: key.replace('cert:', ''), 
-                        link: link, // Add link to response
-                        ...data 
-                    });
-                }
-            }
-            return res.status(200).json(certificates);
+      await db.execute({
+        sql: 'DELETE FROM certificates WHERE id = ?',
+        args: [id],
+      });
 
-        } else if (req.method === 'POST') {
-            // ADD CERTIFICATE
-            const { id, name, course, date } = req.body;
-
-            if (!id || !name || !course) {
-                return res.status(400).json({ error: 'Missing fields' });
-            }
-
-            // Generate the Link automatically
-            const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://your-site.vercel.app';
-            const link = `${baseUrl}/verify.html?id=${id}`;
-
-            const key = `cert:${id}`;
-            const value = { 
-                name, 
-                course, 
-                date: date || new Date().toISOString().split('T')[0],
-                link // Save link in DB
-            };
-
-            await redis.set(key, JSON.stringify(value));
-            return res.status(200).json({ success: true, link: link });
-
-        } else if (req.method === 'DELETE') {
-            // DELETE CERTIFICATE
-            const { id } = req.body;
-            if (!id) return res.status(400).json({ error: 'ID required' });
-
-            await redis.del(`cert:${id}`);
-            return res.status(200).json({ success: true });
-        }
-
-        res.setHeader('Allow', ['GET', 'POST', 'DELETE']);
-        return res.status(405).end(`Method ${req.method} Not Allowed`);
-
-    } catch (error) {
-        console.error(error);
-        return res.status(500).json({ error: 'Internal Server Error' });
+      return res.status(200).json({ success: true });
     }
+
+    return res.status(405).json({ error: 'Method not allowed' });
+  } catch (err) {
+    console.error('Manage error:', err);
+    return res.status(500).json({ error: 'Database error' });
+  }
 }
