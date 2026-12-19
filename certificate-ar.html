@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الشهادة | Cyberixa</title>
+  <link rel="icon" href="images/wlogo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Alexandria', sans-serif; background: #eef2f7; padding: 20px; }
+    .certificate {
+      width: 297mm; height: 210mm; margin: auto; background: white; position: relative;
+      border: 12px solid #004e92; padding: 20mm; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      background-image: radial-gradient(circle at top left, rgba(0,198,255,0.08), transparent 60%),
+                        radial-gradient(circle at bottom right, rgba(0,78,146,0.08), transparent 60%);
+    }
+    .certificate::before {
+      content: ''; position: absolute; inset: 8mm; border: 2px solid #00c6ff; pointer-events: none;
+    }
+    .logo { height: 70px; margin-bottom: 15px; }
+    h1 { font-family: 'Orbitron', sans-serif; color: #004e92; font-size: 2.2rem; margin: 0 0 10px; }
+    .subtitle { color: #666; font-size: 1rem; margin-bottom: 25px; }
+    .name { font-size: 2.4rem; font-weight: 700; color: #1a1a1a; margin: 10px 0 20px; border-bottom: 2px solid #00c6ff; padding-bottom: 10px; min-width: 60%; }
+    .course { font-size: 1.4rem; color: #004e92; font-weight: 600; margin: 10px 0; }
+    .date { color: #777; margin-top: 25px; font-size: 0.95rem; }
+    .signatures { display: flex; justify-content: space-between; width: 80%; margin-top: 50px; }
+    .sig { text-align: center; font-size: 0.9rem; color: #444; }
+    .sig-line { width: 200px; border-top: 1px solid #333; margin-bottom: 6px; }
+    .actions { text-align: center; margin: 20px auto; }
+    .btn { padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem; background: #004e92; color: white; margin: 0 5px; font-family: inherit; }
+    .btn:hover { background: #00c6ff; }
+    .error { color: #e74c3c; text-align: center; font-size: 1.2rem; }
+    @media print {
+      body { background: white; padding: 0; }
+      .actions { display: none; }
+      .certificate { box-shadow: none; margin: 0; width: 100vw; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    const API_ENDPOINT = '/api/verify';
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const root = document.getElementById('root');
+
+    if (!id) {
+      root.innerHTML = '<p class="error">لم يتم توفير رقم الشهادة.</p>';
+    } else {
+      loadCertificate(id);
+    }
+
+    async function loadCertificate(certId) {
+      root.innerHTML = '<p style="text-align:center;">جارٍ تحميل الشهادة...</p>';
+      try {
+        const res = await fetch(`${API_ENDPOINT}?id=${encodeURIComponent(certId)}`);
+        const data = await res.json();
+        if (!res.ok || !data.valid) {
+          root.innerHTML = '<p class="error">الشهادة غير موجودة أو غير صالحة.</p>';
+          return;
+        }
+
+        const dateStr = data.date || new Date().toISOString().slice(0, 10);
+
+        root.innerHTML = `
+          <div class="actions">
+            <button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+            <button class="btn" onclick="window.close()">إغلاق</button>
+          </div>
+          <div class="certificate">
+            <img class="logo" src="images/logo.png" onerror="this.style.display='none'">
+            <h1>شهادة إتمام</h1>
+            <div class="subtitle">تشهد الشركة بأن</div>
+            <div class="name">${escapeHtml(data.name)}</div>
+            <div class="subtitle">قد أتم بنجاح الدورة</div>
+            <div class="course">${escapeHtml(data.course)}</div>
+            <div class="date">تاريخ الإصدار: ${escapeHtml(dateStr)} | رقم الشهادة: ${escapeHtml(certId)}</div>
+            <div class="signatures">
+              <div class="sig"><div class="sig-line"></div>Cyberixa</div>
+              <div class="sig"><div class="sig-line"></div>التوقيع المعتمد</div>
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        root.innerHTML = '<p class="error">خطأ في الاتصال.</p>';
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+  </script>
+</body>
+</html>

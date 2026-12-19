@@ -154,6 +154,16 @@
                 <input type="date" id="newDate">
             </div>
             <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> إضافة شهادة</button>
+
+            <!-- Bulk CSV Upload -->
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
+                <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> رفع شهادات متعدد (CSV)</h4>
+                <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;">
+                    أعمدة الملف: <code>id,name,course,date</code> (صف العناوين اختياري)
+                </p>
+                <input type="file" id="csvFileInput" accept=".csv,text/csv" style="margin-bottom: 10px;">
+                <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> رفع الملف</button>
+            </div>
         </div>
 
         <!-- Table List -->
@@ -166,7 +176,7 @@
                     <th>الدورة</th>
                     <th>التاريخ</th>
                     <th style="width: 200px;">رابط التحقق</th>
-                    <th style="width: 100px;">خيارات</th>
+                    <th style="width: 140px;">خيارات</th>
                 </tr>
             </thead>
             <tbody></tbody>
@@ -245,19 +255,25 @@
 
             data.forEach(cert => {
                 const tr = document.createElement('tr');
-                const link = cert.link || `${window.location.origin}/verify.html?id=${cert.id}`;
+                const link = cert.link || `${window.location.origin}/verify-ar.html?id=${cert.id}`;
+                const certUrl = `certificate-ar.html?id=${encodeURIComponent(cert.id)}`;
                 tr.innerHTML = `
                     <td><strong>${cert.id}</strong></td>
                     <td>${cert.name}</td>
                     <td>${cert.course}</td>
-                    <td>${cert.date}</td>
+                    <td>${cert.date || ''}</td>
                     <td>
                         <div style="display:flex; gap:5px; align-items:center;">
                             <input type="text" value="${link}" readonly style="font-size:0.7rem; padding:4px; width:100%; border:1px solid #eee; background:#f9f9f9; direction: ltr; text-align: right;">
-                            <button onclick="copyLink('${link}')" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem;"><i class="fas fa-copy"></i></button>
+                            <button onclick="copyLink('${link}')" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem;" title="نسخ الرابط"><i class="fas fa-copy"></i></button>
                         </div>
                     </td>
-                    <td><button onclick="deleteCert('${cert.id}')" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;"><i class="fas fa-trash"></i></button></td>
+                    <td>
+                        <div style="display:flex; gap:5px; align-items:center;">
+                            <button onclick="window.open('${certUrl}', '_blank')" class="btn btn-success" style="padding:5px 8px; font-size:0.8rem;" title="طباعة / PDF"><i class="fas fa-print"></i></button>
+                            <button onclick="deleteCert('${cert.id}')" class="btn btn-danger" style="padding:5px 8px; font-size:0.8rem;" title="حذف"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -298,6 +314,56 @@
 
         function copyLink(text) {
             navigator.clipboard.writeText(text).then(() => alert("تم نسخ الرابط!"), () => prompt("انسخ هذا الرابط:", text));
+        }
+
+        // --- BULK CSV UPLOAD ---
+        async function uploadCSV() {
+            const fileInput = document.getElementById('csvFileInput');
+            const file = fileInput.files[0];
+            if (!file) return alert('يرجى اختيار ملف CSV');
+
+            const text = await file.text();
+            const rows = text.split(/\r?\n/).filter(r => r.trim() !== '');
+            if (rows.length === 0) return alert('الملف فارغ');
+
+            const first = rows[0].toLowerCase();
+            const hasHeader = first.includes('id') && first.includes('name');
+            const dataRows = hasHeader ? rows.slice(1) : rows;
+
+            const items = dataRows.map(line => {
+                const cols = [];
+                let cur = '', inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') { inQuotes = !inQuotes; continue; }
+                    if (ch === ',' && !inQuotes) { cols.push(cur.trim()); cur = ''; continue; }
+                    cur += ch;
+                }
+                cols.push(cur.trim());
+                return {
+                    id: cols[0] || '',
+                    name: cols[1] || '',
+                    course: cols[2] || '',
+                    date: cols[3] || ''
+                };
+            });
+
+            const res = await fetch(API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify(items)
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                const ok = data.results.filter(r => r.success).length;
+                const fail = data.results.filter(r => !r.success).length;
+                alert(`انتهى الرفع المتعدد.\nنجح: ${ok}\nفشل: ${fail}`);
+                loadData();
+            } else {
+                alert('فشل الرفع المتعدد');
+            }
+            fileInput.value = '';
         }
     </script>
 </body>

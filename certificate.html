@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Certificate | Cyberixa</title>
+  <link rel="icon" href="images/wlogo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', sans-serif; background: #eef2f7; padding: 20px; }
+    .certificate {
+      width: 297mm; height: 210mm; margin: auto; background: white; position: relative;
+      border: 12px solid #004e92; padding: 20mm; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      background-image: radial-gradient(circle at top right, rgba(0,198,255,0.08), transparent 60%),
+                        radial-gradient(circle at bottom left, rgba(0,78,146,0.08), transparent 60%);
+    }
+    .certificate::before {
+      content: ''; position: absolute; inset: 8mm; border: 2px solid #00c6ff; pointer-events: none;
+    }
+    .logo { height: 70px; margin-bottom: 15px; }
+    h1 { font-family: 'Orbitron', sans-serif; color: #004e92; font-size: 2.2rem; margin: 0 0 10px; letter-spacing: 1px; }
+    .subtitle { color: #666; font-size: 1rem; margin-bottom: 25px; }
+    .name { font-size: 2.4rem; font-weight: 700; color: #1a1a1a; margin: 10px 0 20px; border-bottom: 2px solid #00c6ff; padding-bottom: 10px; min-width: 60%; }
+    .course { font-size: 1.4rem; color: #004e92; font-weight: 600; margin: 10px 0; }
+    .date { color: #777; margin-top: 25px; font-size: 0.95rem; }
+    .signatures { display: flex; justify-content: space-between; width: 80%; margin-top: 50px; }
+    .sig { text-align: center; font-size: 0.9rem; color: #444; }
+    .sig-line { width: 200px; border-top: 1px solid #333; margin-bottom: 6px; }
+    .actions { text-align: center; margin: 20px auto; }
+    .btn { padding: 12px 24px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 1rem; background: #004e92; color: white; margin: 0 5px; }
+    .btn:hover { background: #00c6ff; }
+    .error { color: #e74c3c; text-align: center; font-size: 1.2rem; }
+    @media print {
+      body { background: white; padding: 0; }
+      .actions { display: none; }
+      .certificate { box-shadow: none; margin: 0; width: 100vw; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    const API_ENDPOINT = '/api/verify';
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const root = document.getElementById('root');
+
+    if (!id) {
+      root.innerHTML = '<p class="error">No certificate ID provided.</p>';
+    } else {
+      loadCertificate(id);
+    }
+
+    async function loadCertificate(certId) {
+      root.innerHTML = '<p style="text-align:center;">Loading certificate...</p>';
+      try {
+        const res = await fetch(`${API_ENDPOINT}?id=${encodeURIComponent(certId)}`);
+        const data = await res.json();
+        if (!res.ok || !data.valid) {
+          root.innerHTML = '<p class="error">Certificate not found or invalid.</p>';
+          return;
+        }
+
+        const dateStr = data.date || new Date().toISOString().slice(0, 10);
+
+        root.innerHTML = `
+          <div class="actions">
+            <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+            <button class="btn" onclick="window.close()">Close</button>
+          </div>
+          <div class="certificate">
+            <img class="logo" src="images/logo.png" onerror="this.style.display='none'">
+            <h1>CERTIFICATE OF COMPLETION</h1>
+            <div class="subtitle">This is to certify that</div>
+            <div class="name">${escapeHtml(data.name)}</div>
+            <div class="subtitle">has successfully completed the course</div>
+            <div class="course">${escapeHtml(data.course)}</div>
+            <div class="date">Issued on ${escapeHtml(dateStr)} | Certificate ID: ${escapeHtml(certId)}</div>
+            <div class="signatures">
+              <div class="sig"><div class="sig-line"></div>Cyberixa</div>
+              <div class="sig"><div class="sig-line"></div>Authorized Signature</div>
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        root.innerHTML = '<p class="error">Connection error.</p>';
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+  </script>
+</body>
+</html>
