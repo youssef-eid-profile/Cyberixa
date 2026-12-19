@@ -13,7 +13,6 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        /* Global Reset to fix width issues */
         * { box-sizing: border-box; }
 
         :root {
@@ -47,7 +46,6 @@
             margin: auto 0;
         }
         
-        /* Language Switcher (Left for RTL) */
         .lang-switch {
             position: absolute;
             top: 15px;
@@ -93,7 +91,6 @@
         .date { font-size: 0.9rem; color: #999; }
         .hidden { display: none; }
         
-        /* Button Styling */
         .btn-action {
             display: flex;
             align-items: center;
@@ -148,7 +145,6 @@
             margin-top: 20px;
         }
 
-        /* Footer Copyright */
         .copyright {
             text-align: center;
             font-size: 0.85rem;
@@ -163,7 +159,6 @@
 <body>
 
     <div class="card">
-        <!-- Language Switcher -->
         <a id="lang-link" href="verify.html" class="lang-switch">English</a>
 
         <div class="logo">
@@ -209,7 +204,6 @@
                     <i class="fas fa-qrcode"></i> مسح رمز QR
                 </button>
                 
-                <!-- Upload from Gallery Button -->
                 <input type="file" id="qr-file-input" accept="image/*" onchange="handleFileUpload(event)">
                 <button onclick="document.getElementById('qr-file-input').click()" class="btn-action btn-upload">
                     <i class="fas fa-image"></i> رفع صورة رمز QR
@@ -227,7 +221,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <div class="copyright">&copy; 2026 سايبركسا. جميع الحقوق محفوظة<br>
     Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات</div>
 
@@ -286,6 +279,14 @@
             } else { scannerEl.classList.add('hidden'); noInputEl.classList.remove('hidden'); }
         }
 
+        function extractCertId(decodedText) {
+            let idToVerify = decodedText;
+            if (decodedText.includes("id=")) {
+                try { idToVerify = new URL(decodedText).searchParams.get("id"); } catch (e) {}
+            }
+            return idToVerify;
+        }
+
         function handleFileUpload(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -294,35 +295,103 @@
             loadingEl.style.display = 'block';
             loadingText.innerText = "جارٍ مسح الصورة...";
 
-            const fileScanner = new Html5Qrcode("reader");
+            let tempReaderDiv = document.getElementById('file-reader-temp');
+            if (!tempReaderDiv) {
+                tempReaderDiv = document.createElement('div');
+                tempReaderDiv.id = 'file-reader-temp';
+                tempReaderDiv.style.display = 'none';
+                document.body.appendChild(tempReaderDiv);
+            }
+
+            const fileScanner = new Html5Qrcode("file-reader-temp");
+
             fileScanner.scanFile(file, true)
                 .then(decodedText => {
-                    loadingEl.style.display = 'block';
-                    loadingText.innerText = "جارٍ التحقق من الشهادة...";
-                    let idToVerify = decodedText;
-                    if (decodedText.includes("id=")) {
-                        try { idToVerify = new URL(decodedText).searchParams.get("id"); } catch (e) {}
-                    }
+                    fileScanner.clear();
+                    const idToVerify = extractCertId(decodedText);
                     window.history.replaceState({}, '', `verify-ar.html?id=${idToVerify}`);
+                    loadingText.innerText = "جارٍ التحقق من الشهادة...";
                     verifyCertificate(idToVerify);
                 })
-                .catch(err => {
-                    loadingEl.style.display = 'none';
-                    noInputEl.classList.remove('hidden');
-                    loadingText.innerText = "جارٍ التحقق من الشهادة...";
-                    alert("تعذر اكتشاف رمز QR في الصورة المرفوعة. يرجى تجربة صورة أوضح.");
+                .catch(async () => {
+                    try {
+                        const cropVariants = await buildCropVariants(file);
+                        let decodedText = null;
+
+                        for (const cropFile of cropVariants) {
+                            try {
+                                const s = new Html5Qrcode("file-reader-temp");
+                                decodedText = await s.scanFile(cropFile, false);
+                                s.clear();
+                                if (decodedText) break;
+                            } catch (e) {}
+                        }
+
+                        if (!decodedText) throw new Error("No QR found");
+
+                        const idToVerify = extractCertId(decodedText);
+                        window.history.replaceState({}, '', `verify-ar.html?id=${idToVerify}`);
+                        loadingText.innerText = "جارٍ التحقق من الشهادة...";
+                        verifyCertificate(idToVerify);
+                    } catch (err2) {
+                        fileScanner.clear();
+                        loadingEl.style.display = 'none';
+                        noInputEl.classList.remove('hidden');
+                        loadingText.innerText = "جارٍ التحقق من الشهادة...";
+                        alert("تعذر اكتشاف رمز QR في الصورة المرفوعة. يرجى قص الصورة حول رمز QR أو تجربة صورة أوضح.");
+                    }
                 });
 
             event.target.value = '';
         }
 
+        function buildCropVariants(file) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    const variants = [];
+                    const regions = [
+                        { sx: 0.0,  sy: 0.55, sw: 0.45, sh: 0.45 }, // bottom-left (Arabic cert QR)
+                        { sx: 0.55, sy: 0.55, sw: 0.45, sh: 0.45 }, // bottom-right (English cert QR)
+                        { sx: 0.25, sy: 0.25, sw: 0.50, sh: 0.50 }, // center
+                        { sx: 0.0,  sy: 0.0,  sw: 1.0,  sh: 1.0  }  // full upscaled
+                    ];
+
+                    let pending = regions.length;
+                    regions.forEach((r, idx) => {
+                        const sx = Math.floor(img.width * r.sx);
+                        const sy = Math.floor(img.height * r.sy);
+                        const sw = Math.floor(img.width * r.sw);
+                        const sh = Math.floor(img.height * r.sh);
+
+                        const canvas = document.createElement('canvas');
+                        const scale = 2.5;
+                        canvas.width = sw * scale;
+                        canvas.height = sh * scale;
+                        const ctx = canvas.getContext('2d');
+                        ctx.imageSmoothingEnabled = false;
+                        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+                        canvas.toBlob(blob => {
+                            if (blob) {
+                                variants[idx] = new File([blob], `crop-${idx}.png`, { type: "image/png" });
+                            }
+                            pending--;
+                            if (pending === 0) {
+                                resolve(variants.filter(Boolean));
+                            }
+                        }, "image/png");
+                    });
+                };
+                img.onerror = reject;
+                img.src = URL.createObjectURL(file);
+            });
+        }
+
         function onScanSuccess(decodedText) {
             html5QrCode.stop().then(() => {
                 scannerEl.classList.add('hidden');
-                let idToVerify = decodedText;
-                if (decodedText.includes("id=")) {
-                    try { idToVerify = new URL(decodedText).searchParams.get("id"); } catch (e) {}
-                }
+                const idToVerify = extractCertId(decodedText);
                 loadingEl.style.display = 'block';
                 loadingText.innerText = "جارٍ التحقق من الشهادة...";
                 window.history.replaceState({}, '', `verify-ar.html?id=${idToVerify}`);
