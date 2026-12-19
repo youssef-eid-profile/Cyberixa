@@ -98,9 +98,29 @@
             z-index: 1000;
             padding: 15px 0;
         }
-        nav { display: flex; justify-content: space-between; align-items: center; }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            min-height: 50px;
+        }
         .logo img { height: 50px; width: auto; }
-        .nav-links { display: flex; gap: 30px; }
+
+        /* Centered navigation in landscape/desktop */
+        .nav-links {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            white-space: nowrap;
+        }
+        .nav-links li {
+            display: flex;
+            align-items: center;
+        }
         .nav-links a {
             font-weight: 500;
             color: var(--text-color);
@@ -119,8 +139,10 @@
             transition: var(--transition);
         }
         .nav-links a:hover::after { width: 100%; }
+        .nav-links .btn::after { display: none; }
+
         .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--primary-color); cursor: pointer; }
-        
+
         .lang-switch {
             background: var(--light-color);
             padding: 5px 12px;
@@ -133,6 +155,17 @@
         }
         .lang-switch:hover { background: var(--primary-color); color: white; }
         .lang-switch::after { display: none; }
+
+        /* Prevent overlap with logo on smaller landscape screens */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            .nav-links {
+                position: static;
+                transform: none;
+                gap: 15px;
+                font-size: 0.9rem;
+            }
+            .logo img { height: 40px; }
+        }
 
         /* --- Hero Section --- */
         #hero {
@@ -236,49 +269,6 @@
         .track-body li { margin-bottom: 8px; }
         .track-desc { margin-top: 20px; font-style: italic; color: #555; background: #f4f7f6; padding: 15px; border-radius: 5px; }
 
-        /* --- CEO Section --- */
-        #ceo { padding: 100px 0; background-color: #f0f4f8; }
-        .ceo-profile { 
-            background: var(--white); 
-            border-radius: 20px; 
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1); 
-            overflow: hidden; 
-            display: flex; 
-            flex-wrap: wrap; 
-            align-items: stretch;
-        }
-        .ceo-image { 
-            flex: 0 0 350px;
-            background-color: #e0e0e0; 
-            position: relative; 
-            overflow: hidden; 
-        }
-        .ceo-image img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            object-position: top center;
-            transition: transform 0.5s ease;
-        }
-        .ceo-profile:hover .ceo-image img {
-            transform: scale(1.03);
-        }
-        .ceo-content { 
-            flex: 1;
-            min-width: 300px;
-            padding: 50px; 
-        }
-        .ceo-header { margin-bottom: 30px; border-bottom: 1px solid var(--accent-gray); padding-bottom: 20px; }
-        .ceo-role { color: var(--secondary-color); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
-        
-        .ceo-bio {
-            font-size: 1rem;
-            line-height: 1.8;
-            color: #555;
-            text-align: justify;
-        }
-        .ceo-bio p { margin-bottom: 20px; }
-
         /* --- Footer --- */
         footer { background-color: var(--dark-color); color: var(--white); padding: 60px 0 20px; }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
@@ -300,14 +290,19 @@
         /* --- Responsive Design --- */
         @media (max-width: 768px) {
             .nav-links {
-                display: none; 
+                display: none;
                 position: absolute;
-                top: 70px; left: 0; width: 100%;
+                top: 70px;
+                left: 0;
+                transform: none;
+                width: 100%;
                 background: var(--white);
                 flex-direction: column;
                 align-items: center;
                 padding: 20px 0;
+                gap: 15px;
                 box-shadow: 0 10px 10px rgba(0,0,0,0.05);
+                white-space: normal;
             }
             .nav-links.active { display: flex; }
             .mobile-menu-btn { display: block; }
@@ -317,13 +312,6 @@
                 display: block;
                 width: 100%;
                 margin: 10px 0 !important;
-            }
-            
-            .ceo-profile { flex-direction: column; }
-            .ceo-image { 
-                flex: none;
-                width: 100%; 
-                height: 350px; 
             }
 
             /* Partners responsive */
@@ -350,7 +338,6 @@
                     <li><a href="#solutions">Solutions</a></li>
                     <li><a href="#partners">Partners</a></li>
                     <li><a href="#tracks">Courses</a></li>
-                    <li><a href="#ceo">CEO</a></li>
                     <li><a href="verify.html">Verify</a></li>
                     <li><a href="#contact">Contact</a></li>
                     <li><a href="https://forms.gle/Qw2JcrxDw6DB1CRv6" class="btn btn-primary" style="padding: 8px 20px; color: white;">Careers</a></li>
@@ -403,7 +390,7 @@
         <div class="container">
             <h2>Our Solutions</h2>
             <div class="solutions-grid">
-<article class="solution-card">
+                <article class="solution-card">
                     <div class="solution-icon"><i class="fas fa-laptop-code"></i></div>
                     <h3>Practical Tech Education</h3>
                     <p>Hands-on, certified learning paths in networking, cybersecurity, and programming, bridging the gap between academia and industry demands.</p>
@@ -483,36 +470,6 @@
                             <li>CCNA Automation (DevNet Associate)</li>
                         </ul>
                         <div class="track-desc">Combine programming languages, scripting tools, and network APIs to build intelligent, automated, and programmable network solutions.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CEO Section -->
-    <section id="ceo">
-        <div class="container">
-            <h2>Meet Our Founder</h2>
-            <div class="ceo-profile">
-                <div class="ceo-image">
-                    <img src="images/CEO-Founder.png" alt="Youssef Eid - CEO & Founder" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=687&auto=format&fit=crop'">
-                </div>
-                <div class="ceo-content">
-                    <div class="ceo-header">
-                        <div class="ceo-role">CEO & Founder</div>
-                        <h1 style="font-size: 2.5rem; color: var(--primary-color);">Youssef Eid</h1>
-                        <p style="font-size: 1.1rem; color: #666;">Alexandria, Egypt</p>
-                    </div>
-                    
-                    <div class="ceo-bio">
-                        <p>As the Founder and CEO of Cyberixa, I lead the mission to bridge the gap between academic IT education and real-world enterprise infrastructure.
-                            Combining my experience as an IT Specialist managing enterprise virtualization and security at Ocean Foods with my role as a Certified Cisco Networking Academy Instructor, I design practical, hands-on learning experiences. Supported by certifications in CCNA, CCNP Enterprise, and CyberOps Associate, Cyberixa empowers students and SMBs with industry-grade IT skills, automated labs, and robust infrastructure solutions.</p>
-
-                    </div>
-
-                    <div style="margin-top: 30px;">
-                        <a href="https://www.linkedin.com/in/youssef-eid-profile" target="_blank" class="btn btn-primary"><i class="fab fa-linkedin"></i> Connect on LinkedIn</a>
-                        <a href="mailto:youssef-eid@outlook.com" class="btn btn-outline" style="margin-left: 10px;"><i class="fas fa-envelope"></i> Email Founder</a>
                     </div>
                 </div>
             </div>
