@@ -143,6 +143,15 @@
       text-align: right;
     }
 
+    /* Signature image above Cyberixa / Authorized Signature */
+    .signature-img {
+      height: 48px;
+      max-width: 160px;
+      object-fit: contain;
+      margin-bottom: 4px;
+      display: block;
+    }
+
     .qr-section {
       display: flex;
       flex-direction: column;
@@ -176,6 +185,21 @@
       text-align: left;
     }
     .date-info .date-value { font-weight: 700; }
+
+    /* Embed mode (used by bulk ZIP export iframe) */
+    body.embed-mode {
+      padding: 0;
+      margin: 0;
+      background: #ffffff;
+      gap: 0;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+    body.embed-mode .actions { display: none; }
+    body.embed-mode .certificate {
+      box-shadow: none;
+      margin: 0;
+    }
 
     @media print {
       body { background: none; padding: 0; gap: 0; }
@@ -251,7 +275,12 @@
     const API_ENDPOINT = '/api/verify';
     const params = new URLSearchParams(location.search);
     const id = params.get('id');
+    const embedMode = params.get('embed') === '1';
     const root = document.getElementById('root');
+
+    if (embedMode) {
+      document.body.classList.add('embed-mode');
+    }
 
     if (!id) {
       root.innerHTML = `<p style="color:#e74c3c;font-size:1.2rem;">${t.no_id}</p>`;
@@ -275,12 +304,20 @@
           ? `<div class="partner-logo"><img src="${data.partner_logo}" alt="Partner Logo" crossorigin="anonymous"></div>`
           : '';
 
-        root.innerHTML = `
+        const signatureHtml = data.signature
+          ? `<img class="signature-img" src="${data.signature}" alt="Signature" crossorigin="anonymous">`
+          : '';
+
+        const actionsHtml = embedMode ? '' : `
           <div class="actions">
             <button class="btn" onclick="window.print()">${t.print_btn}</button>
             <button class="btn btn-download" onclick="downloadAsImage('${escapeHtml(certId)}')">${t.download_btn}</button>
             <button class="btn btn-secondary" onclick="window.close()">${t.close_btn}</button>
           </div>
+        `;
+
+        root.innerHTML = `
+          ${actionsHtml}
 
           <div class="certificate" id="certificate">
             <svg class="wave-bg" viewBox="0 0 1050 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -323,6 +360,7 @@
             <!-- BOTTOM 1/4 SECTION -->
             <div class="bottom-section">
               <div class="instructor-info">
+                ${signatureHtml}
                 <div><strong>Cyberixa</strong></div>
                 <div>${t.sig1}</div>
                 <div>${t.sig2}</div>
@@ -351,6 +389,8 @@
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
         });
+
+        window.certificateReady = true;
 
       } catch (e) {
         root.innerHTML = `<p style="color:#e74c3c;font-size:1.2rem;">${t.connection_error}</p>`;

@@ -13,6 +13,12 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Bulk ZIP & Canvas Rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
     <style>
         body { font-family: 'Inter', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
         html[dir="rtl"] body { font-family: 'Alexandria', sans-serif; }
@@ -139,6 +145,17 @@
             </div>
         </div>
 
+        <!-- Signature Upload Section -->
+        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e1e4e8;">
+            <h3 style="margin-top:0;"><i class="fas fa-signature" style="color: #004e92;"></i> <span data-i18n="signature_title">Signature Upload (Applied to All Certificates)</span></h3>
+            <p style="font-size: 0.88rem; color: #555; margin-top: 0;" data-i18n="signature_desc">Upload a handwritten signature image (PNG with transparent background recommended). It will appear above 'Authorized Signature' on all generated certificates.</p>
+            <div class="form-row">
+                <input type="file" id="signatureFile" accept="image/*">
+                <button onclick="uploadSignature()" class="btn btn-primary"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_signature">Upload / Update Signature</span></button>
+            </div>
+            <div id="signaturePreview" style="margin-top: 10px;"></div>
+        </div>
+
         <!-- Contracting Parties Section -->
         <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #e1e4e8;">
             <h3 style="margin-top:0;"><i class="fas fa-handshake" style="color: #004e92;"></i> <span data-i18n="partners_title">Contracting Parties (Partners)</span></h3>
@@ -156,11 +173,20 @@
             <div id="partnersList" class="partner-list"></div>
         </div>
 
+        <!-- Table Header Actions -->
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; flex-wrap:wrap; gap:10px;">
+            <h3 style="margin:0;"><i class="fas fa-list"></i> <span data-i18n="table_title">Issued Certificates</span></h3>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <button onclick="toggleSelectAll()" class="btn btn-outline" id="btn-select-all"><span data-i18n="btn_select_all">Select All</span></button>
+                <button onclick="exportSelectedZip()" class="btn btn-primary"><i class="fas fa-file-archive"></i> <span data-i18n="btn_export_zip">Export Selected as ZIP (PNG)</span></button>
+            </div>
+        </div>
+
         <!-- Table List -->
-        <h3><i class="fas fa-list"></i> <span data-i18n="table_title">Issued Certificates</span></h3>
         <table id="certTable">
             <thead>
                 <tr>
+                    <th style="width: 36px;"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()"></th>
                     <th data-i18n="th_id">ID</th>
                     <th data-i18n="th_name">Name</th>
                     <th data-i18n="th_course">Course</th>
@@ -195,6 +221,18 @@
                 bulk_title: "Bulk Upload (CSV)",
                 bulk_desc: "CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)",
                 btn_upload_csv: "Upload CSV",
+                signature_title: "Signature Upload (Applied to All Certificates)",
+                signature_desc: "Upload a handwritten signature image (PNG with transparent background recommended). It will appear above 'Authorized Signature' on all generated certificates.",
+                btn_upload_signature: "Upload / Update Signature",
+                signature_saved: "Signature saved!",
+                signature_error: "Error saving signature.",
+                no_signature_yet: "No signature uploaded yet.",
+                select_signature_alert: "Please select a signature image",
+                btn_select_all: "Select All",
+                btn_export_zip: "Export Selected as ZIP (PNG)",
+                no_selected_alert: "Please select at least one certificate.",
+                exporting_progress: "Generating certificates...",
+                export_done: "ZIP downloaded successfully!",
                 partners_title: "Contracting Parties (Partners)",
                 partners_desc: "Add partner organizations (e.g., Cyberixa / CYB) and upload their logo to display on assigned certificates.",
                 placeholder_partner_id: "Partner Code (e.g., CYB)",
@@ -251,6 +289,18 @@
                 bulk_title: "رفع شهادات متعدد (CSV)",
                 bulk_desc: "أعمدة الملف: <code>id,name,course,date,partner_name_or_id</code> (صف العناوين اختياري)",
                 btn_upload_csv: "رفع الملف",
+                signature_title: "رفع التوقيع (يُطبق على جميع الشهادات)",
+                signature_desc: "ارفع صورة التوقيع (يفضل PNG بخلفية شفافة). سيظهر فوق 'التوقيع المعتمد' في جميع الشهادات.",
+                btn_upload_signature: "رفع / تحديث التوقيع",
+                signature_saved: "تم حفظ التوقيع!",
+                signature_error: "خطأ في حفظ التوقيع.",
+                no_signature_yet: "لم يتم رفع توقيع بعد.",
+                select_signature_alert: "يرجى اختيار صورة التوقيع",
+                btn_select_all: "تحديد الكل",
+                btn_export_zip: "تصدير المحدد كملف ZIP (PNG)",
+                no_selected_alert: "يرجى تحديد شهادة واحدة على الأقل.",
+                exporting_progress: "جارٍ إنشاء الشهادات...",
+                export_done: "تم تنزيل ملف ZIP بنجاح!",
                 partners_title: "الجهات المتعاقدة (الشركاء)",
                 partners_desc: "أضف الجهات المتعاقدة (CYB مثل سايبركسا) وارفع شعارها ليظهر تلقائياً على شهادات الطلاب المرتبطين بها.",
                 placeholder_partner_id: "كود الجهة (مثال: CYB)",
@@ -328,7 +378,6 @@
 
             localStorage.setItem('cyberixa_lang', lang);
 
-            // Re-render dynamic sections if already logged in
             if (partnersCache.length > 0) {
                 renderPartnerOptions();
                 renderPartnersList();
@@ -348,6 +397,7 @@
         const API = '/api/manage';
         let token = '';
         let partnersCache = [];
+        let currentSignature = '';
 
         applyLang(currentLang);
 
@@ -362,6 +412,7 @@
                         document.getElementById('dashboard').classList.remove('hidden');
                         generateId();
                         await loadPartners();
+                        await loadSignature();
                         loadData();
                     } else {
                         sessionStorage.removeItem('adminToken');
@@ -380,6 +431,7 @@
                     document.getElementById('dashboard').classList.remove('hidden');
                     generateId();
                     await loadPartners();
+                    await loadSignature();
                     loadData();
                 } else {
                     document.getElementById('loginError').style.display = 'block';
@@ -397,6 +449,41 @@
             const year = new Date().getFullYear();
             const randomNum = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
             document.getElementById('newId').value = `CYB-${year}-${randomNum}`;
+        }
+
+        // --- SIGNATURE ---
+        async function loadSignature() {
+            try {
+                const res = await fetch(`${API}?type=settings`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                currentSignature = data.signature || '';
+                const preview = document.getElementById('signaturePreview');
+                preview.innerHTML = currentSignature
+                    ? `<img src="${currentSignature}" alt="Signature" style="max-height:70px; border:1px solid #eee; padding:4px; background:#fff;">`
+                    : `<span style="color:#999; font-size:0.85rem;">${t().no_signature_yet}</span>`;
+            } catch (e) {
+                console.error('Signature load failed', e);
+            }
+        }
+
+        async function uploadSignature() {
+            const fileInput = document.getElementById('signatureFile');
+            const file = fileInput.files[0];
+            if (!file) return alert(t().select_signature_alert);
+            const base64 = await fileToBase64(file);
+            const res = await fetch(`${API}?type=settings`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ signature: base64 })
+            });
+            if (res.ok) {
+                currentSignature = base64;
+                alert(t().signature_saved);
+                fileInput.value = '';
+                loadSignature();
+            } else {
+                alert(t().signature_error);
+            }
         }
 
         // --- PARTNERS ---
@@ -500,9 +587,10 @@
             const data = await res.json();
             const tbody = document.querySelector('#certTable tbody');
             tbody.innerHTML = '';
+            document.getElementById('selectAllCheckbox').checked = false;
             
             if (data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
                 return;
             }
 
@@ -515,6 +603,7 @@
                     partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
 
                 tr.innerHTML = `
+                    <td><input type="checkbox" class="cert-checkbox" value="${escapeHtml(cert.id)}"></td>
                     <td><strong>${escapeHtml(cert.id)}</strong></td>
                     <td>${escapeHtml(cert.name)}</td>
                     <td>${escapeHtml(cert.course)}</td>
@@ -599,6 +688,75 @@
 
         function copyLink(text) {
             navigator.clipboard.writeText(text).then(() => alert(t().alert_link_copied), () => prompt(t().prompt_copy_link, text));
+        }
+
+        // --- BULK ZIP EXPORT ---
+        function toggleSelectAll() {
+            const cb = document.getElementById('selectAllCheckbox');
+            const checked = cb.checked;
+            document.querySelectorAll('.cert-checkbox').forEach(el => el.checked = checked);
+        }
+
+        function getSelectedIds() {
+            return Array.from(document.querySelectorAll('.cert-checkbox:checked')).map(cb => cb.value);
+        }
+
+        async function exportSelectedZip() {
+            const ids = getSelectedIds();
+            if (ids.length === 0) return alert(t().no_selected_alert);
+
+            const zip = new JSZip();
+            const loadingMsg = document.createElement('div');
+            loadingMsg.style.cssText = 'position:fixed;top:20px;right:20px;background:#004e92;color:#fff;padding:12px 18px;border-radius:8px;z-index:9999;font-weight:600;';
+            loadingMsg.textContent = t().exporting_progress + ' 0/' + ids.length;
+            document.body.appendChild(loadingMsg);
+
+            let count = 0;
+            for (const id of ids) {
+                try {
+                    const pngBlob = await generateCertificatePng(id);
+                    if (pngBlob) zip.file(`Cyberixa-Certificate-${id}.png`, pngBlob);
+                    count++;
+                    loadingMsg.textContent = t().exporting_progress + ` ${count}/${ids.length}`;
+                } catch (e) {
+                    console.error('Failed for', id, e);
+                }
+            }
+
+            document.body.removeChild(loadingMsg);
+
+            const content = await zip.generateAsync({ type: 'blob' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(content);
+            link.download = `Cyberixa-Certificates-${new Date().toISOString().slice(0,10)}.zip`;
+            link.click();
+            alert(t().export_done);
+        }
+
+        function generateCertificatePng(certId) {
+            return new Promise((resolve, reject) => {
+                const iframe = document.createElement('iframe');
+                iframe.style.cssText = 'position:fixed;left:-99999px;top:0;width:1100px;height:800px;border:0;';
+                iframe.src = `${t().certificate_base}?id=${encodeURIComponent(certId)}&embed=1`;
+                document.body.appendChild(iframe);
+
+                iframe.onload = async () => {
+                    try {
+                        const doc = iframe.contentDocument;
+                        await new Promise(r => setTimeout(r, 1500));
+                        const certEl = doc.getElementById('certificate');
+                        if (!certEl) throw new Error("Certificate element not found");
+                        const canvas = await html2canvas(certEl, { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
+                        canvas.toBlob(blob => {
+                            document.body.removeChild(iframe);
+                            if (blob) resolve(blob); else reject(new Error('Blob failed'));
+                        }, 'image/png');
+                    } catch (err) {
+                        document.body.removeChild(iframe);
+                        reject(err);
+                    }
+                };
+            });
         }
 
         // --- BULK CSV UPLOAD ---
