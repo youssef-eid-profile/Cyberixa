@@ -22,12 +22,15 @@ export default async function handler(req, res) {
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
         course TEXT NOT NULL,
-        date TEXT
+        date TEXT,
+        partner_id TEXT DEFAULT '',
+        partner_name TEXT DEFAULT '',
+        partner_logo TEXT DEFAULT ''
       )
     `);
 
     const result = await db.execute({
-      sql: 'SELECT id, name, course, date FROM certificates WHERE id = ?',
+      sql: 'SELECT id, name, course, date, partner_id, partner_name, partner_logo FROM certificates WHERE id = ?',
       args: [id],
     });
 
@@ -41,6 +44,9 @@ export default async function handler(req, res) {
       name: cert.name,
       course: cert.course,
       date: cert.date || '',
+      partner_id: cert.partner_id || '',
+      partner_name: cert.partner_name || '',
+      partner_logo: cert.partner_logo || '',
     });
   } catch (err) {
     console.error('Verify error:', err);
