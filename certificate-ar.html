@@ -75,43 +75,50 @@
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 36px 64px 36px;
       overflow: hidden;
     }
 
     .wave-bg {
       position: absolute;
       top: 0; left: 0;
-      width: 100%; height: 230px;
+      width: 100%; height: 220px;
       pointer-events: none;
       z-index: 0;
       transform: scaleX(-1);
     }
 
-    .header {
+    /* Top 75% (3/4) */
+    .top-section {
       position: relative;
+      height: 75%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 64px 12px;
       z-index: 1;
+    }
+
+    .header {
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
     .brand-logo img {
-      height: 76px;
+      height: 72px;
       width: auto;
       display: block;
     }
 
     .body-content {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      margin: auto 0;
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
+      text-align: center;
+      padding-bottom: 8px;
     }
+
     .intro-text {
       font-size: 20px;
       color: var(--text-dark);
@@ -119,7 +126,7 @@
       font-weight: 400;
     }
     .recipient-name {
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 700;
       color: var(--primary-blue);
       margin-bottom: 12px;
@@ -129,14 +136,14 @@
     .completion-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 400;
     }
     .course-title {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
       color: var(--primary-blue);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: -0.01em;
       line-height: 1.25;
     }
@@ -146,27 +153,19 @@
       color: var(--text-dark);
     }
 
-    .footer-wrapper {
+    /* Bottom 25% (1/4) starting at 75% divider line */
+    .bottom-section {
       position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      margin-top: 10px;
-      padding-bottom: 8px;
-    }
-    .divider {
-      height: 1px;
-      background-color: var(--divider-gray);
+      height: 25%;
       width: 100%;
-      margin-bottom: 22px;
-    }
-
-    .footer {
+      border-top: 1px solid var(--divider-gray);
+      padding: 12px 64px 16px;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-end;
-      padding: 0 8px;
       gap: 16px;
+      z-index: 1;
+      background: #ffffff;
     }
 
     .instructor-info {
@@ -174,13 +173,13 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: right;
-      font-size: 15px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.35;
       color: var(--text-dark);
       flex: 1;
     }
     .stamp-training {
-      width: 260px;
+      width: 225px;
       height: auto;
       margin-bottom: 6px;
       object-fit: contain;
@@ -191,11 +190,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      gap: 4px;
+      justify-content: center;
+      gap: 3px;
       flex: 1;
       text-align: center;
-      padding-bottom: 4px;
     }
     #qrcode {
       width: 92px;
@@ -211,18 +209,16 @@
     .cert-id {
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
       letter-spacing: 0.01em;
       direction: ltr;
     }
 
     .date-info {
       text-align: left;
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.4;
       color: var(--text-dark);
       flex: 1;
-      padding-bottom: 4px;
     }
     .date-info .date-value {
       font-weight: 700;
@@ -233,7 +229,7 @@
       .actions { display: none; }
       .certificate {
         box-shadow: none;
-        width: 100%;
+        width: 100vw;
         height: 100vh;
         page-break-inside: avoid;
       }
@@ -294,43 +290,44 @@
               </g>
             </svg>
 
-            <div class="header">
-              <div class="brand-logo">
-                <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
+            <!-- TOP 3/4 SECTION -->
+            <div class="top-section">
+              <div class="header">
+                <div class="brand-logo">
+                  <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
+                </div>
+              </div>
+
+              <div class="body-content">
+                <p class="intro-text">تمنح هذه الشهادة إلى</p>
+                <h1 class="recipient-name">${escapeHtml(data.name)}</h1>
+                <p class="completion-text">لإتمامه بنجاح دورة</p>
+                <h2 class="course-title">${escapeHtml(data.course)}</h2>
+                <p class="offered-by">
+                  مقدمة من قطاع التدريب في Cyberixa<br />
+                  من خلال برنامج شهادات Cyberixa المعتمد.
+                </p>
               </div>
             </div>
 
-            <div class="body-content">
-              <p class="intro-text">تمنح هذه الشهادة إلى</p>
-              <h1 class="recipient-name">${escapeHtml(data.name)}</h1>
-              <p class="completion-text">لإتمامه بنجاح دورة</p>
-              <h2 class="course-title">${escapeHtml(data.course)}</h2>
-              <p class="offered-by">
-                مقدمة من قطاع التدريب في Cyberixa<br />
-                من خلال برنامج شهادات Cyberixa المعتمد.
-              </p>
-            </div>
+            <!-- BOTTOM 1/4 SECTION -->
+            <div class="bottom-section">
+              <div class="instructor-info">
+                <img class="stamp-training" src="images/CyberixaTraining-Stamp.png" alt="ختم قطاع التدريب" crossorigin="anonymous" onerror="this.style.display='none'">
+                <div><strong>Cyberixa</strong></div>
+                <div>التوقيع المعتمد</div>
+                <div>قطاع التدريب - سايبركسا</div>
+              </div>
 
-            <div class="footer-wrapper">
-              <div class="divider"></div>
-              <div class="footer">
-                <div class="instructor-info">
-                  <img class="stamp-training" src="images/CyberixaTraining-Stamp.png" alt="ختم قطاع التدريب" crossorigin="anonymous" onerror="this.style.display='none'">
-                  <div><strong>Cyberixa</strong></div>
-                  <div>التوقيع المعتمد</div>
-                  <div>قطاع التدريب - سايبركسا</div>
-                </div>
+              <div class="qr-section">
+                <div id="qrcode"></div>
+                <div class="qr-caption">امسح للتحقق</div>
+                <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
+              </div>
 
-                <div class="qr-section">
-                  <div id="qrcode"></div>
-                  <div class="qr-caption">امسح للتحقق</div>
-                  <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
-                </div>
-
-                <div class="date-info">
-                  <div class="date-value">${escapeHtml(dateStr)}</div>
-                  <div>تاريخ الإتمام</div>
-                </div>
+              <div class="date-info">
+                <div class="date-value">${escapeHtml(dateStr)}</div>
+                <div>تاريخ الإتمام</div>
               </div>
             </div>
           </div>
