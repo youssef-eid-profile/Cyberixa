@@ -152,6 +152,7 @@
             <div class="form-row">
                 <input type="file" id="signatureFile" accept="image/*">
                 <button onclick="uploadSignature()" class="btn btn-primary"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_signature">Upload / Update Signature</span></button>
+                <button onclick="deleteSignature()" class="btn btn-danger"><i class="fas fa-trash"></i> <span data-i18n="btn_delete_signature">Delete Signature</span></button>
             </div>
             <div id="signaturePreview" style="margin-top: 10px;"></div>
         </div>
@@ -224,8 +225,12 @@
                 signature_title: "Signature Upload (Applied to All Certificates)",
                 signature_desc: "Upload a handwritten signature image (PNG with transparent background recommended). It will appear above 'Authorized Signature' on all generated certificates.",
                 btn_upload_signature: "Upload / Update Signature",
+                btn_delete_signature: "Delete Signature",
                 signature_saved: "Signature saved!",
                 signature_error: "Error saving signature.",
+                confirm_delete_signature: "Are you sure you want to delete the signature from all certificates?",
+                signature_deleted: "Signature deleted!",
+                signature_delete_error: "Error deleting signature.",
                 no_signature_yet: "No signature uploaded yet.",
                 select_signature_alert: "Please select a signature image",
                 btn_select_all: "Select All",
@@ -292,8 +297,12 @@
                 signature_title: "رفع التوقيع (يُطبق على جميع الشهادات)",
                 signature_desc: "ارفع صورة التوقيع (يفضل PNG بخلفية شفافة). سيظهر فوق 'التوقيع المعتمد' في جميع الشهادات.",
                 btn_upload_signature: "رفع / تحديث التوقيع",
+                btn_delete_signature: "حذف التوقيع",
                 signature_saved: "تم حفظ التوقيع!",
                 signature_error: "خطأ في حفظ التوقيع.",
+                confirm_delete_signature: "هل أنت متأكد من حذف التوقيع من جميع الشهادات؟",
+                signature_deleted: "تم حذف التوقيع!",
+                signature_delete_error: "خطأ في حذف التوقيع.",
                 no_signature_yet: "لم يتم رفع توقيع بعد.",
                 select_signature_alert: "يرجى اختيار صورة التوقيع",
                 btn_select_all: "تحديد الكل",
@@ -483,6 +492,21 @@
                 loadSignature();
             } else {
                 alert(t().signature_error);
+            }
+        }
+
+        async function deleteSignature() {
+            if (!confirm(t().confirm_delete_signature)) return;
+            const res = await fetch(`${API}?type=settings`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (res.ok) {
+                currentSignature = '';
+                alert(t().signature_deleted);
+                loadSignature();
+            } else {
+                alert(t().signature_delete_error);
             }
         }
 
