@@ -76,7 +76,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 44px 64px 28px;
+      padding: 40px 64px 24px;
       overflow: hidden;
     }
 
@@ -97,7 +97,7 @@
       justify-content: space-between;
     }
     .brand-logo img {
-      height: 54px;
+      height: 76px;
       width: auto;
       display: block;
     }
@@ -106,34 +106,39 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-top: 2px;
-      margin-bottom: 10px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
     .intro-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       font-weight: 400;
     }
     .recipient-name {
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 700;
       color: var(--primary-blue);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
     .completion-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-weight: 400;
     }
     .course-title {
-      font-size: 29px;
+      font-size: 34px;
       font-weight: 700;
       color: var(--primary-blue);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       letter-spacing: -0.01em;
+      line-height: 1.25;
     }
     .offered-by {
       font-size: 17px;
@@ -151,8 +156,9 @@
       height: 1px;
       background-color: var(--divider-gray);
       width: 100%;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
+
     .footer {
       display: flex;
       justify-content: space-between;
@@ -169,11 +175,12 @@
       font-size: 15px;
       line-height: 1.4;
       color: var(--text-dark);
+      flex: 1;
     }
     .stamp-training {
-      width: 210px;
+      width: 285px;
       height: auto;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       object-fit: contain;
     }
 
@@ -183,10 +190,12 @@
       align-items: center;
       justify-content: flex-end;
       gap: 4px;
+      flex: 1;
+      text-align: center;
     }
     #qrcode {
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       background: #fff;
       padding: 3px;
       border: 1px solid #e4e7ec;
@@ -195,24 +204,23 @@
       font-size: 10px;
       color: var(--text-muted);
     }
+    .cert-id {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      letter-spacing: 0.01em;
+      direction: ltr;
+    }
 
     .date-info {
       text-align: left;
       font-size: 17px;
       line-height: 1.4;
       color: var(--text-dark);
+      flex: 1;
     }
     .date-info .date-value {
       font-weight: 700;
-    }
-
-    .cert-id {
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      padding-top: 10px;
-      letter-spacing: 0.01em;
-      direction: ltr;
     }
 
     @media print {
@@ -312,6 +320,7 @@
                 <div class="qr-section">
                   <div id="qrcode"></div>
                   <div class="qr-caption">امسح للتحقق</div>
+                  <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
                 </div>
 
                 <div class="date-info">
@@ -319,7 +328,6 @@
                   <div>تاريخ الإتمام</div>
                 </div>
               </div>
-              <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
             </div>
           </div>
         `;
@@ -327,8 +335,8 @@
         const verifyUrl = `https://cyberixa.vercel.app/verify-ar.html?id=${encodeURIComponent(certId)}`;
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 84,
-          height: 84,
+          width: 92,
+          height: 92,
           colorDark: "#0058a3",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
