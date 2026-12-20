@@ -69,24 +69,24 @@
     .certificate {
       position: relative;
       width: 1050px;
-      height: 700px;
+      height: 740px;
       background: #ffffff;
       border: 4px solid var(--border-gray);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 48px 64px 40px;
+      padding: 44px 64px 28px;
       overflow: hidden;
     }
 
     .wave-bg {
       position: absolute;
       top: 0; left: 0;
-      width: 100%; height: 260px;
+      width: 100%; height: 240px;
       pointer-events: none;
       z-index: 0;
-      transform: scaleX(-1); /* mirror wave for RTL */
+      transform: scaleX(-1);
     }
 
     .header {
@@ -97,7 +97,7 @@
       justify-content: space-between;
     }
     .brand-logo img {
-      height: 56px;
+      height: 54px;
       width: auto;
       display: block;
     }
@@ -106,37 +106,37 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      margin-top: 6px;
-      margin-bottom: 18px;
+      margin-top: 2px;
+      margin-bottom: 10px;
     }
     .intro-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 400;
     }
     .recipient-name {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 700;
       color: var(--primary-blue);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       letter-spacing: -0.02em;
     }
     .completion-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 400;
     }
     .course-title {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 700;
       color: var(--primary-blue);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       letter-spacing: -0.01em;
     }
     .offered-by {
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.5;
       color: var(--text-dark);
     }
@@ -144,18 +144,21 @@
     .footer-wrapper {
       position: relative;
       z-index: 1;
+      display: flex;
+      flex-direction: column;
     }
     .divider {
       height: 1px;
       background-color: var(--divider-gray);
       width: 100%;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
     .footer {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       padding: 0 8px;
+      gap: 16px;
     }
 
     .instructor-info {
@@ -163,14 +166,14 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: right;
-      font-size: 16px;
-      line-height: 1.45;
+      font-size: 15px;
+      line-height: 1.4;
       color: var(--text-dark);
     }
     .stamp-training {
-      width: 225px;
+      width: 210px;
       height: auto;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       object-fit: contain;
     }
 
@@ -182,20 +185,20 @@
       gap: 4px;
     }
     #qrcode {
-      width: 96px;
-      height: 96px;
+      width: 84px;
+      height: 84px;
       background: #fff;
       padding: 3px;
       border: 1px solid #e4e7ec;
     }
     .qr-caption {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--text-muted);
     }
 
     .date-info {
       text-align: left;
-      font-size: 18px;
+      font-size: 17px;
       line-height: 1.4;
       color: var(--text-dark);
     }
@@ -204,15 +207,10 @@
     }
 
     .cert-id {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
+      text-align: center;
       font-size: 11px;
       color: var(--text-muted);
-      background: #ffffff;
-      padding: 0 10px;
-      z-index: 2;
+      padding-top: 10px;
       letter-spacing: 0.01em;
       direction: ltr;
     }
@@ -284,14 +282,12 @@
               </g>
             </svg>
 
-            <!-- Header / Brand Logo -->
             <div class="header">
               <div class="brand-logo">
                 <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
               </div>
             </div>
 
-            <!-- Body -->
             <div class="body-content">
               <p class="intro-text">تمنح هذه الشهادة إلى</p>
               <h1 class="recipient-name">${escapeHtml(data.name)}</h1>
@@ -303,7 +299,6 @@
               </p>
             </div>
 
-            <!-- Footer -->
             <div class="footer-wrapper">
               <div class="divider"></div>
               <div class="footer">
@@ -324,18 +319,16 @@
                   <div>تاريخ الإتمام</div>
                 </div>
               </div>
+              <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
             </div>
-
-            <!-- Certificate ID -->
-            <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
           </div>
         `;
 
         const verifyUrl = `https://cyberixa.vercel.app/verify-ar.html?id=${encodeURIComponent(certId)}`;
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 96,
-          height: 96,
+          width: 84,
+          height: 84,
           colorDark: "#0058a3",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
