@@ -25,20 +25,31 @@ export default async function handler(req, res) {
         date TEXT,
         partner_id TEXT DEFAULT '',
         partner_name TEXT DEFAULT '',
-        partner_logo TEXT DEFAULT ''
+        partner_logo TEXT DEFAULT '',
+        signature TEXT DEFAULT ''
+      )
+    `);
+    await db.execute(`
+      CREATE TABLE IF NOT EXISTS settings (
+        key TEXT PRIMARY KEY,
+        value TEXT DEFAULT ''
       )
     `);
 
     const result = await db.execute({
-      sql: 'SELECT id, name, course, date, partner_id, partner_name, partner_logo FROM certificates WHERE id = ?',
+      sql: 'SELECT id, name, course, date, partner_id, partner_name, partner_logo, signature FROM certificates WHERE id = ?',
       args: [id],
     });
 
-    if (result.rows.length === 0) {
-      return res.status(404).json({ valid: false });
-    }
+    if (result.rows.length === 0) return res.status(404).json({ valid: false });
 
     const cert = result.rows[0];
+    let signature = cert.signature || '';
+    if (!signature) {
+      const s = await db.execute("SELECT value FROM settings WHERE key = 'signature'");
+      if (s.rows.length > 0) signature = s.rows[0].value || '';
+    }
+
     return res.status(200).json({
       valid: true,
       name: cert.name,
@@ -47,6 +58,7 @@ export default async function handler(req, res) {
       partner_id: cert.partner_id || '',
       partner_name: cert.partner_name || '',
       partner_logo: cert.partner_logo || '',
+      signature: signature || '',
     });
   } catch (err) {
     console.error('Verify error:', err);

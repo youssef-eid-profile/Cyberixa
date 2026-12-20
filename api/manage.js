@@ -21,7 +21,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Ensure tables exist
     await db.execute(`
       CREATE TABLE IF NOT EXISTS certificates (
         id TEXT PRIMARY KEY,
@@ -30,7 +29,8 @@ export default async function handler(req, res) {
         date TEXT,
         partner_id TEXT DEFAULT '',
         partner_name TEXT DEFAULT '',
-        partner_logo TEXT DEFAULT ''
+        partner_logo TEXT DEFAULT '',
+        signature TEXT DEFAULT ''
       )
     `);
 
@@ -42,44 +42,62 @@ export default async function handler(req, res) {
       )
     `);
 
-    // Safe column migration for existing DBs
+    await db.execute(`
+      CREATE TABLE IF NOT EXISTS settings (
+        key TEXT PRIMARY KEY,
+        value TEXT DEFAULT ''
+      )
+    `);
+
     const cols = await db.execute("PRAGMA table_info(certificates)");
     const colNames = cols.rows.map(r => r.name);
     if (!colNames.includes('partner_id')) await db.execute("ALTER TABLE certificates ADD COLUMN partner_id TEXT DEFAULT ''");
     if (!colNames.includes('partner_name')) await db.execute("ALTER TABLE certificates ADD COLUMN partner_name TEXT DEFAULT ''");
     if (!colNames.includes('partner_logo')) await db.execute("ALTER TABLE certificates ADD COLUMN partner_logo TEXT DEFAULT ''");
+    if (!colNames.includes('signature')) await db.execute("ALTER TABLE certificates ADD COLUMN signature TEXT DEFAULT ''");
 
     const type = req.query.type || 'certs';
 
-    // ================= PARTNERS MANAGEMENT =================
+    // ================= SETTINGS (global signature) =================
+    if (type === 'settings') {
+      if (req.method === 'GET') {
+        const result = await db.execute("SELECT key, value FROM settings");
+        const out = {};
+        result.rows.forEach(r => { out[r.key] = r.value; });
+        return res.status(200).json(out);
+      }
+      if (req.method === 'POST') {
+        const { signature } = req.body || {};
+        await db.execute({
+          sql: "INSERT OR REPLACE INTO settings (key, value) VALUES ('signature', ?)",
+          args: [signature || ''],
+        });
+        return res.status(200).json({ success: true });
+      }
+    }
+
+    // ================= PARTNERS =================
     if (type === 'partners') {
       if (req.method === 'GET') {
         const result = await db.execute('SELECT id, name, logo FROM partners ORDER BY name ASC');
         return res.status(200).json(result.rows);
       }
-
       if (req.method === 'POST') {
         const { id, name, logo } = req.body || {};
         if (!id || !name) return res.status(400).json({ error: 'Missing partner ID or name' });
-
         await db.execute({
           sql: 'INSERT OR REPLACE INTO partners (id, name, logo) VALUES (?, ?, ?)',
           args: [id, name, logo || ''],
         });
-
-        // Also keep existing certificates with this partner_id updated with latest name/logo
         await db.execute({
           sql: 'UPDATE certificates SET partner_name = ?, partner_logo = ? WHERE partner_id = ?',
           args: [name, logo || '', id],
         });
-
         return res.status(201).json({ success: true });
       }
-
       if (req.method === 'DELETE') {
         const { id } = req.body || {};
         if (!id) return res.status(400).json({ error: 'Missing partner ID' });
-
         await db.execute({ sql: 'DELETE FROM partners WHERE id = ?', args: [id] });
         await db.execute({
           sql: "UPDATE certificates SET partner_id = '', partner_name = '', partner_logo = '' WHERE partner_id = ?",
@@ -89,25 +107,24 @@ export default async function handler(req, res) {
       }
     }
 
-    // ================= CERTIFICATES MANAGEMENT =================
+    // ================= CERTIFICATES =================
     if (req.method === 'GET') {
-      const result = await db.execute('SELECT id, name, course, date, partner_id, partner_name, partner_logo FROM certificates ORDER BY date DESC');
+      const result = await db.execute('SELECT id, name, course, date, partner_id, partner_name, partner_logo, signature FROM certificates ORDER BY date DESC');
       return res.status(200).json(result.rows);
     }
 
-    // BULK INSERT
     if (req.method === 'POST' && Array.isArray(req.body)) {
       const results = [];
       for (const item of req.body) {
-        const { id, name, course, date, partner_id, partner_name, partner_logo } = item || {};
+        const { id, name, course, date, partner_id, partner_name, partner_logo, signature } = item || {};
         if (!id || !name || !course) {
           results.push({ id, success: false, error: 'Missing fields' });
           continue;
         }
         try {
           await db.execute({
-            sql: 'INSERT INTO certificates (id, name, course, date, partner_id, partner_name, partner_logo) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            args: [id, name, course, date || '', partner_id || '', partner_name || '', partner_logo || ''],
+            sql: 'INSERT INTO certificates (id, name, course, date, partner_id, partner_name, partner_logo, signature) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            args: [id, name, course, date || '', partner_id || '', partner_name || '', partner_logo || '', signature || ''],
           });
           results.push({ id, success: true });
         } catch (e) {
@@ -117,27 +134,22 @@ export default async function handler(req, res) {
       return res.status(200).json({ results });
     }
 
-    // SINGLE INSERT
     if (req.method === 'POST') {
-      const { id, name, course, date, partner_id, partner_name, partner_logo } = req.body || {};
-      if (!id || !name || !course) {
-        return res.status(400).json({ error: 'Missing required fields' });
-      }
+      const { id, name, course, date, partner_id, partner_name, partner_logo, signature } = req.body || {};
+      if (!id || !name || !course) return res.status(400).json({ error: 'Missing required fields' });
       await db.execute({
-        sql: 'INSERT INTO certificates (id, name, course, date, partner_id, partner_name, partner_logo) VALUES (?, ?, ?, ?, ?, ?, ?)',
-        args: [id, name, course, date || '', partner_id || '', partner_name || '', partner_logo || ''],
+        sql: 'INSERT INTO certificates (id, name, course, date, partner_id, partner_name, partner_logo, signature) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        args: [id, name, course, date || '', partner_id || '', partner_name || '', partner_logo || '', signature || ''],
       });
       return res.status(201).json({ success: true });
     }
 
-    // UPDATE PARTNER ON EXISTING CERTIFICATE
     if (req.method === 'PUT') {
-      const { id, partner_id, partner_name, partner_logo } = req.body || {};
+      const { id, partner_id, partner_name, partner_logo, signature } = req.body || {};
       if (!id) return res.status(400).json({ error: 'Missing certificate ID' });
-
       await db.execute({
-        sql: 'UPDATE certificates SET partner_id = ?, partner_name = ?, partner_logo = ? WHERE id = ?',
-        args: [partner_id || '', partner_name || '', partner_logo || '', id],
+        sql: 'UPDATE certificates SET partner_id = ?, partner_name = ?, partner_logo = ?, signature = ? WHERE id = ?',
+        args: [partner_id || '', partner_name || '', partner_logo || '', signature || '', id],
       });
       return res.status(200).json({ success: true });
     }
