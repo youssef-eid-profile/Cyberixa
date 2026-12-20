@@ -468,7 +468,7 @@
                 currentSignature = data.signature || '';
                 const preview = document.getElementById('signaturePreview');
                 preview.innerHTML = currentSignature
-                    ? `<img src="${currentSignature}" alt="Signature" style="max-height:70px; border:1px solid #eee; padding:4px; background:#fff;">`
+                    ? `<img src="${currentSignature}" alt="Signature" style="max-height:100px; border:1px solid #eee; padding:4px; background:#fff;">`
                     : `<span style="color:#999; font-size:0.85rem;">${t().no_signature_yet}</span>`;
             } catch (e) {
                 console.error('Signature load failed', e);
