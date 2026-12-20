@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificate Verification | Cyberixa</title>
+    <title id="page-title">Certificate Verification | Cyberixa</title>
 
     <!-- Favicon -->
     <link rel="icon" href="images/wlogo.png">
@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/wlogo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/wlogo.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
 
@@ -33,6 +33,10 @@
             padding: 20px;
             gap: 20px;
         }
+        html[dir="rtl"] body {
+            font-family: 'Alexandria', sans-serif;
+        }
+
         .card {
             background: white;
             padding: 40px;
@@ -59,6 +63,11 @@
             font-size: 0.8rem;
             border: 1px solid #ddd;
             transition: 0.3s;
+            cursor: pointer;
+        }
+        html[dir="rtl"] .lang-switch {
+            right: auto;
+            left: 15px;
         }
         .lang-switch:hover {
             background: var(--primary-color);
@@ -162,7 +171,7 @@
 <body>
 
     <div class="card">
-        <a id="lang-link" href="verify-ar.html" class="lang-switch">العربية</a>
+        <a id="lang-link" href="#" class="lang-switch" onclick="toggleLang(event)">العربية</a>
 
         <div class="logo">
             <img src="images/logo.png" alt="Cyberixa Logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
@@ -171,66 +180,177 @@
 
         <div id="loading">
             <i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary-color);"></i>
-            <p id="loading-text">Verifying Certificate...</p>
+            <p id="loading-text" data-i18n="loading">Verifying Certificate...</p>
         </div>
 
         <div id="valid-cert" class="hidden">
             <i class="fas fa-check-circle status-icon valid"></i>
-            <h1>CERTIFIED</h1>
-            <p>This is to certify that</p>
+            <h1 data-i18n="valid_title">CERTIFIED</h1>
+            <p data-i18n="valid_intro1">This is to certify that</p>
             <div class="student-name" id="display-name">Student Name</div>
-            <p>has successfully completed</p>
+            <p data-i18n="valid_intro2">has successfully completed</p>
             <div class="course-name" id="display-course">Course Name</div>
             <div class="date" id="display-date">Issued by Cyberixa</div>
-            <a id="report-link" href="#" class="report-link">Report a problem with this certificate</a>
+            <a id="report-link" href="#" class="report-link" data-i18n="report_problem">Report a problem with this certificate</a>
         </div>
 
         <div id="invalid-cert" class="hidden">
             <i class="fas fa-times-circle status-icon invalid"></i>
-            <h1>INVALID CERTIFICATE</h1>
-            <p>We could not find this certificate in our records. Please check the ID or contact support.</p>
+            <h1 data-i18n="invalid_title">INVALID CERTIFICATE</h1>
+            <p id="invalid-desc" data-i18n="invalid_desc">We could not find this certificate in our records. Please check the ID or contact support.</p>
             <a id="support-btn" href="#" class="btn-action btn-danger">
-                <i class="fas fa-envelope"></i> Contact Support
+                <i class="fas fa-envelope"></i> <span data-i18n="contact_support">Contact Support</span>
             </a>
         </div>
 
         <div id="no-input" class="hidden">
-            <h1>Verify Certificate</h1>
-            <p>Enter the ID below, scan the QR code, or upload a QR image.</p>
+            <h1 data-i18n="noinput_title">Verify Certificate</h1>
+            <p data-i18n="noinput_desc">Enter the ID below, scan the QR code, or upload a QR image.</p>
             
             <div class="input-group">
-                <input type="text" id="input-cert-id" class="input-field" placeholder="e.g., CYB-2026-0985">
+                <input type="text" id="input-cert-id" class="input-field" placeholder="e.g., CYB-2026-0985" data-i18n-placeholder="placeholder_id">
                 <button onclick="handleManualVerify()" class="btn-action">
-                    <i class="fas fa-search"></i> Verify ID
+                    <i class="fas fa-search"></i> <span data-i18n="btn_verify_id">Verify ID</span>
                 </button>
                 <button onclick="startScanner()" class="btn-action btn-secondary">
-                    <i class="fas fa-qrcode"></i> Scan QR Code
+                    <i class="fas fa-qrcode"></i> <span data-i18n="btn_scan_qr">Scan QR Code</span>
                 </button>
                 
                 <input type="file" id="qr-file-input" accept="image/*" onchange="handleFileUpload(event)">
                 <button onclick="document.getElementById('qr-file-input').click()" class="btn-action btn-upload">
-                    <i class="fas fa-image"></i> Upload QR Image
+                    <i class="fas fa-image"></i> <span data-i18n="btn_upload_qr">Upload QR Image</span>
                 </button>
             </div>
         </div>
 
         <div id="scanner-section" class="hidden">
-            <h1>Scanning...</h1>
-            <p>Point your camera at the certificate QR code.</p>
+            <h1 data-i18n="scanning_title">Scanning...</h1>
+            <p data-i18n="scanning_desc">Point your camera at the certificate QR code.</p>
             <div id="reader"></div>
             <button onclick="stopScanner()" class="btn-action btn-danger" style="margin-top: 15px;">
-                <i class="fas fa-times"></i> Cancel Scan
+                <i class="fas fa-times"></i> <span data-i18n="btn_cancel_scan">Cancel Scan</span>
             </button>
         </div>
     </div>
 
-    <div class="copyright">&copy; 2026 Cyberixa. All Rights Reserved.<br>
+    <div class="copyright" id="copyright-text">&copy; 2026 Cyberixa. All Rights Reserved.<br>
     Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات</div>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
 
     <script>
+        const translations = {
+            en: {
+                page_title: "Certificate Verification | Cyberixa",
+                loading: "Verifying Certificate...",
+                scanning_image: "Scanning image...",
+                valid_title: "CERTIFIED",
+                valid_intro1: "This is to certify that",
+                valid_intro2: "has successfully completed",
+                issued_by: (date) => `Issued: ${date} | Cyberixa`,
+                report_problem: "Report a problem with this certificate",
+                invalid_title: "INVALID CERTIFICATE",
+                invalid_desc: "We could not find this certificate in our records. Please check the ID or contact support.",
+                connection_error: "Connection error. Please try again later.",
+                contact_support: "Contact Support",
+                noinput_title: "Verify Certificate",
+                noinput_desc: "Enter the ID below, scan the QR code, or upload a QR image.",
+                placeholder_id: "e.g., CYB-2026-0985",
+                btn_verify_id: "Verify ID",
+                btn_scan_qr: "Scan QR Code",
+                btn_upload_qr: "Upload QR Image",
+                scanning_title: "Scanning...",
+                scanning_desc: "Point your camera at the certificate QR code.",
+                btn_cancel_scan: "Cancel Scan",
+                enter_id_alert: "Please enter a Certificate ID",
+                camera_error: "Could not access camera.",
+                qr_not_found_alert: "Could not detect a QR code in the uploaded image. Please crop closely around the QR code or try a clearer image.",
+                report_subject: "Issue with Certificate: ",
+                support_subject: "Inquiry: Invalid Certificate",
+                support_body: (id) => `I tried to verify ID: ${id}`,
+                copyright: "&copy; 2026 Cyberixa. All Rights Reserved.<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات"
+            },
+            ar: {
+                page_title: "التحقق من الشهادة | Cyberixa",
+                loading: "جارٍ التحقق من الشهادة...",
+                scanning_image: "جارٍ مسح الصورة...",
+                valid_title: "شهادة معتمدة",
+                valid_intro1: "تشهد الشركة بأن",
+                valid_intro2: "قد أتم بنجاح",
+                issued_by: (date) => `تاريخ الإصدار: ${date} | Cyberixa`,
+                report_problem: "الإبلاغ عن مشكلة في هذه الشهادة",
+                invalid_title: "شهادة غير صالحة",
+                invalid_desc: "لم نتمكن من العثور على هذه الشهادة في سجلاتنا. يرجى التحقق من الرقم أو الاتصال بالدعم.",
+                connection_error: "خطأ في الاتصال. يرجى المحاولة لاحقاً.",
+                contact_support: "تواصل مع الدعم",
+                noinput_title: "التحقق من الشهادة",
+                noinput_desc: "أدخل الرقم التعريفي أدناه، أو امسح رمز QR، أو ارفع صورة لرمز QR.",
+                placeholder_id: "مثال: CYB-2026-0985",
+                btn_verify_id: "تحقق",
+                btn_scan_qr: "مسح رمز QR",
+                btn_upload_qr: "رفع صورة رمز QR",
+                scanning_title: "جارٍ المسح...",
+                scanning_desc: "وجه الكاميرا نحو رمز الاستجابة السريعة على الشهادة.",
+                btn_cancel_scan: "إلغاء المسح",
+                enter_id_alert: "يرجى إدخال رقم الشهادة",
+                camera_error: "تعذر الوصول إلى الكاميرا.",
+                qr_not_found_alert: "تعذر اكتشاف رمز QR في الصورة المرفوعة. يرجى قص الصورة حول رمز QR أو تجربة صورة أوضح.",
+                report_subject: "مشكلة في الشهادة: ",
+                support_subject: "استفسار: شهادة غير صالحة",
+                support_body: (id) => `حاولت التحقق من الرقم: ${id}`,
+                copyright: "&copy; 2026 سايبركسا. جميع الحقوق محفوظة<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات"
+            }
+        };
+
+        function getLang() {
+            const params = new URLSearchParams(location.search);
+            if (params.get('lang') === 'ar' || params.get('lang') === 'en') return params.get('lang');
+            return localStorage.getItem('cyberixa_lang') || 'en';
+        }
+
+        let currentLang = getLang();
+
+        function t() {
+            return translations[currentLang];
+        }
+
+        function applyLang(lang) {
+            currentLang = lang;
+            const isAr = lang === 'ar';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+            const tr = translations[lang];
+            document.getElementById('page-title').textContent = tr.page_title;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (tr[key] !== undefined && typeof tr[key] === 'string') el.innerHTML = tr[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (tr[key]) el.placeholder = tr[key];
+            });
+
+            document.getElementById('copyright-text').innerHTML = tr.copyright;
+
+            const langLink = document.getElementById('lang-link');
+            langLink.textContent = isAr ? 'English' : 'العربية';
+
+            localStorage.setItem('cyberixa_lang', lang);
+        }
+
+        function toggleLang(e) {
+            e.preventDefault();
+            const next = currentLang === 'ar' ? 'en' : 'ar';
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', next);
+            window.history.replaceState({}, '', url);
+            applyLang(next);
+        }
+
         const API_ENDPOINT = '/api/verify'; 
         const params = new URLSearchParams(window.location.search);
         const urlId = params.get('id'); 
@@ -244,23 +364,31 @@
 
         let html5QrCode;
 
+        applyLang(getLang());
+
         if (urlId) {
             verifyCertificate(urlId);
         } else {
             loadingEl.style.display = 'none';
             noInputEl.classList.remove('hidden');
         }
-        
-        document.getElementById('lang-link').href = `verify-ar.html${window.location.search}`;
 
         function handleManualVerify() {
             const inputId = document.getElementById('input-cert-id').value.trim();
-            if (!inputId) { alert("Please enter a Certificate ID"); return; }
-            window.history.replaceState({}, '', `verify.html?id=${inputId}`);
+            if (!inputId) { alert(t().enter_id_alert); return; }
+            updateUrlWithIdAndLang(inputId);
             noInputEl.classList.add('hidden');
             loadingEl.style.display = 'block';
-            loadingText.innerText = "Verifying Certificate...";
+            loadingText.innerText = t().loading;
             verifyCertificate(inputId);
+        }
+
+        function updateUrlWithIdAndLang(certId) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('id', certId);
+            if (currentLang === 'ar') url.searchParams.set('lang', 'ar');
+            else url.searchParams.delete('lang');
+            window.history.replaceState({}, '', url);
         }
 
         document.getElementById('input-cert-id').addEventListener('keypress', (e) => {
@@ -273,7 +401,7 @@
             html5QrCode = new Html5Qrcode("reader");
             const config = { fps: 10, qrbox: { width: 250, height: 250 } };
             html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, onScanFailure)
-                .catch((err) => { alert("Could not access camera."); stopScanner(); });
+                .catch((err) => { alert(t().camera_error); stopScanner(); });
         }
 
         function stopScanner() {
@@ -296,7 +424,7 @@
 
             noInputEl.classList.add('hidden');
             loadingEl.style.display = 'block';
-            loadingText.innerText = "Scanning image...";
+            loadingText.innerText = t().scanning_image;
 
             let tempReaderDiv = document.getElementById('file-reader-temp');
             if (!tempReaderDiv) {
@@ -308,17 +436,15 @@
 
             const fileScanner = new Html5Qrcode("file-reader-temp");
 
-            // 1) Try full native resolution first
             fileScanner.scanFile(file, true)
                 .then(decodedText => {
                     fileScanner.clear();
                     const idToVerify = extractCertId(decodedText);
-                    window.history.replaceState({}, '', `verify.html?id=${idToVerify}`);
-                    loadingText.innerText = "Verifying Certificate...";
+                    updateUrlWithIdAndLang(idToVerify);
+                    loadingText.innerText = t().loading;
                     verifyCertificate(idToVerify);
                 })
                 .catch(async () => {
-                    // 2) Fallback: crop center/bottom regions and upscale 2x, try multiple crops
                     try {
                         const cropVariants = await buildCropVariants(file);
                         let decodedText = null;
@@ -329,39 +455,37 @@
                                 decodedText = await s.scanFile(cropFile, false);
                                 s.clear();
                                 if (decodedText) break;
-                            } catch (e) { /* try next crop */ }
+                            } catch (e) {}
                         }
 
                         if (!decodedText) throw new Error("No QR found");
 
                         const idToVerify = extractCertId(decodedText);
-                        window.history.replaceState({}, '', `verify.html?id=${idToVerify}`);
-                        loadingText.innerText = "Verifying Certificate...";
+                        updateUrlWithIdAndLang(idToVerify);
+                        loadingText.innerText = t().loading;
                         verifyCertificate(idToVerify);
                     } catch (err2) {
                         fileScanner.clear();
                         loadingEl.style.display = 'none';
                         noInputEl.classList.remove('hidden');
-                        loadingText.innerText = "Verifying Certificate...";
-                        alert("Could not detect a QR code in the uploaded image. Please crop closely around the QR code or try a clearer image.");
+                        loadingText.innerText = t().loading;
+                        alert(t().qr_not_found_alert);
                     }
                 });
 
             event.target.value = '';
         }
 
-        // Build several cropped + upscaled variants of the image to improve QR detection
         function buildCropVariants(file) {
             return new Promise((resolve, reject) => {
                 const img = new Image();
                 img.onload = () => {
                     const variants = [];
                     const regions = [
-                        // { sx ratio, sy ratio, sw ratio, sh ratio }
-                        { sx: 0.55, sy: 0.55, sw: 0.45, sh: 0.45 }, // bottom-right (English cert QR)
-                        { sx: 0.0,  sy: 0.55, sw: 0.45, sh: 0.45 }, // bottom-left (Arabic cert QR)
-                        { sx: 0.25, sy: 0.25, sw: 0.50, sh: 0.50 }, // center
-                        { sx: 0.0,  sy: 0.0,  sw: 1.0,  sh: 1.0  }  // full upscaled
+                        { sx: 0.55, sy: 0.55, sw: 0.45, sh: 0.45 },
+                        { sx: 0.0,  sy: 0.55, sw: 0.45, sh: 0.45 },
+                        { sx: 0.25, sy: 0.25, sw: 0.50, sh: 0.50 },
+                        { sx: 0.0,  sy: 0.0,  sw: 1.0,  sh: 1.0  }
                     ];
 
                     let pending = regions.length;
@@ -400,8 +524,8 @@
                 scannerEl.classList.add('hidden');
                 const idToVerify = extractCertId(decodedText);
                 loadingEl.style.display = 'block';
-                loadingText.innerText = "Verifying Certificate...";
-                window.history.replaceState({}, '', `verify.html?id=${idToVerify}`);
+                loadingText.innerText = t().loading;
+                updateUrlWithIdAndLang(idToVerify);
                 verifyCertificate(idToVerify);
             });
         }
@@ -417,9 +541,11 @@
                 if (response.ok && result.valid) {
                     document.getElementById('display-name').innerText = result.name;
                     document.getElementById('display-course').innerText = result.course;
-                    if(result.date) document.getElementById('display-date').innerText = `Issued: ${result.date} | Cyberixa`;
+                    if (result.date) {
+                        document.getElementById('display-date').innerText = t().issued_by(result.date);
+                    }
                     
-                    const subject = encodeURIComponent("Issue with Certificate: " + result.name);
+                    const subject = encodeURIComponent(t().report_subject + result.name);
                     const body = encodeURIComponent(`ID: ${idToVerify}\nName: ${result.name}`);
                     document.getElementById('report-link').href = `mailto:cyberixa.eg@gmail.com?subject=${subject}&body=${body}`;
                     validEl.classList.remove('hidden');
@@ -428,14 +554,14 @@
                 }
             } catch (error) {
                 loadingEl.style.display = 'none'; invalidEl.classList.remove('hidden');
-                document.querySelector('#invalid-cert p').innerText = "Connection error. Please try again later.";
+                document.getElementById('invalid-desc').innerText = t().connection_error;
                 setupSupportEmail(idToVerify);
             }
         }
 
         function setupSupportEmail(id) {
-            const subject = encodeURIComponent("Inquiry: Invalid Certificate");
-            const body = encodeURIComponent(`I tried to verify ID: ${id}`);
+            const subject = encodeURIComponent(t().support_subject);
+            const body = encodeURIComponent(t().support_body(id));
             document.getElementById('support-btn').href = `mailto:cyberixa.eg@gmail.com?subject=${subject}&body=${body}`;
         }
     </script>

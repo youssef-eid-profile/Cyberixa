@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Certificate | Cyberixa</title>
+  <title id="page-title">Certificate | Cyberixa</title>
 
   <!-- Favicon -->
   <link rel="icon" href="images/wlogo.png">
@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -39,6 +39,9 @@
       min-height: 100vh;
       padding: 24px;
       gap: 18px;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Alexandria', 'Inter', sans-serif;
     }
 
     .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
@@ -67,6 +70,9 @@
       width: 100%; height: 220px;
       pointer-events: none;
       z-index: 0;
+    }
+    html[dir="rtl"] .wave-bg {
+      transform: scaleX(-1);
     }
 
     /* Top 75% (3/4) */
@@ -133,6 +139,9 @@
       height: 100%;
       padding-bottom: 4px;
     }
+    html[dir="rtl"] .instructor-info {
+      text-align: right;
+    }
 
     .qr-section {
       display: flex;
@@ -152,7 +161,7 @@
       border: 1px solid #e4e7ec;
     }
     .qr-caption { font-size: 10px; color: var(--text-muted); }
-    .cert-id { font-size: 11px; color: var(--text-muted); letter-spacing: 0.01em; }
+    .cert-id { font-size: 11px; color: var(--text-muted); letter-spacing: 0.01em; direction: ltr; }
 
     .date-info {
       text-align: right;
@@ -162,6 +171,9 @@
       flex: 1;
       align-self: flex-end;
       padding-bottom: 4px;
+    }
+    html[dir="rtl"] .date-info {
+      text-align: left;
     }
     .date-info .date-value { font-weight: 700; }
 
@@ -178,38 +190,96 @@
   <div id="root" style="display:flex;flex-direction:column;align-items:center;gap:18px;"></div>
 
   <script>
+    const translations = {
+      en: {
+        page_title: "Certificate | Cyberixa",
+        loading: "Loading certificate...",
+        no_id: "No certificate ID provided.",
+        not_found: "Certificate not found or invalid.",
+        connection_error: "Connection error.",
+        print_btn: "🖨️ Print / Save as PDF",
+        download_btn: "📥 Download as Image",
+        close_btn: "Close",
+        intro: "This certificate is awarded to",
+        completed: "for successfully completing",
+        offered_by: (partner) => `offered by ${partner}<br />through the Cyberixa Training Sector.`,
+        default_partner: "Cyberixa Training Sector",
+        sig1: "Authorized Signature",
+        sig2: "Cyberixa Training Sector",
+        scan_verify: "Scan to verify",
+        date_label: "Completion Date",
+        image_error: "Could not generate the image. Please use Print / Save as PDF instead.",
+        verify_url: (certId) => `https://cyberixa.vercel.app/verify.html?id=${encodeURIComponent(certId)}`
+      },
+      ar: {
+        page_title: "الشهادة | Cyberixa",
+        loading: "جارٍ تحميل الشهادة...",
+        no_id: "لم يتم توفير رقم الشهادة.",
+        not_found: "الشهادة غير موجودة أو غير صالحة.",
+        connection_error: "خطأ في الاتصال.",
+        print_btn: "🖨️ طباعة / حفظ PDF",
+        download_btn: "📥 تحميل كصورة",
+        close_btn: "إغلاق",
+        intro: "تمنح هذه الشهادة إلى",
+        completed: "لإتمامه بنجاح دورة",
+        offered_by: (partner) => `مقدمة من ${partner}<br />من خلال Cyberixa Training Sector.`,
+        default_partner: "Cyberixa Training Sector",
+        sig1: "التوقيع المعتمد",
+        sig2: "Cyberixa Training Sector",
+        scan_verify: "امسح للتحقق",
+        date_label: "تاريخ الإتمام",
+        image_error: "تعذر إنشاء الصورة. يرجى استخدام خيار طباعة / حفظ PDF بدلاً من ذلك.",
+        verify_url: (certId) => `https://cyberixa.vercel.app/verify-ar.html?id=${encodeURIComponent(certId)}`
+      }
+    };
+
+    function getLang() {
+      const params = new URLSearchParams(location.search);
+      if (params.get('lang') === 'ar' || params.get('lang') === 'en') return params.get('lang');
+      return localStorage.getItem('cyberixa_lang') || 'en';
+    }
+
+    const currentLang = getLang();
+    const isAr = currentLang === 'ar';
+    const t = translations[currentLang];
+
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+    document.title = t.page_title;
+    localStorage.setItem('cyberixa_lang', currentLang);
+
     const API_ENDPOINT = '/api/verify';
     const params = new URLSearchParams(location.search);
     const id = params.get('id');
     const root = document.getElementById('root');
 
     if (!id) {
-      root.innerHTML = '<p style="color:#e74c3c;font-size:1.2rem;">No certificate ID provided.</p>';
+      root.innerHTML = `<p style="color:#e74c3c;font-size:1.2rem;">${t.no_id}</p>`;
     } else {
       loadCertificate(id);
     }
 
     async function loadCertificate(certId) {
-      root.innerHTML = '<p style="margin-top:40px;">Loading certificate...</p>';
+      root.innerHTML = `<p style="margin-top:40px;">${t.loading}</p>`;
       try {
         const res = await fetch(`${API_ENDPOINT}?id=${encodeURIComponent(certId)}`);
         const data = await res.json();
         if (!res.ok || !data.valid) {
-          root.innerHTML = '<p style="color:#e74c3c;font-size:1.2rem;">Certificate not found or invalid.</p>';
+          root.innerHTML = `<p style="color:#e74c3c;font-size:1.2rem;">${t.not_found}</p>`;
           return;
         }
 
         const dateStr = data.date || new Date().toISOString().slice(0, 10);
-        const partnerName = data.partner_name || 'Cyberixa Training Sector';
+        const partnerName = data.partner_name || t.default_partner;
         const partnerLogoHtml = data.partner_logo
           ? `<div class="partner-logo"><img src="${data.partner_logo}" alt="Partner Logo" crossorigin="anonymous"></div>`
           : '';
 
         root.innerHTML = `
           <div class="actions">
-            <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
-            <button class="btn btn-download" onclick="downloadAsImage('${escapeHtml(certId)}')">📥 Download as Image</button>
-            <button class="btn btn-secondary" onclick="window.close()">Close</button>
+            <button class="btn" onclick="window.print()">${t.print_btn}</button>
+            <button class="btn btn-download" onclick="downloadAsImage('${escapeHtml(certId)}')">${t.download_btn}</button>
+            <button class="btn btn-secondary" onclick="window.close()">${t.close_btn}</button>
           </div>
 
           <div class="certificate" id="certificate">
@@ -240,13 +310,12 @@
               </div>
 
               <div class="body-content">
-                <p class="intro-text">This certificate is awarded to</p>
+                <p class="intro-text">${t.intro}</p>
                 <h1 class="recipient-name">${escapeHtml(data.name)}</h1>
-                <p class="completion-text">for successfully completing</p>
+                <p class="completion-text">${t.completed}</p>
                 <h2 class="course-title">${escapeHtml(data.course)}</h2>
                 <p class="offered-by">
-                  offered by ${escapeHtml(partnerName)}<br />
-                  through the Cyberixa Training Sector.
+                  ${t.offered_by(escapeHtml(partnerName))}
                 </p>
               </div>
             </div>
@@ -255,25 +324,25 @@
             <div class="bottom-section">
               <div class="instructor-info">
                 <div><strong>Cyberixa</strong></div>
-                <div>Authorized Signature</div>
-                <div>Cyberixa Training Sector</div>
+                <div>${t.sig1}</div>
+                <div>${t.sig2}</div>
               </div>
 
               <div class="qr-section">
                 <div id="qrcode"></div>
-                <div class="qr-caption">Scan to verify</div>
+                <div class="qr-caption">${t.scan_verify}</div>
                 <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
               </div>
 
               <div class="date-info">
                 <div class="date-value">${escapeHtml(dateStr)}</div>
-                <div>Completion Date</div>
+                <div>${t.date_label}</div>
               </div>
             </div>
           </div>
         `;
 
-        const verifyUrl = `https://cyberixa.vercel.app/verify.html?id=${encodeURIComponent(certId)}`;
+        const verifyUrl = t.verify_url(certId);
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
           width: 96,
@@ -284,7 +353,7 @@
         });
 
       } catch (e) {
-        root.innerHTML = '<p style="color:#e74c3c;font-size:1.2rem;">Connection error.</p>';
+        root.innerHTML = `<p style="color:#e74c3c;font-size:1.2rem;">${t.connection_error}</p>`;
       }
     }
 
@@ -303,7 +372,7 @@
         link.href = canvas.toDataURL('image/png');
         link.click();
       } catch (err) {
-        alert('Could not generate the image. Please use Print / Save as PDF instead.');
+        alert(t.image_error);
         console.error(err);
       }
     }

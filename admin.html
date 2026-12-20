@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Cyberixa</title>
+    <title id="page-title">Admin Dashboard | Cyberixa</title>
 
     <!-- Favicon -->
     <link rel="icon" href="images/wlogo.png">
@@ -11,17 +11,21 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/wlogo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/wlogo.png">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Inter', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
+        html[dir="rtl"] body { font-family: 'Alexandria', sans-serif; }
+
         .container { max-width: 1150px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         
         .logo { margin-bottom: 25px; text-align: center; }
         .logo img { height: 75px; width: auto; }
         .logo-fallback { display: none; font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 700; color: #004e92; text-align: center; }
         .header-left .logo { margin-bottom: 0; text-align: left; }
+        html[dir="rtl"] .header-left .logo { text-align: right; }
         .header-left .logo-fallback { text-align: left; font-size: 1.6rem; }
+        html[dir="rtl"] .header-left .logo-fallback { text-align: right; }
 
         .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
         .header-left { display: flex; align-items: center; gap: 15px; }
@@ -31,8 +35,10 @@
 
         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: middle; }
+        html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
         th { background-color: #f8f9fa; }
-        .btn { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: 0.2s; text-decoration: none; display: inline-block; }
+
+        .btn { padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: 0.2s; text-decoration: none; display: inline-block; font-family: inherit; }
         .btn-danger { background: #e74c3c; color: white; }
         .btn-primary { background: #004e92; color: white; }
         .btn-success { background: #2ecc71; color: white; }
@@ -51,6 +57,7 @@
         .hidden { display: none !important; }
         
         .lang-switch-login { position: absolute; top: 15px; right: 15px; font-size: 0.8rem; }
+        html[dir="rtl"] .lang-switch-login { right: auto; left: 15px; }
 
         .copyright { text-align: center; padding-top: 20px; margin-top: 30px; border-top: 1px solid #eee; font-size: 0.9rem; color: #888; line-height: 1.8; width: 100%; }
         #loginOverlay .copyright { position: absolute; bottom: 20px; color: #fff; border-top: none; }
@@ -58,8 +65,6 @@
         .partner-card { display: flex; align-items: center; gap: 15px; padding: 10px 15px; background: #fff; border: 1px solid #e1e4e8; border-radius: 8px; margin-top: 10px; }
         .partner-card img { max-height: 45px; max-width: 120px; object-fit: contain; }
         .partner-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-        .badge-partner { display: inline-block; font-size: 0.78rem; background: #e8f4fd; color: #004e92; padding: 3px 8px; border-radius: 12px; margin-top: 4px; font-weight: 600; }
-        .partner-logo-mini { height: 24px; max-width: 50px; object-fit: contain; vertical-align: middle; margin-right: 6px; }
     </style>
 </head>
 <body>
@@ -67,22 +72,21 @@
     <!-- Login Screen -->
     <div id="loginOverlay">
         <div class="login-box">
-            <a href="admin-ar.html" class="btn btn-outline lang-switch-login">العربية</a>
+            <a href="#" id="lang-switch-login" class="btn btn-outline lang-switch-login" onclick="toggleLang(event)">العربية</a>
 
             <div class="logo">
                 <img src="images/logo.png" alt="Cyberixa Logo" onerror="this.style.display='none'; document.getElementById('login-logo-fallback').style.display='block';">
                 <div id="login-logo-fallback" class="logo-fallback">CYBERIXA</div>
             </div>
 
-            <h2>Admin Login</h2>
-            <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Enter Admin Password</p>
-            <input type="password" id="passwordInput" placeholder="Password" style="width: 100%; margin-bottom: 10px;" onkeydown="if(event.key==='Enter') login()">
-            <button onclick="login()" class="btn btn-primary" style="width: 100%;">Login</button>
-            <p id="loginError" style="color:red; font-size:0.8rem; margin-top:10px; display:none;">Incorrect Password</p>
+            <h2 id="login-title" data-i18n="login_title">Admin Login</h2>
+            <p id="login-desc" style="color: #666; font-size: 0.9rem; margin-bottom: 20px;" data-i18n="login_desc">Enter Admin Password</p>
+            <input type="password" id="passwordInput" placeholder="Password" data-i18n-placeholder="login_placeholder" style="width: 100%; margin-bottom: 10px;" onkeydown="if(event.key==='Enter') login()">
+            <button onclick="login()" class="btn btn-primary" style="width: 100%;" data-i18n="login_btn">Login</button>
+            <p id="loginError" style="color:red; font-size:0.8rem; margin-top:10px; display:none;" data-i18n="login_error">Incorrect Password</p>
         </div>
 
-        <div class="copyright">&copy; 2026 Cyberixa. All Rights Reserved.<br>
-        Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات</div>
+        <div class="copyright" id="login-copyright"></div>
     </div>
 
     <!-- Main Dashboard -->
@@ -94,27 +98,27 @@
                     <img src="images/logo.png" alt="Cyberixa" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').style.display='block';">
                     <div id="header-logo-fallback" class="logo-fallback">CYBERIXA</div>
                 </div>
-                <h1>Manage Certificates &amp; Partners</h1>
+                <h1 id="dashboard-title" data-i18n="dashboard_title">Manage Certificates &amp; Partners</h1>
             </div>
             <div class="header-right">
-                <a href="admin-ar.html" class="btn btn-outline" title="Switch to Arabic">AR</a>
-                <button onclick="logout()" class="btn btn-danger" style="font-size: 0.8rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                <a href="#" id="lang-switch-dashboard" class="btn btn-outline" onclick="toggleLang(event)">AR</a>
+                <button onclick="logout()" class="btn btn-danger" style="font-size: 0.8rem;"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout_btn">Logout</span></button>
             </div>
         </div>
 
         <!-- Add New Student Form -->
         <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e1e4e8;">
-            <h3 style="margin-top:0;"><i class="fas fa-plus-circle" style="color: #004e92;"></i> Add New Student</h3>
+            <h3 style="margin-top:0;"><i class="fas fa-plus-circle" style="color: #004e92;"></i> <span data-i18n="add_student_title">Add New Student</span></h3>
             
             <div class="form-row">
                 <div class="input-group">
-                    <input type="text" id="newId" placeholder="Cert ID (e.g., CYB-2026-0985)">
+                    <input type="text" id="newId" placeholder="Cert ID (e.g., CYB-2026-0985)" data-i18n-placeholder="placeholder_new_id">
                     <button onclick="generateId()" class="btn btn-outline" title="Generate ID"><i class="fas fa-magic"></i></button>
                 </div>
-                <input type="text" id="newName" placeholder="Student Name">
+                <input type="text" id="newName" placeholder="Student Name" data-i18n-placeholder="placeholder_student_name">
             </div>
             <div class="form-row">
-                <input type="text" id="newCourse" placeholder="Course Name">
+                <input type="text" id="newCourse" placeholder="Course Name" data-i18n-placeholder="placeholder_course">
                 <input type="date" id="newDate">
             </div>
             <div class="form-row">
@@ -122,61 +126,230 @@
                     <option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>
                 </select>
             </div>
-            <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> Add Certificate</button>
+            <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> <span data-i18n="btn_add_cert">Add Certificate</span></button>
 
             <!-- Bulk CSV Upload -->
             <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
-                <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> Bulk Upload (CSV)</h4>
-                <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;">
+                <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> <span data-i18n="bulk_title">Bulk Upload (CSV)</span></h4>
+                <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;" data-i18n="bulk_desc">
                     CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)
                 </p>
                 <input type="file" id="csvFileInput" accept=".csv,text/csv" style="margin-bottom: 10px;">
-                <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> Upload CSV</button>
+                <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_csv">Upload CSV</span></button>
             </div>
         </div>
 
         <!-- Contracting Parties Section -->
         <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #e1e4e8;">
-            <h3 style="margin-top:0;"><i class="fas fa-handshake" style="color: #004e92;"></i> Contracting Parties (Partners)</h3>
-            <p style="font-size: 0.88rem; color: #555; margin-top: 0;">Add partner organizations (e.g., Borg El Arab Technological University / BATU) and upload their logo to display on assigned certificates.</p>
+            <h3 style="margin-top:0;"><i class="fas fa-handshake" style="color: #004e92;"></i> <span data-i18n="partners_title">Contracting Parties (Partners)</span></h3>
+            <p style="font-size: 0.88rem; color: #555; margin-top: 0;" data-i18n="partners_desc">Add partner organizations (e.g., Borg El Arab Technological University / BATU) and upload their logo to display on assigned certificates.</p>
 
             <div class="form-row">
-                <input type="text" id="partnerId" placeholder="Partner Code (e.g., BATU)">
-                <input type="text" id="partnerName" placeholder="Partner Full Name (e.g., Borg El Arab Technological University)">
+                <input type="text" id="partnerId" placeholder="Partner Code (e.g., BATU)" data-i18n-placeholder="placeholder_partner_id">
+                <input type="text" id="partnerName" placeholder="Partner Full Name (e.g., Borg El Arab Technological University)" data-i18n-placeholder="placeholder_partner_name">
             </div>
             <div class="form-row">
                 <input type="file" id="partnerLogoFile" accept="image/*">
-                <button onclick="addPartner()" class="btn btn-primary"><i class="fas fa-plus"></i> Add / Update Partner</button>
+                <button onclick="addPartner()" class="btn btn-primary"><i class="fas fa-plus"></i> <span data-i18n="btn_add_partner">Add / Update Partner</span></button>
             </div>
 
             <div id="partnersList" class="partner-list"></div>
         </div>
 
         <!-- Table List -->
-        <h3><i class="fas fa-list"></i> Issued Certificates</h3>
+        <h3><i class="fas fa-list"></i> <span data-i18n="table_title">Issued Certificates</span></h3>
         <table id="certTable">
             <thead>
                 <tr>
-                    <th>ID</th>
-                    <th>Name</th>
-                    <th>Course</th>
-                    <th>Date</th>
-                    <th>Contracting Party</th>
-                    <th style="width: 180px;">Verification Link</th>
-                    <th style="width: 140px;">Action</th>
+                    <th data-i18n="th_id">ID</th>
+                    <th data-i18n="th_name">Name</th>
+                    <th data-i18n="th_course">Course</th>
+                    <th data-i18n="th_date">Date</th>
+                    <th data-i18n="th_partner">Contracting Party</th>
+                    <th style="width: 180px;" data-i18n="th_link">Verification Link</th>
+                    <th style="width: 140px;" data-i18n="th_action">Action</th>
                 </tr>
             </thead>
             <tbody></tbody>
         </table>
 
-        <div class="copyright">&copy; 2026 Cyberixa. All Rights Reserved.<br>
-        Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات</div>
+        <div class="copyright" id="dashboard-copyright"></div>
     </div>
 
     <script>
+        const translations = {
+            en: {
+                page_title: "Admin Dashboard | Cyberixa",
+                login_title: "Admin Login",
+                login_desc: "Enter Admin Password",
+                login_placeholder: "Password",
+                login_btn: "Login",
+                login_error: "Incorrect Password",
+                dashboard_title: "Manage Certificates & Partners",
+                logout_btn: "Logout",
+                add_student_title: "Add New Student",
+                placeholder_new_id: "Cert ID (e.g., CYB-2026-0985)",
+                placeholder_student_name: "Student Name",
+                placeholder_course: "Course Name",
+                btn_add_cert: "Add Certificate",
+                bulk_title: "Bulk Upload (CSV)",
+                bulk_desc: "CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)",
+                btn_upload_csv: "Upload CSV",
+                partners_title: "Contracting Parties (Partners)",
+                partners_desc: "Add partner organizations (e.g., Borg El Arab Technological University / BATU) and upload their logo to display on assigned certificates.",
+                placeholder_partner_id: "Partner Code (e.g., BATU)",
+                placeholder_partner_name: "Partner Full Name (e.g., Borg El Arab Technological University)",
+                btn_add_partner: "Add / Update Partner",
+                table_title: "Issued Certificates",
+                th_id: "ID",
+                th_name: "Name",
+                th_course: "Course",
+                th_date: "Date",
+                th_partner: "Contracting Party",
+                th_link: "Verification Link",
+                th_action: "Action",
+                default_partner_option: "-- Contracting Party (Optional) / Cyberixa Only --",
+                none_partner_option: "-- None (Cyberixa) --",
+                no_partners: "No contracting parties added yet.",
+                no_certs: "No certificates found.",
+                alert_fill_partner: "Please fill Partner Code and Full Name",
+                alert_partner_saved: "Partner Saved!",
+                alert_partner_error: "Error saving partner.",
+                confirm_delete_partner: (id) => `Delete partner ${id}? Assigned certificates will revert to Cyberixa only.`,
+                alert_partner_delete_error: "Error deleting partner",
+                alert_fill_cert: "Please fill ID, Name, and Course",
+                alert_cert_added: "Certificate Added Successfully!",
+                alert_cert_add_error: "Error adding certificate.",
+                confirm_delete_cert: (id) => `Are you sure you want to delete ${id}?`,
+                alert_cert_delete_error: "Error deleting",
+                alert_link_copied: "Link copied!",
+                prompt_copy_link: "Copy this link:",
+                alert_csv_select: "Please select a CSV file",
+                alert_csv_empty: "CSV is empty",
+                alert_bulk_done: (ok, fail) => `Bulk upload finished.\nSuccess: ${ok}\nFailed: ${fail}`,
+                alert_bulk_failed: "Bulk upload failed",
+                alert_connection_error: "Connection error",
+                alert_partner_update_error: "Error updating partner",
+                copyright: "&copy; 2026 Cyberixa. All Rights Reserved.<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات",
+                verify_base: "verify.html",
+                certificate_base: "certificate.html"
+            },
+            ar: {
+                page_title: "لوحة تحكم المسؤول | Cyberixa",
+                login_title: "تسجيل دخول المسؤول",
+                login_desc: "أدخل كلمة مرور المسؤول",
+                login_placeholder: "كلمة المرور",
+                login_btn: "دخول",
+                login_error: "كلمة المرور غير صحيحة",
+                dashboard_title: "إدارة الشهادات والجهات المتعاقدة",
+                logout_btn: "خروج",
+                add_student_title: "إضافة طالب جديد",
+                placeholder_new_id: "رقم الشهادة (مثال: CYB-2026-0001)",
+                placeholder_student_name: "اسم الطالب",
+                placeholder_course: "اسم الدورة",
+                btn_add_cert: "إضافة شهادة",
+                bulk_title: "رفع شهادات متعدد (CSV)",
+                bulk_desc: "أعمدة الملف: <code>id,name,course,date,partner_name_or_id</code> (صف العناوين اختياري)",
+                btn_upload_csv: "رفع الملف",
+                partners_title: "الجهات المتعاقدة (الشركاء)",
+                partners_desc: "أضف الجهات المتعاقدة (مثل جامعة برج العرب التكنولوجية BATU) وارفع شعارها ليظهر تلقائياً على شهادات الطلاب المرتبطين بها.",
+                placeholder_partner_id: "كود الجهة (مثال: BATU)",
+                placeholder_partner_name: "الاسم الكامل للجهة (مثال: Borg El Arab Technological University)",
+                btn_add_partner: "إضافة / تحديث الجهة",
+                table_title: "الشهادات المصدرة",
+                th_id: "الرقم التعريفي",
+                th_name: "الاسم",
+                th_course: "الدورة",
+                th_date: "التاريخ",
+                th_partner: "الجهة المتعاقدة",
+                th_link: "رابط التحقق",
+                th_action: "خيارات",
+                default_partner_option: "-- الجهة المتعاقدة (اختياري) / Cyberixa فقط --",
+                none_partner_option: "-- بدون (Cyberixa) --",
+                no_partners: "لم يتم إضافة جهات متعاقدة بعد.",
+                no_certs: "لا توجد شهادات.",
+                alert_fill_partner: "يرجى إدخال كود الجهة والاسم الكامل",
+                alert_partner_saved: "تم حفظ الجهة المتعاقدة!",
+                alert_partner_error: "خطأ في حفظ الجهة.",
+                confirm_delete_partner: (id) => `حذف الجهة ${id}؟ ستعود شهادات الطلاب المرتبطين بها إلى Cyberixa فقط.`,
+                alert_partner_delete_error: "خطأ في الحذف",
+                alert_fill_cert: "يرجى ملء الرقم، الاسم، والدورة",
+                alert_cert_added: "تمت إضافة الشهادة بنجاح!",
+                alert_cert_add_error: "خطأ في إضافة الشهادة.",
+                confirm_delete_cert: (id) => `هل أنت متأكد من حذف الشهادة رقم ${id}؟`,
+                alert_cert_delete_error: "خطأ في الحذف",
+                alert_link_copied: "تم نسخ الرابط!",
+                prompt_copy_link: "انسخ هذا الرابط:",
+                alert_csv_select: "يرجى اختيار ملف CSV",
+                alert_csv_empty: "الملف فارغ",
+                alert_bulk_done: (ok, fail) => `انتهى الرفع المتعدد.\nنجح: ${ok}\nفشل: ${fail}`,
+                alert_bulk_failed: "فشل الرفع المتعدد",
+                alert_connection_error: "خطأ في الاتصال",
+                alert_partner_update_error: "خطأ في تحديث الجهة",
+                copyright: "&copy; 2026 سايبركسا. جميع الحقوق محفوظة<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات",
+                verify_base: "verify-ar.html",
+                certificate_base: "certificate-ar.html"
+            }
+        };
+
+        function getLang() {
+            const params = new URLSearchParams(location.search);
+            if (params.get('lang') === 'ar' || params.get('lang') === 'en') return params.get('lang');
+            return localStorage.getItem('cyberixa_lang') || 'en';
+        }
+
+        let currentLang = getLang();
+        function t() { return translations[currentLang]; }
+
+        function applyLang(lang) {
+            currentLang = lang;
+            const isAr = lang === 'ar';
+            document.documentElement.lang = lang;
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+            const tr = translations[lang];
+            document.getElementById('page-title').textContent = tr.page_title;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (tr[key] !== undefined && typeof tr[key] === 'string') el.innerHTML = tr[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (tr[key]) el.placeholder = tr[key];
+            });
+
+            document.getElementById('login-copyright').innerHTML = tr.copyright;
+            document.getElementById('dashboard-copyright').innerHTML = tr.copyright;
+
+            document.getElementById('lang-switch-login').textContent = isAr ? 'English' : 'العربية';
+            document.getElementById('lang-switch-dashboard').textContent = isAr ? 'EN' : 'AR';
+
+            localStorage.setItem('cyberixa_lang', lang);
+
+            // Re-render dynamic sections if already logged in
+            if (partnersCache.length > 0) {
+                renderPartnerOptions();
+                renderPartnersList();
+                loadData();
+            }
+        }
+
+        function toggleLang(e) {
+            e.preventDefault();
+            const next = currentLang === 'ar' ? 'en' : 'ar';
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', next);
+            window.history.replaceState({}, '', url);
+            applyLang(next);
+        }
+
         const API = '/api/manage';
         let token = '';
         let partnersCache = [];
+
+        applyLang(currentLang);
 
         window.onload = async function() {
             const savedToken = sessionStorage.getItem('adminToken');
@@ -211,7 +384,7 @@
                 } else {
                     document.getElementById('loginError').style.display = 'block';
                 }
-            } catch (e) { alert("Connection error"); }
+            } catch (e) { alert(t().alert_connection_error); }
         }
 
         function logout() {
@@ -236,7 +409,7 @@
 
         function renderPartnerOptions() {
             const sel = document.getElementById('newPartner');
-            sel.innerHTML = `<option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>`;
+            sel.innerHTML = `<option value="">${t().default_partner_option}</option>`;
             partnersCache.forEach(p => {
                 const opt = document.createElement('option');
                 opt.value = p.id;
@@ -249,7 +422,7 @@
             const wrap = document.getElementById('partnersList');
             wrap.innerHTML = '';
             if (partnersCache.length === 0) {
-                wrap.innerHTML = '<span style="color:#999; font-size:0.9rem;">No contracting parties added yet.</span>';
+                wrap.innerHTML = `<span style="color:#999; font-size:0.9rem;">${t().no_partners}</span>`;
                 return;
             }
             partnersCache.forEach(p => {
@@ -261,7 +434,7 @@
                         <strong>${escapeHtml(p.name)}</strong><br>
                         <span style="font-size:0.75rem; color:#777;">ID: ${escapeHtml(p.id)}</span>
                     </div>
-                    <button onclick="deletePartner('${escapeHtml(p.id)}')" class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem; margin-left:auto;"><i class="fas fa-trash"></i></button>
+                    <button onclick="deletePartner('${escapeHtml(p.id)}')" class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem; ${document.documentElement.dir === 'rtl' ? 'margin-right:auto;' : 'margin-left:auto;'}"><i class="fas fa-trash"></i></button>
                 `;
                 wrap.appendChild(div);
             });
@@ -281,7 +454,7 @@
             const name = document.getElementById('partnerName').value.trim();
             const fileInput = document.getElementById('partnerLogoFile');
 
-            if (!id || !name) return alert("Please fill Partner Code and Full Name");
+            if (!id || !name) return alert(t().alert_fill_partner);
 
             let logo = '';
             if (fileInput.files[0]) {
@@ -295,19 +468,19 @@
             });
 
             if (res.ok) {
-                alert("Partner Saved!");
+                alert(t().alert_partner_saved);
                 document.getElementById('partnerId').value = '';
                 document.getElementById('partnerName').value = '';
                 fileInput.value = '';
                 await loadPartners();
                 loadData();
             } else {
-                alert("Error saving partner.");
+                alert(t().alert_partner_error);
             }
         }
 
         async function deletePartner(id) {
-            if (!confirm("Delete partner " + id + "? Assigned certificates will revert to Cyberixa only.")) return;
+            if (!confirm(t().confirm_delete_partner(id))) return;
             const res = await fetch(`${API}?type=partners`, {
                 method: 'DELETE',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
@@ -317,7 +490,7 @@
                 await loadPartners();
                 loadData();
             } else {
-                alert("Error deleting partner");
+                alert(t().alert_partner_delete_error);
             }
         }
 
@@ -329,16 +502,16 @@
             tbody.innerHTML = '';
             
             if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#999;">No certificates found.</td></tr>';
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
                 return;
             }
 
             data.forEach(cert => {
                 const tr = document.createElement('tr');
-                const link = cert.link || `${window.location.origin}/verify.html?id=${cert.id}`;
-                const certUrl = `certificate.html?id=${encodeURIComponent(cert.id)}`;
+                const link = cert.link || `${window.location.origin}/${t().verify_base}?id=${cert.id}`;
+                const certUrl = `${t().certificate_base}?id=${encodeURIComponent(cert.id)}`;
 
-                const optionsHtml = `<option value="">-- None (Cyberixa) --</option>` +
+                const optionsHtml = `<option value="">${t().none_partner_option}</option>` +
                     partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
 
                 tr.innerHTML = `
@@ -353,7 +526,7 @@
                     </td>
                     <td>
                         <div style="display:flex; gap:5px; align-items:center;">
-                            <input type="text" value="${link}" readonly style="font-size:0.7rem; padding:4px; width:100%; border:1px solid #eee; background:#f9f9f9;">
+                            <input type="text" value="${link}" readonly style="font-size:0.7rem; padding:4px; width:100%; border:1px solid #eee; background:#f9f9f9; direction:ltr;">
                             <button onclick="copyLink('${link}')" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem;" title="Copy link"><i class="fas fa-copy"></i></button>
                         </div>
                     </td>
@@ -380,7 +553,7 @@
                     partner_logo: partner ? partner.logo : ''
                 })
             });
-            if (!res.ok) alert("Error updating partner");
+            if (!res.ok) alert(t().alert_partner_update_error);
         }
 
         async function addCertificate() {
@@ -391,7 +564,7 @@
             const partnerId = document.getElementById('newPartner').value;
             const partner = partnersCache.find(p => p.id === partnerId);
 
-            if(!id || !name || !course) return alert("Please fill ID, Name, and Course");
+            if(!id || !name || !course) return alert(t().alert_fill_cert);
 
             const res = await fetch(API, {
                 method: 'POST',
@@ -405,38 +578,38 @@
             });
 
             if (res.ok) {
-                alert("Certificate Added Successfully!");
+                alert(t().alert_cert_added);
                 loadData(); generateId(); 
                 document.getElementById('newName').value = '';
                 document.getElementById('newCourse').value = '';
                 document.getElementById('newDate').value = '';
                 document.getElementById('newPartner').value = '';
-            } else { alert("Error adding certificate."); }
+            } else { alert(t().alert_cert_add_error); }
         }
 
         async function deleteCert(id) {
-            if(!confirm("Are you sure you want to delete " + id + "?")) return;
+            if(!confirm(t().confirm_delete_cert(id))) return;
             const res = await fetch(API, {
                 method: 'DELETE',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify({ id })
             });
-            if (res.ok) loadData(); else alert("Error deleting");
+            if (res.ok) loadData(); else alert(t().alert_cert_delete_error);
         }
 
         function copyLink(text) {
-            navigator.clipboard.writeText(text).then(() => alert("Link copied!"), () => prompt("Copy this link:", text));
+            navigator.clipboard.writeText(text).then(() => alert(t().alert_link_copied), () => prompt(t().prompt_copy_link, text));
         }
 
         // --- BULK CSV UPLOAD ---
         async function uploadCSV() {
             const fileInput = document.getElementById('csvFileInput');
             const file = fileInput.files[0];
-            if (!file) return alert('Please select a CSV file');
+            if (!file) return alert(t().alert_csv_select);
 
             const text = await file.text();
             const rows = text.split(/\r?\n/).filter(r => r.trim() !== '');
-            if (rows.length === 0) return alert('CSV is empty');
+            if (rows.length === 0) return alert(t().alert_csv_empty);
 
             const first = rows[0].toLowerCase();
             const hasHeader = first.includes('id') && first.includes('name');
@@ -477,10 +650,10 @@
                 const data = await res.json();
                 const ok = data.results.filter(r => r.success).length;
                 const fail = data.results.filter(r => !r.success).length;
-                alert(`Bulk upload finished.\nSuccess: ${ok}\nFailed: ${fail}`);
+                alert(t().alert_bulk_done(ok, fail));
                 loadData();
             } else {
-                alert('Bulk upload failed');
+                alert(t().alert_bulk_failed);
             }
             fileInput.value = '';
         }
