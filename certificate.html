@@ -76,19 +76,19 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 40px 64px 24px;
+      padding: 36px 64px 36px; /* fixed bottom padding so footer is clear */
       overflow: hidden;
     }
 
     .wave-bg {
       position: absolute;
       top: 0; left: 0;
-      width: 100%; height: 240px;
+      width: 100%; height: 230px;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* 1. Larger Logo */
+    /* Header: logo */
     .header {
       position: relative;
       z-index: 1;
@@ -102,7 +102,7 @@
       display: block;
     }
 
-    /* 2. Body: centered around course title */
+    /* Main centered content around course */
     .body-content {
       position: relative;
       z-index: 1;
@@ -116,25 +116,25 @@
     .intro-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       font-weight: 400;
     }
     .recipient-name {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 700;
       color: var(--primary-blue);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       letter-spacing: -0.02em;
       line-height: 1.15;
     }
     .completion-text {
       font-size: 20px;
       color: var(--text-dark);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 400;
     }
     .course-title {
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 700;
       color: var(--primary-blue);
       margin-bottom: 14px;
@@ -147,20 +147,22 @@
       color: var(--text-dark);
     }
 
+    /* Footer moved up and cleanly spaced */
     .footer-wrapper {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
+      margin-top: 10px;
+      padding-bottom: 8px;
     }
     .divider {
       height: 1px;
       background-color: var(--divider-gray);
       width: 100%;
-      margin-bottom: 16px;
+      margin-bottom: 22px;
     }
 
-    /* Footer with centered QR and left/right blocks */
     .footer {
       display: flex;
       justify-content: space-between;
@@ -169,7 +171,7 @@
       gap: 16px;
     }
 
-    /* 4. Larger Training Stamp above signature */
+    /* Signature block with stamp right above Cyberixa */
     .instructor-info {
       display: flex;
       flex-direction: column;
@@ -181,13 +183,14 @@
       flex: 1;
     }
     .stamp-training {
-      width: 285px;
+      width: 260px;
       height: auto;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       object-fit: contain;
+      display: block;
     }
 
-    /* 3. Centered QR + Cert ID block */
+    /* Centered QR + Cert ID */
     .qr-section {
       display: flex;
       flex-direction: column;
@@ -196,6 +199,7 @@
       gap: 4px;
       flex: 1;
       text-align: center;
+      padding-bottom: 4px;
     }
     #qrcode {
       width: 92px;
@@ -221,6 +225,7 @@
       line-height: 1.4;
       color: var(--text-dark);
       flex: 1;
+      padding-bottom: 4px;
     }
     .date-info .date-value {
       font-weight: 700;
@@ -275,7 +280,6 @@
           </div>
 
           <div class="certificate" id="certificate">
-            <!-- Subtle Flowing Wave Background SVG -->
             <svg class="wave-bg" viewBox="0 0 1050 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
               <g opacity="0.22" stroke="#98a2b3" stroke-width="0.9">
                 <path d="M-20 180 C 180 40, 420 190, 620 60 C 780 -40, 920 140, 1080 180" />
@@ -293,14 +297,12 @@
               </g>
             </svg>
 
-            <!-- Header with larger logo -->
             <div class="header">
               <div class="brand-logo">
                 <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
               </div>
             </div>
 
-            <!-- Centered Body -->
             <div class="body-content">
               <p class="intro-text">This certificate is awarded to</p>
               <h1 class="recipient-name">${escapeHtml(data.name)}</h1>
@@ -312,7 +314,6 @@
               </p>
             </div>
 
-            <!-- Footer with centered QR -->
             <div class="footer-wrapper">
               <div class="divider"></div>
               <div class="footer">
