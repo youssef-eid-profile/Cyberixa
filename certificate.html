@@ -15,9 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- QR Code Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <!-- html2canvas for Download as Image -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
@@ -43,23 +41,8 @@
       gap: 18px;
     }
 
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      padding: 10px 20px;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.95rem;
-      background: #004e92;
-      color: white;
-      font-family: inherit;
-    }
+    .actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 20px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; background: #004e92; color: white; font-family: inherit; }
     .btn:hover { background: #00c6ff; }
     .btn-download { background: #2ecc71; }
     .btn-download:hover { background: #27ae60; }
@@ -100,13 +83,11 @@
     .header {
       display: flex;
       align-items: flex-start;
-      justify-content: flex-start;
+      justify-content: space-between;
+      gap: 20px;
     }
-    .brand-logo img {
-      height: 70px;
-      width: auto;
-      display: block;
-    }
+    .brand-logo img { height: 70px; width: auto; display: block; }
+    .partner-logo img { height: 65px; max-width: 180px; width: auto; object-fit: contain; display: block; }
 
     .body-content {
       flex: 1;
@@ -118,41 +99,13 @@
       padding-bottom: 6px;
     }
 
-    .intro-text {
-      font-size: 20px;
-      color: var(--text-dark);
-      margin-bottom: 8px;
-      font-weight: 400;
-    }
-    .recipient-name {
-      font-size: 46px;
-      font-weight: 700;
-      color: var(--primary-blue);
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .completion-text {
-      font-size: 20px;
-      color: var(--text-dark);
-      margin-bottom: 8px;
-      font-weight: 400;
-    }
-    .course-title {
-      font-size: 34px;
-      font-weight: 700;
-      color: var(--primary-blue);
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-    }
-    .offered-by {
-      font-size: 17px;
-      line-height: 1.45;
-      color: var(--text-dark);
-    }
+    .intro-text { font-size: 20px; color: var(--text-dark); margin-bottom: 8px; font-weight: 400; }
+    .recipient-name { font-size: 46px; font-weight: 700; color: var(--primary-blue); margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.15; }
+    .completion-text { font-size: 20px; color: var(--text-dark); margin-bottom: 8px; font-weight: 400; }
+    .course-title { font-size: 34px; font-weight: 700; color: var(--primary-blue); margin-bottom: 12px; letter-spacing: -0.01em; line-height: 1.25; }
+    .offered-by { font-size: 17px; line-height: 1.45; color: var(--text-dark); }
 
-    /* Bottom 25% (1/4) starting at 75% divider line */
+    /* Bottom 25% (1/4) */
     .bottom-section {
       position: relative;
       height: 25%;
@@ -167,7 +120,6 @@
       background: #ffffff;
     }
 
-    /* Signature block (no stamp) */
     .instructor-info {
       display: flex;
       flex-direction: column;
@@ -182,7 +134,6 @@
       padding-bottom: 4px;
     }
 
-    /* Centered QR + Cert ID */
     .qr-section {
       display: flex;
       flex-direction: column;
@@ -200,17 +151,9 @@
       padding: 3px;
       border: 1px solid #e4e7ec;
     }
-    .qr-caption {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-    .cert-id {
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.01em;
-    }
+    .qr-caption { font-size: 10px; color: var(--text-muted); }
+    .cert-id { font-size: 11px; color: var(--text-muted); letter-spacing: 0.01em; }
 
-    /* Date on right */
     .date-info {
       text-align: right;
       font-size: 16px;
@@ -220,19 +163,12 @@
       align-self: flex-end;
       padding-bottom: 4px;
     }
-    .date-info .date-value {
-      font-weight: 700;
-    }
+    .date-info .date-value { font-weight: 700; }
 
     @media print {
       body { background: none; padding: 0; gap: 0; }
       .actions { display: none; }
-      .certificate {
-        box-shadow: none;
-        width: 100vw;
-        height: 100vh;
-        page-break-inside: avoid;
-      }
+      .certificate { box-shadow: none; width: 100vw; height: 100vh; page-break-inside: avoid; }
       @page { size: landscape; margin: 0; }
     }
   </style>
@@ -264,6 +200,10 @@
         }
 
         const dateStr = data.date || new Date().toISOString().slice(0, 10);
+        const partnerName = data.partner_name || 'Cyberixa Training Sector';
+        const partnerLogoHtml = data.partner_logo
+          ? `<div class="partner-logo"><img src="${data.partner_logo}" alt="Partner Logo" crossorigin="anonymous"></div>`
+          : '';
 
         root.innerHTML = `
           <div class="actions">
@@ -296,6 +236,7 @@
                 <div class="brand-logo">
                   <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
                 </div>
+                ${partnerLogoHtml}
               </div>
 
               <div class="body-content">
@@ -304,8 +245,8 @@
                 <p class="completion-text">for successfully completing</p>
                 <h2 class="course-title">${escapeHtml(data.course)}</h2>
                 <p class="offered-by">
-                  offered by Cyberixa Training Sector<br />
-                  through the Cyberixa certification program.
+                  offered by ${escapeHtml(partnerName)}<br />
+                  through the Cyberixa Training Sector.
                 </p>
               </div>
             </div>

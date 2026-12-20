@@ -15,36 +15,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body { font-family: 'Inter', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
-        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .container { max-width: 1150px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         
-        /* Logo Styling (matches verify pages) */
         .logo { margin-bottom: 25px; text-align: center; }
         .logo img { height: 75px; width: auto; }
-        .logo-fallback {
-            display: none;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: #004e92;
-            text-align: center;
-        }
+        .logo-fallback { display: none; font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 700; color: #004e92; text-align: center; }
         .header-left .logo { margin-bottom: 0; text-align: left; }
         .header-left .logo-fallback { text-align: left; font-size: 1.6rem; }
 
-        /* Header Styles */
-        .page-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #eee;
-        }
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .header-left { display: flex; align-items: center; gap: 15px; }
         .header-left img { height: 75px; width: auto; }
         .header-left h1 { margin: 0; font-size: 1.5rem; color: #004e92; }
         .header-right { display: flex; gap: 10px; align-items: center; }
@@ -59,12 +39,10 @@
         .btn-outline { background: white; border: 1px solid #004e92; color: #004e92; }
         .btn:hover { opacity: 0.9; }
         
-        /* Form Styles */
         .form-row { display: flex; gap: 10px; margin-bottom: 15px; align-items: center; }
         .input-group { display: flex; flex: 1; gap: 5px; }
-        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        input, select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; background: white; }
         
-        /* Login Modal */
         #loginOverlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:100; flex-direction: column; }
         .login-box { background: white; padding: 40px; border-radius: 10px; text-align: center; width: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; }
         .login-box .logo { margin-bottom: 20px; }
@@ -72,31 +50,16 @@
         .login-box h2 { margin: 0 0 10px 0; color: #333; }
         .hidden { display: none !important; }
         
-        /* Language Switch in Login */
-        .lang-switch-login {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            font-size: 0.8rem;
-        }
+        .lang-switch-login { position: absolute; top: 15px; right: 15px; font-size: 0.8rem; }
 
-        /* Footer / Copyright */
-        .copyright {
-            text-align: center;
-            padding-top: 20px;
-            margin-top: 30px;
-            border-top: 1px solid #eee;
-            font-size: 0.9rem;
-            color: #888;
-            line-height: 1.8;
-            width: 100%;
-        }
-        #loginOverlay .copyright {
-            position: absolute;
-            bottom: 20px;
-            color: #fff;
-            border-top: none;
-        }
+        .copyright { text-align: center; padding-top: 20px; margin-top: 30px; border-top: 1px solid #eee; font-size: 0.9rem; color: #888; line-height: 1.8; width: 100%; }
+        #loginOverlay .copyright { position: absolute; bottom: 20px; color: #fff; border-top: none; }
+
+        .partner-card { display: flex; align-items: center; gap: 15px; padding: 10px 15px; background: #fff; border: 1px solid #e1e4e8; border-radius: 8px; margin-top: 10px; }
+        .partner-card img { max-height: 45px; max-width: 120px; object-fit: contain; }
+        .partner-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .badge-partner { display: inline-block; font-size: 0.78rem; background: #e8f4fd; color: #004e92; padding: 3px 8px; border-radius: 12px; margin-top: 4px; font-weight: 600; }
+        .partner-logo-mini { height: 24px; max-width: 50px; object-fit: contain; vertical-align: middle; margin-right: 6px; }
     </style>
 </head>
 <body>
@@ -104,7 +67,6 @@
     <!-- Login Screen -->
     <div id="loginOverlay">
         <div class="login-box">
-            <!-- Lang Switch Top Right -->
             <a href="admin-ar.html" class="btn btn-outline lang-switch-login">العربية</a>
 
             <div class="logo">
@@ -126,24 +88,22 @@
     <!-- Main Dashboard -->
     <div id="dashboard" class="container hidden">
         
-        <!-- Header with Logo -->
         <div class="page-header">
             <div class="header-left">
                 <div class="logo">
                     <img src="images/logo.png" alt="Cyberixa" onerror="this.style.display='none'; document.getElementById('header-logo-fallback').style.display='block';">
                     <div id="header-logo-fallback" class="logo-fallback">CYBERIXA</div>
                 </div>
-                <h1>Manage Certificates</h1>
+                <h1>Manage Certificates &amp; Partners</h1>
             </div>
             <div class="header-right">
-                <!-- Lang Switch in Dashboard -->
                 <a href="admin-ar.html" class="btn btn-outline" title="Switch to Arabic">AR</a>
                 <button onclick="logout()" class="btn btn-danger" style="font-size: 0.8rem;"><i class="fas fa-sign-out-alt"></i> Logout</button>
             </div>
         </div>
 
-        <!-- Add New Form -->
-        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #e1e4e8;">
+        <!-- Add New Student Form -->
+        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e1e4e8;">
             <h3 style="margin-top:0;"><i class="fas fa-plus-circle" style="color: #004e92;"></i> Add New Student</h3>
             
             <div class="form-row">
@@ -157,17 +117,39 @@
                 <input type="text" id="newCourse" placeholder="Course Name">
                 <input type="date" id="newDate">
             </div>
+            <div class="form-row">
+                <select id="newPartner">
+                    <option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>
+                </select>
+            </div>
             <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> Add Certificate</button>
 
             <!-- Bulk CSV Upload -->
             <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
                 <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> Bulk Upload (CSV)</h4>
                 <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;">
-                    CSV columns: <code>id,name,course,date</code> (header row optional)
+                    CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)
                 </p>
                 <input type="file" id="csvFileInput" accept=".csv,text/csv" style="margin-bottom: 10px;">
                 <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> Upload CSV</button>
             </div>
+        </div>
+
+        <!-- Contracting Parties Section -->
+        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #e1e4e8;">
+            <h3 style="margin-top:0;"><i class="fas fa-handshake" style="color: #004e92;"></i> Contracting Parties (Partners)</h3>
+            <p style="font-size: 0.88rem; color: #555; margin-top: 0;">Add partner organizations (e.g., Borg El Arab Technological University / BATU) and upload their logo to display on assigned certificates.</p>
+
+            <div class="form-row">
+                <input type="text" id="partnerId" placeholder="Partner Code (e.g., BATU)">
+                <input type="text" id="partnerName" placeholder="Partner Full Name (e.g., Borg El Arab Technological University)">
+            </div>
+            <div class="form-row">
+                <input type="file" id="partnerLogoFile" accept="image/*">
+                <button onclick="addPartner()" class="btn btn-primary"><i class="fas fa-plus"></i> Add / Update Partner</button>
+            </div>
+
+            <div id="partnersList" class="partner-list"></div>
         </div>
 
         <!-- Table List -->
@@ -179,23 +161,23 @@
                     <th>Name</th>
                     <th>Course</th>
                     <th>Date</th>
-                    <th style="width: 200px;">Verification Link</th>
+                    <th>Contracting Party</th>
+                    <th style="width: 180px;">Verification Link</th>
                     <th style="width: 140px;">Action</th>
                 </tr>
             </thead>
             <tbody></tbody>
         </table>
 
-        <!-- Footer / Copyright -->
         <div class="copyright">&copy; 2026 Cyberixa. All Rights Reserved.<br>
         Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات</div>
     </div>
 
     <script>
         const API = '/api/manage';
-        let token = ''; 
+        let token = '';
+        let partnersCache = [];
 
-        // --- 1. CHECK SESSION ON LOAD ---
         window.onload = async function() {
             const savedToken = sessionStorage.getItem('adminToken');
             if (savedToken) {
@@ -205,7 +187,8 @@
                     if (res.ok) {
                         document.getElementById('loginOverlay').style.display = 'none';
                         document.getElementById('dashboard').classList.remove('hidden');
-                        generateId(); 
+                        generateId();
+                        await loadPartners();
                         loadData();
                     } else {
                         sessionStorage.removeItem('adminToken');
@@ -214,17 +197,16 @@
             }
         };
 
-        // --- AUTH FUNCTIONS ---
         async function login() {
             token = document.getElementById('passwordInput').value;
             try {
                 const res = await fetch(API, { headers: { 'Authorization': `Bearer ${token}` }});
                 if (res.ok) {
                     sessionStorage.setItem('adminToken', token);
-                    
                     document.getElementById('loginOverlay').style.display = 'none';
                     document.getElementById('dashboard').classList.remove('hidden');
-                    generateId(); 
+                    generateId();
+                    await loadPartners();
                     loadData();
                 } else {
                     document.getElementById('loginError').style.display = 'block';
@@ -238,14 +220,108 @@
             location.reload();
         }
 
-        // --- ID GENERATOR ---
         function generateId() {
             const year = new Date().getFullYear();
             const randomNum = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
             document.getElementById('newId').value = `CYB-${year}-${randomNum}`;
         }
 
-        // --- DATA FUNCTIONS ---
+        // --- PARTNERS ---
+        async function loadPartners() {
+            const res = await fetch(`${API}?type=partners`, { headers: { 'Authorization': `Bearer ${token}` }});
+            partnersCache = await res.json();
+            renderPartnerOptions();
+            renderPartnersList();
+        }
+
+        function renderPartnerOptions() {
+            const sel = document.getElementById('newPartner');
+            sel.innerHTML = `<option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>`;
+            partnersCache.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.name;
+                sel.appendChild(opt);
+            });
+        }
+
+        function renderPartnersList() {
+            const wrap = document.getElementById('partnersList');
+            wrap.innerHTML = '';
+            if (partnersCache.length === 0) {
+                wrap.innerHTML = '<span style="color:#999; font-size:0.9rem;">No contracting parties added yet.</span>';
+                return;
+            }
+            partnersCache.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'partner-card';
+                div.innerHTML = `
+                    ${p.logo ? `<img src="${p.logo}" alt="logo">` : ''}
+                    <div>
+                        <strong>${escapeHtml(p.name)}</strong><br>
+                        <span style="font-size:0.75rem; color:#777;">ID: ${escapeHtml(p.id)}</span>
+                    </div>
+                    <button onclick="deletePartner('${escapeHtml(p.id)}')" class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem; margin-left:auto;"><i class="fas fa-trash"></i></button>
+                `;
+                wrap.appendChild(div);
+            });
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function addPartner() {
+            const id = document.getElementById('partnerId').value.trim();
+            const name = document.getElementById('partnerName').value.trim();
+            const fileInput = document.getElementById('partnerLogoFile');
+
+            if (!id || !name) return alert("Please fill Partner Code and Full Name");
+
+            let logo = '';
+            if (fileInput.files[0]) {
+                logo = await fileToBase64(fileInput.files[0]);
+            }
+
+            const res = await fetch(`${API}?type=partners`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ id, name, logo })
+            });
+
+            if (res.ok) {
+                alert("Partner Saved!");
+                document.getElementById('partnerId').value = '';
+                document.getElementById('partnerName').value = '';
+                fileInput.value = '';
+                await loadPartners();
+                loadData();
+            } else {
+                alert("Error saving partner.");
+            }
+        }
+
+        async function deletePartner(id) {
+            if (!confirm("Delete partner " + id + "? Assigned certificates will revert to Cyberixa only.")) return;
+            const res = await fetch(`${API}?type=partners`, {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ id })
+            });
+            if (res.ok) {
+                await loadPartners();
+                loadData();
+            } else {
+                alert("Error deleting partner");
+            }
+        }
+
+        // --- CERTIFICATES ---
         async function loadData() {
             const res = await fetch(API, { headers: { 'Authorization': `Bearer ${token}` }});
             const data = await res.json();
@@ -253,7 +329,7 @@
             tbody.innerHTML = '';
             
             if (data.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#999;">No certificates found.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#999;">No certificates found.</td></tr>';
                 return;
             }
 
@@ -261,11 +337,20 @@
                 const tr = document.createElement('tr');
                 const link = cert.link || `${window.location.origin}/verify.html?id=${cert.id}`;
                 const certUrl = `certificate.html?id=${encodeURIComponent(cert.id)}`;
+
+                const optionsHtml = `<option value="">-- None (Cyberixa) --</option>` +
+                    partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+
                 tr.innerHTML = `
-                    <td><strong>${cert.id}</strong></td>
-                    <td>${cert.name}</td>
-                    <td>${cert.course}</td>
-                    <td>${cert.date || ''}</td>
+                    <td><strong>${escapeHtml(cert.id)}</strong></td>
+                    <td>${escapeHtml(cert.name)}</td>
+                    <td>${escapeHtml(cert.course)}</td>
+                    <td>${escapeHtml(cert.date || '')}</td>
+                    <td>
+                        <select onchange="updateCertPartner('${escapeHtml(cert.id)}', this.value)" style="font-size:0.8rem; padding:5px; width:100%;">
+                            ${optionsHtml}
+                        </select>
+                    </td>
                     <td>
                         <div style="display:flex; gap:5px; align-items:center;">
                             <input type="text" value="${link}" readonly style="font-size:0.7rem; padding:4px; width:100%; border:1px solid #eee; background:#f9f9f9;">
@@ -275,7 +360,7 @@
                     <td>
                         <div style="display:flex; gap:5px; align-items:center;">
                             <button onclick="window.open('${certUrl}', '_blank')" class="btn btn-success" style="padding:5px 8px; font-size:0.8rem;" title="Print / PDF"><i class="fas fa-print"></i></button>
-                            <button onclick="deleteCert('${cert.id}')" class="btn btn-danger" style="padding:5px 8px; font-size:0.8rem;" title="Delete"><i class="fas fa-trash"></i></button>
+                            <button onclick="deleteCert('${escapeHtml(cert.id)}')" class="btn btn-danger" style="padding:5px 8px; font-size:0.8rem;" title="Delete"><i class="fas fa-trash"></i></button>
                         </div>
                     </td>
                 `;
@@ -283,18 +368,40 @@
             });
         }
 
+        async function updateCertPartner(certId, partnerId) {
+            const partner = partnersCache.find(p => p.id === partnerId);
+            const res = await fetch(API, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({
+                    id: certId,
+                    partner_id: partner ? partner.id : '',
+                    partner_name: partner ? partner.name : '',
+                    partner_logo: partner ? partner.logo : ''
+                })
+            });
+            if (!res.ok) alert("Error updating partner");
+        }
+
         async function addCertificate() {
             const id = document.getElementById('newId').value.trim();
             const name = document.getElementById('newName').value.trim();
             const course = document.getElementById('newCourse').value.trim();
             const date = document.getElementById('newDate').value;
+            const partnerId = document.getElementById('newPartner').value;
+            const partner = partnersCache.find(p => p.id === partnerId);
 
             if(!id || !name || !course) return alert("Please fill ID, Name, and Course");
 
             const res = await fetch(API, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ id, name, course, date })
+                body: JSON.stringify({
+                    id, name, course, date,
+                    partner_id: partner ? partner.id : '',
+                    partner_name: partner ? partner.name : '',
+                    partner_logo: partner ? partner.logo : ''
+                })
             });
 
             if (res.ok) {
@@ -303,6 +410,7 @@
                 document.getElementById('newName').value = '';
                 document.getElementById('newCourse').value = '';
                 document.getElementById('newDate').value = '';
+                document.getElementById('newPartner').value = '';
             } else { alert("Error adding certificate."); }
         }
 
@@ -344,11 +452,18 @@
                     cur += ch;
                 }
                 cols.push(cur.trim());
+
+                const pCol = cols[4] || '';
+                let partner = partnersCache.find(p => p.id.toLowerCase() === pCol.toLowerCase() || p.name.toLowerCase() === pCol.toLowerCase());
+
                 return {
                     id: cols[0] || '',
                     name: cols[1] || '',
                     course: cols[2] || '',
-                    date: cols[3] || ''
+                    date: cols[3] || '',
+                    partner_id: partner ? partner.id : '',
+                    partner_name: partner ? partner.name : '',
+                    partner_logo: partner ? partner.logo : ''
                 };
             });
 
@@ -368,6 +483,16 @@
                 alert('Bulk upload failed');
             }
             fileInput.value = '';
+        }
+
+        function escapeHtml(s) {
+            return String(s || '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]));
         }
     </script>
 </body>
