@@ -137,7 +137,7 @@
       width: 100%;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       margin-top: 8px;
       z-index: 1;
       gap: 12px;
@@ -145,7 +145,7 @@
 
     .signatures {
       display: flex;
-      gap: 30px;
+      gap: 35px;
       align-items: flex-end;
     }
 
@@ -153,30 +153,44 @@
       text-align: center;
       font-size: 0.85rem;
       color: #444;
+      position: relative;
+      padding-top: 95px;
+    }
+
+    .sig-other {
+      padding-top: 95px;
+    }
+
+    /* Circular stamp sitting above the "Cyberixa" label */
+    .stamp-circle {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+      opacity: 0.92;
+      pointer-events: none;
     }
 
     .sig-line {
       width: 150px;
       border-top: 1px solid #333;
       margin-bottom: 6px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Stamps Group */
+    /* Training Sector stamp */
     .stamps-group {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-    }
-
-    .stamp-circle {
-      width: 165px;
-      height: 165px;
-      object-fit: contain;
     }
 
     .stamp-training {
-      width: 220px;
+      width: 230px;
       height: auto;
       object-fit: contain;
     }
@@ -276,19 +290,22 @@
 
             <div class="certificate-footer">
               <div class="signatures">
+                <!-- Cyberixa signature with circular stamp above it -->
                 <div class="sig">
+                  <img class="stamp-circle" src="images/Cyberixa-Stamp.png" crossorigin="anonymous" onerror="this.style.display='none'">
                   <div class="sig-line"></div>
                   Cyberixa
                 </div>
-                <div class="sig">
+
+                <!-- Authorized Signature -->
+                <div class="sig sig-other">
                   <div class="sig-line"></div>
                   التوقيع المعتمد
                 </div>
               </div>
 
-              <!-- Both Stamps -->
+              <!-- Training Sector Stamp -->
               <div class="stamps-group">
-                <img class="stamp-circle" src="images/Cyberixa-Stamp.png" crossorigin="anonymous" onerror="this.style.display='none'">
                 <img class="stamp-training" src="images/CyberixaTraining-Stamp.png" crossorigin="anonymous" onerror="this.style.display='none'">
               </div>
 
