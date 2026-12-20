@@ -69,7 +69,7 @@
     .certificate {
       position: relative;
       width: 1050px;
-      height: 740px;
+      height: 760px;
       background: #ffffff;
       border: 4px solid var(--border-gray);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
@@ -93,7 +93,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      padding: 32px 64px 12px;
+      padding: 28px 64px 10px;
       z-index: 1;
     }
 
@@ -103,12 +103,11 @@
       justify-content: flex-start;
     }
     .brand-logo img {
-      height: 72px;
+      height: 70px;
       width: auto;
       display: block;
     }
 
-    /* All text centered vertically & horizontally inside the top 3/4 */
     .body-content {
       flex: 1;
       display: flex;
@@ -116,7 +115,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
     }
 
     .intro-text {
@@ -149,40 +148,44 @@
     }
     .offered-by {
       font-size: 17px;
-      line-height: 1.5;
+      line-height: 1.45;
       color: var(--text-dark);
     }
 
-    /* Bottom 25% (1/4) starting at the 75% divider line */
+    /* Bottom 25% (1/4) starting at 75% divider line */
     .bottom-section {
       position: relative;
       height: 25%;
       width: 100%;
       border-top: 1px solid var(--divider-gray);
-      padding: 12px 64px 16px;
+      padding: 10px 64px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       z-index: 1;
       background: #ffffff;
+      overflow: visible;
     }
 
-    /* Signature + enlarged stamp directly above Cyberixa */
+    /* Signature + stamp directly above Cyberixa, never clipped */
     .instructor-info {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      justify-content: flex-end;
       text-align: left;
       font-size: 14px;
-      line-height: 1.35;
+      line-height: 1.3;
       color: var(--text-dark);
       flex: 1;
+      min-height: 0;
+      height: 100%;
     }
     .stamp-training {
-      width: 225px;
+      width: 160px;
       height: auto;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       object-fit: contain;
       display: block;
     }
@@ -196,10 +199,11 @@
       gap: 3px;
       flex: 1;
       text-align: center;
+      height: 100%;
     }
     #qrcode {
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       background: #fff;
       padding: 3px;
       border: 1px solid #e4e7ec;
@@ -214,13 +218,15 @@
       letter-spacing: 0.01em;
     }
 
-    /* Date on the right */
+    /* Date on right */
     .date-info {
       text-align: right;
       font-size: 16px;
-      line-height: 1.4;
+      line-height: 1.35;
       color: var(--text-dark);
       flex: 1;
+      align-self: flex-end;
+      padding-bottom: 4px;
     }
     .date-info .date-value {
       font-weight: 700;
@@ -338,8 +344,8 @@
         const verifyUrl = `https://cyberixa.vercel.app/verify.html?id=${encodeURIComponent(certId)}`;
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 92,
-          height: 92,
+          width: 88,
+          height: 88,
           colorDark: "#0058a3",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
