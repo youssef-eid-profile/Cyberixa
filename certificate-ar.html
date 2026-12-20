@@ -66,70 +66,92 @@
       margin: auto;
       background: white;
       position: relative;
-      border: 12px solid #004e92;
-      padding: 14mm 16mm;
+      padding: 12mm 18mm 10mm;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
       text-align: center;
       background-image:
-        radial-gradient(circle at top left, rgba(0,198,255,0.08), transparent 60%),
-        radial-gradient(circle at bottom right, rgba(0,78,146,0.08), transparent 60%);
+        radial-gradient(circle at top left, rgba(0,198,255,0.06), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(0,78,146,0.06), transparent 55%);
       box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+      overflow: hidden;
     }
 
     .certificate::before {
       content: '';
       position: absolute;
-      inset: 6mm;
-      border: 2px solid #00c6ff;
+      inset: 5mm;
+      border: 1px solid #d9e2ec;
+      pointer-events: none;
+    }
+    .certificate::after {
+      content: '';
+      position: absolute;
+      inset: 7.5mm;
+      border: 1px solid #eef3f8;
       pointer-events: none;
     }
 
-    .certificate-header {
+    .cert-top {
+      width: 100%;
       display: flex;
-      flex-direction: column;
+      justify-content: center;
       align-items: center;
+      margin-bottom: 6mm;
       z-index: 1;
     }
-
     .logo {
-      height: 65px;
-      margin-bottom: 8px;
+      height: 58px;
+      width: auto;
     }
 
-    h1 {
-      font-family: 'Orbitron', sans-serif;
-      color: #004e92;
-      font-size: 2rem;
-      margin: 0 0 6px;
+    .cert-main {
+      width: 100%;
+      z-index: 1;
+      margin-top: 2mm;
     }
 
     .subtitle {
-      color: #666;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
+      color: #444;
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 6px;
     }
 
     .name {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 700;
-      color: #1a1a1a;
-      margin: 4px 0 14px;
-      border-bottom: 2px solid #00c6ff;
-      padding-bottom: 6px;
-      min-width: 60%;
+      color: #0066cc;
+      margin: 2px 0 10px;
+      line-height: 1.15;
+    }
+
+    .subtitle-2 {
+      color: #444;
+      font-size: 1rem;
+      margin-bottom: 8px;
     }
 
     .course {
-      font-size: 1.3rem;
-      color: #004e92;
-      font-weight: 600;
-      margin: 4px 0;
+      font-size: 1.45rem;
+      color: #0066cc;
+      font-weight: 700;
+      margin: 4px 0 10px;
+      line-height: 1.3;
     }
 
-    .certificate-body {
+    .issued {
+      font-size: 0.88rem;
+      color: #777;
+      margin-top: 2px;
+    }
+
+    .divider {
+      width: 92%;
+      border-top: 1px solid #d9e2ec;
+      margin: 8mm auto 4mm;
       z-index: 1;
     }
 
@@ -138,94 +160,70 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      margin-top: 8px;
+      margin-top: auto;
       z-index: 1;
-      gap: 12px;
+      padding: 0 2mm 2mm;
+      gap: 15px;
     }
 
-    .signatures {
-      display: flex;
-      gap: 35px;
-      align-items: flex-end;
-    }
-
-    .sig {
-      text-align: center;
-      font-size: 0.85rem;
-      color: #444;
+    .sig-wrap {
+      text-align: right;
       position: relative;
-      padding-top: 95px;
-    }
-
-    .sig-other {
-      padding-top: 95px;
-    }
-
-    /* Circular stamp sitting above the "Cyberixa" label */
-    .stamp-circle {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 135px;
-      height: 135px;
-      object-fit: contain;
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
-    .sig-line {
-      width: 150px;
-      border-top: 1px solid #333;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Training Sector stamp */
-    .stamps-group {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      min-width: 230px;
+      padding-top: 10px;
     }
 
     .stamp-training {
-      width: 230px;
+      display: block;
+      width: 270px;
       height: auto;
       object-fit: contain;
+      margin: 0 0 8px 0;
     }
 
-    /* QR Block */
+    .sig-line {
+      width: 210px;
+      border-top: 1px solid #bbb;
+      margin-bottom: 6px;
+    }
+
+    .sig {
+      text-align: right;
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.45;
+    }
+    .sig .role {
+      color: #555;
+      font-size: 0.8rem;
+    }
+    .sig .org {
+      color: #666;
+      font-size: 0.78rem;
+    }
+
     .qr-block {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       gap: 4px;
-      background: white;
-      padding: 8px;
-      border-radius: 8px;
+      text-align: left;
     }
-
     #qrcode {
-      width: 140px;
-      height: 140px;
+      width: 120px;
+      height: 120px;
       padding: 4px;
       background: white;
-      border: 2px solid #004e92;
-      border-radius: 6px;
+      border: 1px solid #d9e2ec;
+      border-radius: 4px;
     }
-
     .qr-label {
       font-size: 0.7rem;
       color: #666;
-      text-align: center;
-      line-height: 1.3;
     }
-
     .meta {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: #777;
-      margin-top: 4px;
     }
 
     @media print {
@@ -276,37 +274,29 @@
           </div>
 
           <div class="certificate" id="certificate">
-            <div class="certificate-header">
+            <div class="cert-top">
               <img class="logo" src="images/logo.png" crossorigin="anonymous" onerror="this.style.display='none'">
-              <h1>شهادة إتمام</h1>
             </div>
 
-            <div class="certificate-body">
-              <div class="subtitle">تشهد الشركة بأن</div>
+            <div class="cert-main">
+              <div class="subtitle">تمنح هذه الشهادة إلى</div>
               <div class="name">${escapeHtml(data.name)}</div>
-              <div class="subtitle">قد أتم بنجاح الدورة</div>
+              <div class="subtitle-2">لإتمامه بنجاح دورة</div>
               <div class="course">${escapeHtml(data.course)}</div>
+              <div class="issued">صادرة من Cyberixa — قطاع التدريب والحلول</div>
             </div>
+
+            <div class="divider"></div>
 
             <div class="certificate-footer">
-              <div class="signatures">
-                <!-- Cyberixa signature with circular stamp above it -->
-                <div class="sig">
-                  <img class="stamp-circle" src="images/Cyberixa-Stamp.png" crossorigin="anonymous" onerror="this.style.display='none'">
-                  <div class="sig-line"></div>
-                  Cyberixa
-                </div>
-
-                <!-- Authorized Signature -->
-                <div class="sig sig-other">
-                  <div class="sig-line"></div>
-                  التوقيع المعتمد
-                </div>
-              </div>
-
-              <!-- Training Sector Stamp -->
-              <div class="stamps-group">
+              <div class="sig-wrap">
                 <img class="stamp-training" src="images/CyberixaTraining-Stamp.png" crossorigin="anonymous" onerror="this.style.display='none'">
+                <div class="sig-line"></div>
+                <div class="sig">
+                  <strong>Cyberixa</strong><br>
+                  <span class="role">التوقيع المعتمد</span><br>
+                  <span class="org">قطاع التدريب - سايبركسا</span>
+                </div>
               </div>
 
               <div class="qr-block">
@@ -321,8 +311,8 @@
         const verifyUrl = `https://cyberixa.vercel.app/verify-ar.html?id=${encodeURIComponent(certId)}`;
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 140,
-          height: 140,
+          width: 120,
+          height: 120,
           colorDark: "#004e92",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
