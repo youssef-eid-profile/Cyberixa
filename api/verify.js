@@ -26,6 +26,9 @@ export default async function handler(req, res) {
         partner_id TEXT DEFAULT '',
         partner_name TEXT DEFAULT '',
         partner_logo TEXT DEFAULT '',
+        partner2_id TEXT DEFAULT '',
+        partner2_name TEXT DEFAULT '',
+        partner2_logo TEXT DEFAULT '',
         signature TEXT DEFAULT ''
       )
     `);
@@ -37,7 +40,11 @@ export default async function handler(req, res) {
     `);
 
     const result = await db.execute({
-      sql: 'SELECT id, name, course, date, partner_id, partner_name, partner_logo, signature FROM certificates WHERE id = ?',
+      sql: `SELECT id, name, course, date,
+                   partner_id, partner_name, partner_logo,
+                   partner2_id, partner2_name, partner2_logo,
+                   signature
+            FROM certificates WHERE id = ?`,
       args: [id],
     });
 
@@ -58,6 +65,9 @@ export default async function handler(req, res) {
       partner_id: cert.partner_id || '',
       partner_name: cert.partner_name || '',
       partner_logo: cert.partner_logo || '',
+      partner2_id: cert.partner2_id || '',
+      partner2_name: cert.partner2_name || '',
+      partner2_logo: cert.partner2_logo || '',
       signature: signature || '',
     });
   } catch (err) {
