@@ -11,14 +11,6 @@
     <link rel="icon" type="image/png" sizes="16x16" href="images/wlogo.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/wlogo.png">
 
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#004e92">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Cyberixa Admin">
-
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -58,11 +50,11 @@
         .header-left .logo-fallback { text-align: left; font-size: 1.6rem; }
         html[dir="rtl"] .header-left .logo-fallback { text-align: right; }
 
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #eee; flex-wrap: wrap; gap: 10px; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #eee; }
         .header-left { display: flex; align-items: center; gap: 15px; }
         .header-left img { height: 75px; width: auto; }
         .header-left h1 { margin: 0; font-size: 1.5rem; color: #004e92; }
-        .header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .header-right { display: flex; gap: 10px; align-items: center; }
 
         .tabs { display: flex; gap: 12px; margin-bottom: 24px; }
         .tab-btn {
@@ -150,9 +142,6 @@
                 <h1 id="dashboard-title" data-i18n="dashboard_title">Manage Certificates &amp; Partners</h1>
             </div>
             <div class="header-right">
-                <button id="install-app-btn" onclick="installApp()" class="btn btn-outline hidden" style="font-size: 0.8rem;">
-                    <i class="fas fa-download"></i> <span data-i18n="install_btn">Install App</span>
-                </button>
                 <a href="#" id="lang-switch-dashboard" class="btn btn-outline" onclick="toggleLang(event)">AR</a>
                 <button onclick="logout()" class="btn btn-danger" style="font-size: 0.8rem;"><i class="fas fa-sign-out-alt"></i> <span data-i18n="logout_btn">Logout</span></button>
             </div>
@@ -311,8 +300,6 @@
                 login_error: "Incorrect Password",
                 dashboard_title: "Manage Certificates & Partners",
                 logout_btn: "Logout",
-                install_btn: "Install App",
-                install_prompt_unavailable: "Install prompt is not available yet. Use your browser menu → Install app / Add to Home Screen.",
                 tab_students: "Students",
                 tab_partners: "Partners",
                 add_student_title: "Add New Student",
@@ -397,8 +384,6 @@
                 login_error: "كلمة المرور غير صحيحة",
                 dashboard_title: "إدارة الشهادات والجهات المتعاقدة",
                 logout_btn: "خروج",
-                install_btn: "تثبيت التطبيق",
-                install_prompt_unavailable: "خيار التثبيت غير متاح حالياً. استخدم قائمة المتصفح ← تثبيت التطبيق / إضافة إلى الشاشة الرئيسية.",
                 tab_students: "الطلاب",
                 tab_partners: "الجهات المتعاقدة",
                 add_student_title: "إضافة طالب جديد",
@@ -1160,47 +1145,6 @@
                 '"': '&quot;',
                 "'": '&#39;'
             }[c]));
-        }
-
-        // ===================== PWA =====================
-        let deferredPrompt = null;
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            const btn = document.getElementById('install-app-btn');
-            if (btn) btn.classList.remove('hidden');
-        });
-
-        window.addEventListener('appinstalled', () => {
-            const btn = document.getElementById('install-app-btn');
-            if (btn) btn.classList.add('hidden');
-            deferredPrompt = null;
-        });
-
-        async function installApp() {
-            if (!deferredPrompt) {
-                alert(t().install_prompt_unavailable);
-                return;
-            }
-            deferredPrompt.prompt();
-            const choice = await deferredPrompt.userChoice;
-            if (choice && choice.outcome === 'accepted') {
-                const btn = document.getElementById('install-app-btn');
-                if (btn) btn.classList.add('hidden');
-            }
-            deferredPrompt = null;
-        }
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW registration failed', err));
-            });
-        }
-
-        if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
-            const btn = document.getElementById('install-app-btn');
-            if (btn) btn.classList.add('hidden');
         }
     </script>
 </body>
