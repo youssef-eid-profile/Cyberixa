@@ -373,9 +373,7 @@
                 alert_partner_update_error: "Error updating partner",
                 contact_label: "Contact",
                 phone_label: "Phone",
-                copyright: "&copy; 2026 Cyberixa. All Rights Reserved.<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات",
-                verify_base: "verify.html",
-                certificate_base: "certificate.html"
+                copyright: "&copy; 2026 Cyberixa. All Rights Reserved.<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات"
             },
             ar: {
                 page_title: "لوحة تحكم المسؤول | Cyberixa",
@@ -459,9 +457,7 @@
                 alert_partner_update_error: "خطأ في تحديث الجهة",
                 contact_label: "التواصل",
                 phone_label: "الهاتف",
-                copyright: "&copy; 2026 سايبركسا. جميع الحقوق محفوظة<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات",
-                verify_base: "verify-ar.html",
-                certificate_base: "certificate-ar.html"
+                copyright: "&copy; 2026 سايبركسا. جميع الحقوق محفوظة<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات"
             }
         };
 
@@ -473,6 +469,19 @@
 
         let currentLang = getLang();
         function t() { return translations[currentLang]; }
+
+        function buildVerifyLink(certId) {
+            const q = new URLSearchParams({ id: certId });
+            if (currentLang === 'ar') q.set('lang', 'ar');
+            return `${window.location.origin}/verify.html?${q.toString()}`;
+        }
+
+        function buildCertificateUrl(certId, embed = false) {
+            const q = new URLSearchParams({ id: certId });
+            if (currentLang === 'ar') q.set('lang', 'ar');
+            if (embed) q.set('embed', '1');
+            return `certificate.html?${q.toString()}`;
+        }
 
         function applyLang(lang) {
             currentLang = lang;
@@ -806,8 +815,8 @@
         }
 
         function certRowHtml(cert, includeCheckbox) {
-            const link = cert.link || `${window.location.origin}/${t().verify_base}?id=${cert.id}`;
-            const certUrl = `${t().certificate_base}?id=${encodeURIComponent(cert.id)}`;
+            const link = cert.link || buildVerifyLink(cert.id);
+            const certUrl = buildCertificateUrl(cert.id);
 
             const opts1 = `<option value="">${t().none_partner_option}</option>` +
                 partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
@@ -1044,7 +1053,7 @@
             return new Promise((resolve, reject) => {
                 const iframe = document.createElement('iframe');
                 iframe.style.cssText = 'position:fixed;left:-99999px;top:0;width:1100px;height:800px;border:0;';
-                iframe.src = `${t().certificate_base}?id=${encodeURIComponent(certId)}&embed=1`;
+                iframe.src = buildCertificateUrl(certId, true);
                 document.body.appendChild(iframe);
 
                 iframe.onload = async () => {
