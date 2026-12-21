@@ -23,8 +23,26 @@
         body { font-family: 'Inter', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
         html[dir="rtl"] body { font-family: 'Alexandria', sans-serif; }
 
-        .container { max-width: 1180px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            min-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+        #view-students, #view-partners { width: 100%; }
+
+        @media (max-width: 1240px) {
+            .container {
+                min-width: 0;
+                width: 100%;
+            }
+        }
+
         .logo { margin-bottom: 25px; text-align: center; }
         .logo img { height: 75px; width: auto; }
         .logo-fallback { display: none; font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 700; color: #004e92; text-align: center; }
@@ -727,7 +745,6 @@
                 logo = existing.logo || '';
             }
 
-            // If editing and ID changed, delete the old partner row first
             if (editingPartnerId && editingPartnerId !== id) {
                 await fetch(`${API}?type=partners`, {
                     method: 'DELETE',
@@ -782,7 +799,7 @@
                 partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
 
             return `
-                ${includeCheckbox ? `<td><input type="checkbox" class="cert-checkbox" value="${escapeHtml(cert.id)}"></td>` : ''}
+                ${includeCheckbox ? `<td><input type="checkbox" class="cert-checkbox" value="${escapeHtml(cert.id)}" onchange="syncSelectAllState()"></td>` : ''}
                 <td><strong>${escapeHtml(cert.id)}</strong></td>
                 <td>${escapeHtml(cert.name)}</td>
                 <td>${escapeHtml(cert.course)}</td>
@@ -826,7 +843,6 @@
         function renderFullCerts() {
             const tbody = document.querySelector('#certTable tbody');
             tbody.innerHTML = '';
-            document.getElementById('selectAllCheckbox').checked = false;
 
             const q = (document.getElementById('certSearch')?.value || '').trim().toLowerCase();
             const filtered = allCerts.filter(c => {
@@ -839,6 +855,8 @@
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
+                const cb = document.getElementById('selectAllCheckbox');
+                if (cb) cb.checked = false;
                 return;
             }
 
@@ -847,6 +865,9 @@
                 tr.innerHTML = certRowHtml(cert, true);
                 tbody.appendChild(tr);
             });
+
+            const cb = document.getElementById('selectAllCheckbox');
+            if (cb) cb.checked = false;
         }
 
         async function updateCertPartner(certId, partnerId) {
@@ -913,8 +934,26 @@
         // --- BULK ZIP EXPORT ---
         function toggleSelectAll() {
             const cb = document.getElementById('selectAllCheckbox');
-            const checked = cb.checked;
-            document.querySelectorAll('.cert-checkbox').forEach(el => el.checked = checked);
+            const checkboxes = Array.from(document.querySelectorAll('.cert-checkbox'));
+            if (checkboxes.length === 0) {
+                if (cb) cb.checked = false;
+                return;
+            }
+            const allChecked = checkboxes.every(el => el.checked);
+            const newState = !allChecked;
+            checkboxes.forEach(el => el.checked = newState);
+            if (cb) cb.checked = newState;
+        }
+
+        function syncSelectAllState() {
+            const cb = document.getElementById('selectAllCheckbox');
+            if (!cb) return;
+            const checkboxes = Array.from(document.querySelectorAll('.cert-checkbox'));
+            if (checkboxes.length === 0) {
+                cb.checked = false;
+                return;
+            }
+            cb.checked = checkboxes.every(el => el.checked);
         }
 
         function getSelectedIds() {
