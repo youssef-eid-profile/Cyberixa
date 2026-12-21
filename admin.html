@@ -14,7 +14,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Inter:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Bulk ZIP & Canvas Rendering -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -178,7 +177,10 @@
                 </div>
                 <div class="form-row">
                     <select id="newPartner">
-                        <option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>
+                        <option value="">-- Contracting Party 1 (Right) / Optional --</option>
+                    </select>
+                    <select id="newPartner2">
+                        <option value="">-- Contracting Party 2 (Center) / Optional --</option>
                     </select>
                 </div>
                 <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> <span data-i18n="btn_add_cert">Add Certificate</span></button>
@@ -187,7 +189,7 @@
                 <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
                     <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> <span data-i18n="bulk_title">Bulk Upload (CSV)</span></h4>
                     <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;" data-i18n="bulk_desc">
-                        CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)
+                        CSV columns: <code>id,name,course,date,partner1_name_or_id,partner2_name_or_id</code> (header row optional)
                     </p>
                     <input type="file" id="csvFileInput" accept=".csv,text/csv" style="margin-bottom: 10px;">
                     <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_csv">Upload CSV</span></button>
@@ -219,7 +221,8 @@
                             <th data-i18n="th_name">Name</th>
                             <th data-i18n="th_course">Course</th>
                             <th data-i18n="th_date">Date</th>
-                            <th data-i18n="th_partner">Contracting Party</th>
+                            <th data-i18n="th_partner">Contracting Party 1</th>
+                            <th data-i18n="th_partner2">Contracting Party 2</th>
                             <th style="width: 140px;" data-i18n="th_action">Action</th>
                         </tr>
                     </thead>
@@ -227,7 +230,7 @@
                 </table>
             </div>
 
-            <!-- Full Certificates Section (hidden by default) -->
+            <!-- Full Certificates Section -->
             <div id="full-certs-section" class="hidden">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; flex-wrap:wrap; gap:10px;">
                     <h3 style="margin:0;"><i class="fas fa-list"></i> <span data-i18n="table_title">Issued Certificates</span></h3>
@@ -246,7 +249,8 @@
                             <th data-i18n="th_name">Name</th>
                             <th data-i18n="th_course">Course</th>
                             <th data-i18n="th_date">Date</th>
-                            <th data-i18n="th_partner">Contracting Party</th>
+                            <th data-i18n="th_partner">Contracting Party 1</th>
+                            <th data-i18n="th_partner2">Contracting Party 2</th>
                             <th style="width: 180px;" data-i18n="th_link">Verification Link</th>
                             <th style="width: 140px;" data-i18n="th_action">Action</th>
                         </tr>
@@ -304,7 +308,7 @@
                 placeholder_course: "Course Name",
                 btn_add_cert: "Add Certificate",
                 bulk_title: "Bulk Upload (CSV)",
-                bulk_desc: "CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)",
+                bulk_desc: "CSV columns: <code>id,name,course,date,partner1_name_or_id,partner2_name_or_id</code> (header row optional)",
                 btn_upload_csv: "Upload CSV",
                 signature_title: "Signature Upload (Applied to All Certificates)",
                 signature_desc: "Upload a handwritten signature image (PNG with transparent background recommended). It will appear above 'Authorized Signature' on all generated certificates.",
@@ -340,10 +344,12 @@
                 th_name: "Name",
                 th_course: "Course",
                 th_date: "Date",
-                th_partner: "Contracting Party",
+                th_partner: "Contracting Party 1",
+                th_partner2: "Contracting Party 2",
                 th_link: "Verification Link",
                 th_action: "Action",
-                default_partner_option: "-- Contracting Party (Optional) / Cyberixa Only --",
+                default_partner_option: "-- Contracting Party 1 (Right) / Optional --",
+                default_partner2_option: "-- Contracting Party 2 (Center) / Optional --",
                 none_partner_option: "-- None (Cyberixa) --",
                 no_partners: "No contracting parties added yet.",
                 no_certs: "No certificates found.",
@@ -388,7 +394,7 @@
                 placeholder_course: "اسم الدورة",
                 btn_add_cert: "إضافة شهادة",
                 bulk_title: "رفع شهادات متعدد (CSV)",
-                bulk_desc: "أعمدة الملف: <code>id,name,course,date,partner_name_or_id</code> (صف العناوين اختياري)",
+                bulk_desc: "أعمدة الملف: <code>id,name,course,date,partner1_name_or_id,partner2_name_or_id</code> (صف العناوين اختياري)",
                 btn_upload_csv: "رفع الملف",
                 signature_title: "رفع التوقيع (يُطبق على جميع الشهادات)",
                 signature_desc: "ارفع صورة التوقيع (يفضل PNG بخلفية شفافة). سيظهر فوق 'التوقيع المعتمد' في جميع الشهادات.",
@@ -424,10 +430,12 @@
                 th_name: "الاسم",
                 th_course: "الدورة",
                 th_date: "التاريخ",
-                th_partner: "الجهة المتعاقدة",
+                th_partner: "الجهة المتعاقدة 1",
+                th_partner2: "الجهة المتعاقدة 2",
                 th_link: "رابط التحقق",
                 th_action: "خيارات",
-                default_partner_option: "-- الجهة المتعاقدة (اختياري) / Cyberixa فقط --",
+                default_partner_option: "-- الجهة المتعاقدة 1 (يمين) / اختياري --",
+                default_partner2_option: "-- الجهة المتعاقدة 2 (وسط) / اختياري --",
                 none_partner_option: "-- بدون (Cyberixa) --",
                 no_partners: "لم يتم إضافة جهات متعاقدة بعد.",
                 no_certs: "لا توجد شهادات.",
@@ -653,13 +661,18 @@
         }
 
         function renderPartnerOptions() {
-            const sel = document.getElementById('newPartner');
-            sel.innerHTML = `<option value="">${t().default_partner_option}</option>`;
+            const sel1 = document.getElementById('newPartner');
+            const sel2 = document.getElementById('newPartner2');
+            sel1.innerHTML = `<option value="">${t().default_partner_option}</option>`;
+            sel2.innerHTML = `<option value="">${t().default_partner2_option}</option>`;
             partnersCache.forEach(p => {
-                const opt = document.createElement('option');
-                opt.value = p.id;
-                opt.textContent = p.name;
-                sel.appendChild(opt);
+                const o1 = document.createElement('option');
+                o1.value = p.id; o1.textContent = p.name;
+                sel1.appendChild(o1);
+
+                const o2 = document.createElement('option');
+                o2.value = p.id; o2.textContent = p.name;
+                sel2.appendChild(o2);
             });
         }
 
@@ -795,8 +808,12 @@
         function certRowHtml(cert, includeCheckbox) {
             const link = cert.link || `${window.location.origin}/${t().verify_base}?id=${cert.id}`;
             const certUrl = `${t().certificate_base}?id=${encodeURIComponent(cert.id)}`;
-            const optionsHtml = `<option value="">${t().none_partner_option}</option>` +
+
+            const opts1 = `<option value="">${t().none_partner_option}</option>` +
                 partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+
+            const opts2 = `<option value="">${t().none_partner_option}</option>` +
+                partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner2_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
 
             return `
                 ${includeCheckbox ? `<td><input type="checkbox" class="cert-checkbox" value="${escapeHtml(cert.id)}" onchange="syncSelectAllState()"></td>` : ''}
@@ -806,8 +823,13 @@
                 <td>${escapeHtml(cert.date || '')}</td>
                 <td>
                     ${includeCheckbox
-                        ? `<select onchange="updateCertPartner('${escapeHtml(cert.id)}', this.value)" style="font-size:0.8rem; padding:5px; width:100%;">${optionsHtml}</select>`
+                        ? `<select onchange="updateCertPartner('${escapeHtml(cert.id)}','1',this.value)" style="font-size:0.8rem; padding:5px; width:100%;">${opts1}</select>`
                         : escapeHtml(cert.partner_name || '—')}
+                </td>
+                <td>
+                    ${includeCheckbox
+                        ? `<select onchange="updateCertPartner('${escapeHtml(cert.id)}','2',this.value)" style="font-size:0.8rem; padding:5px; width:100%;">${opts2}</select>`
+                        : escapeHtml(cert.partner2_name || '—')}
                 </td>
                 ${includeCheckbox ? `
                 <td>
@@ -830,7 +852,7 @@
             tbody.innerHTML = '';
             const latest = allCerts.slice(0, 3);
             if (latest.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
                 return;
             }
             latest.forEach(cert => {
@@ -850,11 +872,12 @@
                 return (c.id || '').toLowerCase().includes(q)
                     || (c.name || '').toLowerCase().includes(q)
                     || (c.course || '').toLowerCase().includes(q)
-                    || (c.partner_name || '').toLowerCase().includes(q);
+                    || (c.partner_name || '').toLowerCase().includes(q)
+                    || (c.partner2_name || '').toLowerCase().includes(q);
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
                 const cb = document.getElementById('selectAllCheckbox');
                 if (cb) cb.checked = false;
                 return;
@@ -870,17 +893,36 @@
             if (cb) cb.checked = false;
         }
 
-        async function updateCertPartner(certId, partnerId) {
+        async function updateCertPartner(certId, slot, partnerId) {
+            const cert = allCerts.find(c => c.id === certId);
+            if (!cert) return;
             const partner = partnersCache.find(p => p.id === partnerId);
+
+            const payload = {
+                id: certId,
+                partner_id: cert.partner_id || '',
+                partner_name: cert.partner_name || '',
+                partner_logo: cert.partner_logo || '',
+                partner2_id: cert.partner2_id || '',
+                partner2_name: cert.partner2_name || '',
+                partner2_logo: cert.partner2_logo || '',
+                signature: cert.signature || ''
+            };
+
+            if (slot === '1') {
+                payload.partner_id = partner ? partner.id : '';
+                payload.partner_name = partner ? partner.name : '';
+                payload.partner_logo = partner ? partner.logo : '';
+            } else if (slot === '2') {
+                payload.partner2_id = partner ? partner.id : '';
+                payload.partner2_name = partner ? partner.name : '';
+                payload.partner2_logo = partner ? partner.logo : '';
+            }
+
             const res = await fetch(API, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({
-                    id: certId,
-                    partner_id: partner ? partner.id : '',
-                    partner_name: partner ? partner.name : '',
-                    partner_logo: partner ? partner.logo : ''
-                })
+                body: JSON.stringify(payload)
             });
             if (!res.ok) alert(t().alert_partner_update_error);
             else loadData();
@@ -891,8 +933,10 @@
             const name = document.getElementById('newName').value.trim();
             const course = document.getElementById('newCourse').value.trim();
             const date = document.getElementById('newDate').value;
-            const partnerId = document.getElementById('newPartner').value;
-            const partner = partnersCache.find(p => p.id === partnerId);
+            const partnerId1 = document.getElementById('newPartner').value;
+            const partnerId2 = document.getElementById('newPartner2').value;
+            const p1 = partnersCache.find(p => p.id === partnerId1);
+            const p2 = partnersCache.find(p => p.id === partnerId2);
 
             if(!id || !name || !course) return alert(t().alert_fill_cert);
 
@@ -901,9 +945,12 @@
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
                 body: JSON.stringify({
                     id, name, course, date,
-                    partner_id: partner ? partner.id : '',
-                    partner_name: partner ? partner.name : '',
-                    partner_logo: partner ? partner.logo : ''
+                    partner_id: p1 ? p1.id : '',
+                    partner_name: p1 ? p1.name : '',
+                    partner_logo: p1 ? p1.logo : '',
+                    partner2_id: p2 ? p2.id : '',
+                    partner2_name: p2 ? p2.name : '',
+                    partner2_logo: p2 ? p2.logo : ''
                 })
             });
 
@@ -914,6 +961,7 @@
                 document.getElementById('newCourse').value = '';
                 document.getElementById('newDate').value = '';
                 document.getElementById('newPartner').value = '';
+                document.getElementById('newPartner2').value = '';
             } else { alert(t().alert_cert_add_error); }
         }
 
@@ -1043,17 +1091,22 @@
                 }
                 cols.push(cur.trim());
 
-                const pCol = cols[4] || '';
-                let partner = partnersCache.find(p => p.id.toLowerCase() === pCol.toLowerCase() || p.name.toLowerCase() === pCol.toLowerCase());
+                const pCol1 = cols[4] || '';
+                const pCol2 = cols[5] || '';
+                const partner1 = partnersCache.find(p => p.id.toLowerCase() === pCol1.toLowerCase() || p.name.toLowerCase() === pCol1.toLowerCase());
+                const partner2 = partnersCache.find(p => p.id.toLowerCase() === pCol2.toLowerCase() || p.name.toLowerCase() === pCol2.toLowerCase());
 
                 return {
                     id: cols[0] || '',
                     name: cols[1] || '',
                     course: cols[2] || '',
                     date: cols[3] || '',
-                    partner_id: partner ? partner.id : '',
-                    partner_name: partner ? partner.name : '',
-                    partner_logo: partner ? partner.logo : ''
+                    partner_id: partner1 ? partner1.id : '',
+                    partner_name: partner1 ? partner1.name : '',
+                    partner_logo: partner1 ? partner1.logo : '',
+                    partner2_id: partner2 ? partner2.id : '',
+                    partner2_name: partner2 ? partner2.name : '',
+                    partner2_logo: partner2 ? partner2.logo : ''
                 };
             });
 

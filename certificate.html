@@ -87,13 +87,27 @@
     }
 
     .header {
+      position: relative;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 20px;
+      min-height: 72px;
     }
     .brand-logo img { height: 70px; width: auto; display: block; }
-    .partner-logo img { height: 65px; max-width: 180px; width: auto; object-fit: contain; display: block; }
+
+    .partner-logo.partner-right img {
+      height: 65px; max-width: 180px; width: auto; object-fit: contain; display: block;
+    }
+    .partner-logo.partner-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0;
+    }
+    .partner-logo.partner-center img {
+      height: 65px; max-width: 180px; width: auto; object-fit: contain; display: block;
+    }
 
     .body-content {
       flex: 1;
@@ -143,7 +157,6 @@
       text-align: right;
     }
 
-    /* Signature image above Cyberixa / Authorized Signature */
     .signature-img {
       height: 95px;
       max-width: 240px;
@@ -299,10 +312,20 @@
         }
 
         const dateStr = data.date || new Date().toISOString().slice(0, 10);
-        const partnerName = data.partner_name || t.default_partner;
-        const partnerLogoHtml = data.partner_logo
-          ? `<div class="partner-logo"><img src="${data.partner_logo}" alt="Partner Logo" crossorigin="anonymous"></div>`
-          : '';
+
+        const partner1Name = data.partner_name || t.default_partner;
+        const partner2Name = data.partner2_name || '';
+        const partner1Logo = data.partner_logo || '';
+        const partner2Logo = data.partner2_logo || '';
+
+        const partnerLogoHtml = `
+          ${partner1Logo ? `<div class="partner-logo partner-right"><img src="${partner1Logo}" alt="Partner 1 Logo" crossorigin="anonymous"></div>` : ''}
+          ${partner2Logo ? `<div class="partner-logo partner-center"><img src="${partner2Logo}" alt="Partner 2 Logo" crossorigin="anonymous"></div>` : ''}
+        `;
+
+        const displayPartnerText = partner2Name
+          ? `${escapeHtml(partner1Name)} &amp; ${escapeHtml(partner2Name)}`
+          : escapeHtml(partner1Name);
 
         const signatureHtml = data.signature
           ? `<img class="signature-img" src="${data.signature}" alt="Signature" crossorigin="anonymous">`
@@ -352,7 +375,7 @@
                 <p class="completion-text">${t.completed}</p>
                 <h2 class="course-title">${escapeHtml(data.course)}</h2>
                 <p class="offered-by">
-                  ${t.offered_by(escapeHtml(partnerName))}
+                  ${t.offered_by(displayPartnerText)}
                 </p>
               </div>
             </div>
