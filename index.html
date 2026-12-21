@@ -678,9 +678,9 @@
 
             document.getElementById('copyright-text').innerHTML = t.copyright;
 
-            // Update verify link to match language
+            // Update verify link to match merged bilingual verify page
             document.querySelectorAll('a[href^="verify"]').forEach(a => {
-                a.href = isAr ? 'verify-ar.html' : 'verify.html';
+                a.href = isAr ? 'verify.html?lang=ar' : 'verify.html';
             });
 
             // Update contact button margin direction
