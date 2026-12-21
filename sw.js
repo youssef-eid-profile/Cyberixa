@@ -25,10 +25,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  // Never cache API calls
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML so updates appear, fallback to cache offline
   if (event.request.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(event.request)
@@ -42,7 +40,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for static assets
   event.respondWith(
     caches.match(event.request).then(cached => cached || fetch(event.request))
   );
