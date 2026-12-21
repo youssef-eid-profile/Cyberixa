@@ -38,7 +38,9 @@ export default async function handler(req, res) {
       CREATE TABLE IF NOT EXISTS partners (
         id TEXT PRIMARY KEY,
         name TEXT NOT NULL,
-        logo TEXT DEFAULT ''
+        logo TEXT DEFAULT '',
+        contact_name TEXT DEFAULT '',
+        contact_phone TEXT DEFAULT ''
       )
     `);
 
@@ -49,12 +51,19 @@ export default async function handler(req, res) {
       )
     `);
 
+    // Safe column migrations for certificates
     const cols = await db.execute("PRAGMA table_info(certificates)");
     const colNames = cols.rows.map(r => r.name);
     if (!colNames.includes('partner_id')) await db.execute("ALTER TABLE certificates ADD COLUMN partner_id TEXT DEFAULT ''");
     if (!colNames.includes('partner_name')) await db.execute("ALTER TABLE certificates ADD COLUMN partner_name TEXT DEFAULT ''");
     if (!colNames.includes('partner_logo')) await db.execute("ALTER TABLE certificates ADD COLUMN partner_logo TEXT DEFAULT ''");
     if (!colNames.includes('signature')) await db.execute("ALTER TABLE certificates ADD COLUMN signature TEXT DEFAULT ''");
+
+    // Safe column migrations for partners
+    const pCols = await db.execute("PRAGMA table_info(partners)");
+    const pColNames = pCols.rows.map(r => r.name);
+    if (!pColNames.includes('contact_name')) await db.execute("ALTER TABLE partners ADD COLUMN contact_name TEXT DEFAULT ''");
+    if (!pColNames.includes('contact_phone')) await db.execute("ALTER TABLE partners ADD COLUMN contact_phone TEXT DEFAULT ''");
 
     const type = req.query.type || 'certs';
 
@@ -84,15 +93,16 @@ export default async function handler(req, res) {
     // ================= PARTNERS =================
     if (type === 'partners') {
       if (req.method === 'GET') {
-        const result = await db.execute('SELECT id, name, logo FROM partners ORDER BY name ASC');
+        const result = await db.execute('SELECT id, name, logo, contact_name, contact_phone FROM partners ORDER BY name ASC');
         return res.status(200).json(result.rows);
       }
       if (req.method === 'POST') {
-        const { id, name, logo } = req.body || {};
+        const { id, name, logo, contact_name, contact_phone } = req.body || {};
         if (!id || !name) return res.status(400).json({ error: 'Missing partner ID or name' });
+
         await db.execute({
-          sql: 'INSERT OR REPLACE INTO partners (id, name, logo) VALUES (?, ?, ?)',
-          args: [id, name, logo || ''],
+          sql: 'INSERT OR REPLACE INTO partners (id, name, logo, contact_name, contact_phone) VALUES (?, ?, ?, ?, ?)',
+          args: [id, name, logo || '', contact_name || '', contact_phone || ''],
         });
         await db.execute({
           sql: 'UPDATE certificates SET partner_name = ?, partner_logo = ? WHERE partner_id = ?',
