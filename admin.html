@@ -23,7 +23,7 @@
         body { font-family: 'Inter', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; color: #333; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box; }
         html[dir="rtl"] body { font-family: 'Alexandria', sans-serif; }
 
-        .container { max-width: 1150px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .container { max-width: 1180px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
         
         .logo { margin-bottom: 25px; text-align: center; }
         .logo img { height: 75px; width: auto; }
@@ -33,13 +33,22 @@
         .header-left .logo-fallback { text-align: left; font-size: 1.6rem; }
         html[dir="rtl"] .header-left .logo-fallback { text-align: right; }
 
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #eee; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #eee; }
         .header-left { display: flex; align-items: center; gap: 15px; }
         .header-left img { height: 75px; width: auto; }
         .header-left h1 { margin: 0; font-size: 1.5rem; color: #004e92; }
         .header-right { display: flex; gap: 10px; align-items: center; }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .tabs { display: flex; gap: 12px; margin-bottom: 24px; }
+        .tab-btn {
+            flex: 1; padding: 14px 20px; border: 2px solid #e1e4e8; background: #f9fbfd; border-radius: 8px;
+            font-weight: 700; font-size: 1rem; color: #004e92; cursor: pointer; font-family: inherit;
+            display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
+        }
+        .tab-btn.active { background: #004e92; color: white; border-color: #004e92; }
+        .tab-btn:hover:not(.active) { background: #e8f4fd; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; vertical-align: middle; }
         html[dir="rtl"] th, html[dir="rtl"] td { text-align: right; }
         th { background-color: #f8f9fa; }
@@ -51,9 +60,9 @@
         .btn-outline { background: white; border: 1px solid #004e92; color: #004e92; }
         .btn:hover { opacity: 0.9; }
         
-        .form-row { display: flex; gap: 10px; margin-bottom: 15px; align-items: center; }
-        .input-group { display: flex; flex: 1; gap: 5px; }
-        input, select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; background: white; }
+        .form-row { display: flex; gap: 10px; margin-bottom: 15px; align-items: center; flex-wrap: wrap; }
+        .input-group { display: flex; flex: 1; gap: 5px; min-width: 220px; }
+        input, select { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-family: inherit; background: white; min-width: 0; }
         
         #loginOverlay { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:flex; justify-content:center; align-items:center; z-index:100; flex-direction: column; }
         .login-box { background: white; padding: 40px; border-radius: 10px; text-align: center; width: 350px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; }
@@ -68,9 +77,18 @@
         .copyright { text-align: center; padding-top: 20px; margin-top: 30px; border-top: 1px solid #eee; font-size: 0.9rem; color: #888; line-height: 1.8; width: 100%; }
         #loginOverlay .copyright { position: absolute; bottom: 20px; color: #fff; border-top: none; }
 
-        .partner-card { display: flex; align-items: center; gap: 15px; padding: 10px 15px; background: #fff; border: 1px solid #e1e4e8; border-radius: 8px; margin-top: 10px; }
-        .partner-card img { max-height: 45px; max-width: 120px; object-fit: contain; }
-        .partner-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .partner-card { display: flex; align-items: center; gap: 15px; padding: 12px 16px; background: #fff; border: 1px solid #e1e4e8; border-radius: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .partner-card img { max-height: 50px; max-width: 130px; object-fit: contain; }
+        .partner-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; margin-top: 14px; }
+
+        .section-box { background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e1e4e8; }
+        .section-box h3 { margin-top: 0; }
+
+        .search-box { flex: 1; max-width: 340px; padding: 10px 12px; border: 1px solid #ddd; border-radius: 6px; }
+
+        .partner-contact { font-size: 0.8rem; color: #555; margin-top: 4px; line-height: 1.4; }
+        .partner-actions { margin-left: auto; display: flex; gap: 6px; }
+        html[dir="rtl"] .partner-actions { margin-left: 0; margin-right: auto; }
     </style>
 </head>
 <body>
@@ -112,93 +130,139 @@
             </div>
         </div>
 
-        <!-- Add New Student Form -->
-        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e1e4e8;">
-            <h3 style="margin-top:0;"><i class="fas fa-plus-circle" style="color: #004e92;"></i> <span data-i18n="add_student_title">Add New Student</span></h3>
-            
-            <div class="form-row">
-                <div class="input-group">
-                    <input type="text" id="newId" placeholder="Cert ID (e.g., CYB-2026-1234)" data-i18n-placeholder="placeholder_new_id">
-                    <button onclick="generateId()" class="btn btn-outline" title="Generate ID"><i class="fas fa-magic"></i></button>
+        <!-- Top Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" id="tab-students" onclick="switchTab('students')">
+                <i class="fas fa-user-graduate"></i> <span data-i18n="tab_students">Students</span>
+            </button>
+            <button class="tab-btn" id="tab-partners" onclick="switchTab('partners')">
+                <i class="fas fa-handshake"></i> <span data-i18n="tab_partners">Partners</span>
+            </button>
+        </div>
+
+        <!-- ===================== STUDENTS VIEW ===================== -->
+        <div id="view-students">
+
+            <!-- Add New Student Form -->
+            <div class="section-box">
+                <h3><i class="fas fa-plus-circle" style="color: #004e92;"></i> <span data-i18n="add_student_title">Add New Student</span></h3>
+                
+                <div class="form-row">
+                    <div class="input-group">
+                        <input type="text" id="newId" placeholder="Cert ID (e.g., CYB-2026-1234)" data-i18n-placeholder="placeholder_new_id">
+                        <button onclick="generateId()" class="btn btn-outline" title="Generate ID"><i class="fas fa-magic"></i></button>
+                    </div>
+                    <input type="text" id="newName" placeholder="Student Name" data-i18n-placeholder="placeholder_student_name">
                 </div>
-                <input type="text" id="newName" placeholder="Student Name" data-i18n-placeholder="placeholder_student_name">
-            </div>
-            <div class="form-row">
-                <input type="text" id="newCourse" placeholder="Course Name" data-i18n-placeholder="placeholder_course">
-                <input type="date" id="newDate">
-            </div>
-            <div class="form-row">
-                <select id="newPartner">
-                    <option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>
-                </select>
-            </div>
-            <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> <span data-i18n="btn_add_cert">Add Certificate</span></button>
+                <div class="form-row">
+                    <input type="text" id="newCourse" placeholder="Course Name" data-i18n-placeholder="placeholder_course">
+                    <input type="date" id="newDate">
+                </div>
+                <div class="form-row">
+                    <select id="newPartner">
+                        <option value="">-- Contracting Party (Optional) / Cyberixa Only --</option>
+                    </select>
+                </div>
+                <button onclick="addCertificate()" class="btn btn-success"><i class="fas fa-plus"></i> <span data-i18n="btn_add_cert">Add Certificate</span></button>
 
-            <!-- Bulk CSV Upload -->
-            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
-                <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> <span data-i18n="bulk_title">Bulk Upload (CSV)</span></h4>
-                <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;" data-i18n="bulk_desc">
-                    CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)
-                </p>
-                <input type="file" id="csvFileInput" accept=".csv,text/csv" style="margin-bottom: 10px;">
-                <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_csv">Upload CSV</span></button>
+                <!-- Bulk CSV Upload -->
+                <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #ccc;">
+                    <h4 style="margin: 0 0 8px 0;"><i class="fas fa-file-csv" style="color: #004e92;"></i> <span data-i18n="bulk_title">Bulk Upload (CSV)</span></h4>
+                    <p style="font-size: 0.85rem; color: #666; margin: 0 0 10px 0;" data-i18n="bulk_desc">
+                        CSV columns: <code>id,name,course,date,partner_name_or_id</code> (header row optional)
+                    </p>
+                    <input type="file" id="csvFileInput" accept=".csv,text/csv" style="margin-bottom: 10px;">
+                    <button onclick="uploadCSV()" class="btn btn-success"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_csv">Upload CSV</span></button>
+                </div>
+            </div>
+
+            <!-- Signature Upload Section -->
+            <div class="section-box">
+                <h3><i class="fas fa-signature" style="color: #004e92;"></i> <span data-i18n="signature_title">Signature Upload (Applied to All Certificates)</span></h3>
+                <p style="font-size: 0.88rem; color: #555; margin-top: 0;" data-i18n="signature_desc">Upload a handwritten signature image (PNG with transparent background recommended). It will appear above 'Authorized Signature' on all generated certificates.</p>
+                <div class="form-row">
+                    <input type="file" id="signatureFile" accept="image/*">
+                    <button onclick="uploadSignature()" class="btn btn-primary"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_signature">Upload / Update Signature</span></button>
+                    <button onclick="deleteSignature()" class="btn btn-danger"><i class="fas fa-trash"></i> <span data-i18n="btn_delete_signature">Delete Signature</span></button>
+                </div>
+                <div id="signaturePreview" style="margin-top: 10px;"></div>
+            </div>
+
+            <!-- Latest 3 Certificates -->
+            <div class="section-box" id="latest-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:10px;">
+                    <h3 style="margin:0;"><i class="fas fa-clock" style="color: #004e92;"></i> <span data-i18n="latest_title">Latest 3 Certificates</span></h3>
+                    <button onclick="showAllCertificates()" class="btn btn-primary"><i class="fas fa-list"></i> <span data-i18n="btn_view_all">View All Certificates</span></button>
+                </div>
+                <table id="latestTable">
+                    <thead>
+                        <tr>
+                            <th data-i18n="th_id">ID</th>
+                            <th data-i18n="th_name">Name</th>
+                            <th data-i18n="th_course">Course</th>
+                            <th data-i18n="th_date">Date</th>
+                            <th data-i18n="th_partner">Contracting Party</th>
+                            <th style="width: 140px;" data-i18n="th_action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Full Certificates Section (hidden by default) -->
+            <div id="full-certs-section" class="hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; flex-wrap:wrap; gap:10px;">
+                    <h3 style="margin:0;"><i class="fas fa-list"></i> <span data-i18n="table_title">Issued Certificates</span></h3>
+                    <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                        <input type="text" id="certSearch" class="search-box" placeholder="Search by ID, Name, Course..." data-i18n-placeholder="placeholder_search" oninput="filterCerts()">
+                        <button onclick="hideFullCertificates()" class="btn btn-outline"><i class="fas fa-arrow-up"></i> <span data-i18n="btn_hide_all">Hide</span></button>
+                        <button onclick="toggleSelectAll()" class="btn btn-outline" id="btn-select-all"><span data-i18n="btn_select_all">Select All</span></button>
+                        <button onclick="exportSelectedZip()" class="btn btn-primary"><i class="fas fa-file-archive"></i> <span data-i18n="btn_export_zip">Export Selected as ZIP (PNG)</span></button>
+                    </div>
+                </div>
+                <table id="certTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 36px;"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()"></th>
+                            <th data-i18n="th_id">ID</th>
+                            <th data-i18n="th_name">Name</th>
+                            <th data-i18n="th_course">Course</th>
+                            <th data-i18n="th_date">Date</th>
+                            <th data-i18n="th_partner">Contracting Party</th>
+                            <th style="width: 180px;" data-i18n="th_link">Verification Link</th>
+                            <th style="width: 140px;" data-i18n="th_action">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
             </div>
         </div>
 
-        <!-- Signature Upload Section -->
-        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #e1e4e8;">
-            <h3 style="margin-top:0;"><i class="fas fa-signature" style="color: #004e92;"></i> <span data-i18n="signature_title">Signature Upload (Applied to All Certificates)</span></h3>
-            <p style="font-size: 0.88rem; color: #555; margin-top: 0;" data-i18n="signature_desc">Upload a handwritten signature image (PNG with transparent background recommended). It will appear above 'Authorized Signature' on all generated certificates.</p>
-            <div class="form-row">
-                <input type="file" id="signatureFile" accept="image/*">
-                <button onclick="uploadSignature()" class="btn btn-primary"><i class="fas fa-upload"></i> <span data-i18n="btn_upload_signature">Upload / Update Signature</span></button>
-                <button onclick="deleteSignature()" class="btn btn-danger"><i class="fas fa-trash"></i> <span data-i18n="btn_delete_signature">Delete Signature</span></button>
-            </div>
-            <div id="signaturePreview" style="margin-top: 10px;"></div>
-        </div>
+        <!-- ===================== PARTNERS VIEW ===================== -->
+        <div id="view-partners" class="hidden">
+            <div class="section-box">
+                <h3><i class="fas fa-handshake" style="color: #004e92;"></i> <span data-i18n="partners_title">Contracting Parties (Partners)</span></h3>
+                <p style="font-size: 0.88rem; color: #555; margin-top: 0;" data-i18n="partners_desc">Add or edit partner organizations and their contact details.</p>
 
-        <!-- Contracting Parties Section -->
-        <div style="background: #f9fbfd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #e1e4e8;">
-            <h3 style="margin-top:0;"><i class="fas fa-handshake" style="color: #004e92;"></i> <span data-i18n="partners_title">Contracting Parties (Partners)</span></h3>
-            <p style="font-size: 0.88rem; color: #555; margin-top: 0;" data-i18n="partners_desc">Add partner organizations (e.g., Cyberixa / CYB) and upload their logo to display on assigned certificates.</p>
+                <input type="hidden" id="partnerEditOriginalId" value="">
 
-            <div class="form-row">
-                <input type="text" id="partnerId" placeholder="Partner Code (e.g., CYB)" data-i18n-placeholder="placeholder_partner_id">
-                <input type="text" id="partnerName" placeholder="Partner Full Name (e.g., Cyberixa)" data-i18n-placeholder="placeholder_partner_name">
-            </div>
-            <div class="form-row">
-                <input type="file" id="partnerLogoFile" accept="image/*">
-                <button onclick="addPartner()" class="btn btn-primary"><i class="fas fa-plus"></i> <span data-i18n="btn_add_partner">Add / Update Partner</span></button>
-            </div>
+                <div class="form-row">
+                    <input type="text" id="partnerId" placeholder="Partner Code (e.g., BATU)" data-i18n-placeholder="placeholder_partner_id">
+                    <input type="text" id="partnerName" placeholder="Partner Full Name" data-i18n-placeholder="placeholder_partner_name">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="partnerContactName" placeholder="Contact Person Name" data-i18n-placeholder="placeholder_contact_name">
+                    <input type="text" id="partnerContactPhone" placeholder="Contact Phone" data-i18n-placeholder="placeholder_contact_phone">
+                </div>
+                <div class="form-row">
+                    <input type="file" id="partnerLogoFile" accept="image/*">
+                    <button onclick="savePartner()" class="btn btn-primary" id="btn-save-partner"><i class="fas fa-plus"></i> <span data-i18n="btn_add_partner">Add / Update Partner</span></button>
+                    <button onclick="resetPartnerForm()" class="btn btn-outline hidden" id="btn-cancel-edit-partner"><i class="fas fa-times"></i> <span data-i18n="btn_cancel">Cancel</span></button>
+                </div>
 
-            <div id="partnersList" class="partner-list"></div>
-        </div>
-
-        <!-- Table Header Actions -->
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; flex-wrap:wrap; gap:10px;">
-            <h3 style="margin:0;"><i class="fas fa-list"></i> <span data-i18n="table_title">Issued Certificates</span></h3>
-            <div style="display:flex; gap:10px; align-items:center;">
-                <button onclick="toggleSelectAll()" class="btn btn-outline" id="btn-select-all"><span data-i18n="btn_select_all">Select All</span></button>
-                <button onclick="exportSelectedZip()" class="btn btn-primary"><i class="fas fa-file-archive"></i> <span data-i18n="btn_export_zip">Export Selected as ZIP (PNG)</span></button>
+                <div id="partnersList" class="partner-list"></div>
             </div>
         </div>
-
-        <!-- Table List -->
-        <table id="certTable">
-            <thead>
-                <tr>
-                    <th style="width: 36px;"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll()"></th>
-                    <th data-i18n="th_id">ID</th>
-                    <th data-i18n="th_name">Name</th>
-                    <th data-i18n="th_course">Course</th>
-                    <th data-i18n="th_date">Date</th>
-                    <th data-i18n="th_partner">Contracting Party</th>
-                    <th style="width: 180px;" data-i18n="th_link">Verification Link</th>
-                    <th style="width: 140px;" data-i18n="th_action">Action</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
 
         <div class="copyright" id="dashboard-copyright"></div>
     </div>
@@ -214,6 +278,8 @@
                 login_error: "Incorrect Password",
                 dashboard_title: "Manage Certificates & Partners",
                 logout_btn: "Logout",
+                tab_students: "Students",
+                tab_partners: "Partners",
                 add_student_title: "Add New Student",
                 placeholder_new_id: "Cert ID (e.g., CYB-2026-1234)",
                 placeholder_student_name: "Student Name",
@@ -239,11 +305,19 @@
                 exporting_progress: "Generating certificates...",
                 export_done: "ZIP downloaded successfully!",
                 partners_title: "Contracting Parties (Partners)",
-                partners_desc: "Add partner organizations (e.g., Cyberixa / CYB) and upload their logo to display on assigned certificates.",
-                placeholder_partner_id: "Partner Code (e.g., CYB)",
-                placeholder_partner_name: "Partner Full Name (e.g., Cyberixa)",
+                partners_desc: "Add or edit partner organizations and their contact details.",
+                placeholder_partner_id: "Partner Code (e.g., BATU)",
+                placeholder_partner_name: "Partner Full Name",
+                placeholder_contact_name: "Contact Person Name",
+                placeholder_contact_phone: "Contact Phone",
                 btn_add_partner: "Add / Update Partner",
+                btn_edit_partner: "Edit",
+                btn_cancel: "Cancel",
                 table_title: "Issued Certificates",
+                latest_title: "Latest 3 Certificates",
+                btn_view_all: "View All Certificates",
+                btn_hide_all: "Hide",
+                placeholder_search: "Search by ID, Name, Course...",
                 th_id: "ID",
                 th_name: "Name",
                 th_course: "Course",
@@ -273,6 +347,8 @@
                 alert_bulk_failed: "Bulk upload failed",
                 alert_connection_error: "Connection error",
                 alert_partner_update_error: "Error updating partner",
+                contact_label: "Contact",
+                phone_label: "Phone",
                 copyright: "&copy; 2026 Cyberixa. All Rights Reserved.<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات",
                 verify_base: "verify.html",
                 certificate_base: "certificate.html"
@@ -286,6 +362,8 @@
                 login_error: "كلمة المرور غير صحيحة",
                 dashboard_title: "إدارة الشهادات والجهات المتعاقدة",
                 logout_btn: "خروج",
+                tab_students: "الطلاب",
+                tab_partners: "الجهات المتعاقدة",
                 add_student_title: "إضافة طالب جديد",
                 placeholder_new_id: "رقم الشهادة (مثال: CYB-2026-1234)",
                 placeholder_student_name: "اسم الطالب",
@@ -311,11 +389,19 @@
                 exporting_progress: "جارٍ إنشاء الشهادات...",
                 export_done: "تم تنزيل ملف ZIP بنجاح!",
                 partners_title: "الجهات المتعاقدة (الشركاء)",
-                partners_desc: "أضف الجهات المتعاقدة (CYB مثل سايبركسا) وارفع شعارها ليظهر تلقائياً على شهادات الطلاب المرتبطين بها.",
-                placeholder_partner_id: "كود الجهة (مثال: CYB)",
-                placeholder_partner_name: "الاسم الكامل للجهة (مثال: Cyberixa)",
+                partners_desc: "أضف أو عدّل الجهات المتعاقدة وبيانات التواصل الخاصة بها.",
+                placeholder_partner_id: "كود الجهة (مثال: BATU)",
+                placeholder_partner_name: "الاسم الكامل للجهة",
+                placeholder_contact_name: "اسم مسؤول التواصل",
+                placeholder_contact_phone: "رقم هاتف التواصل",
                 btn_add_partner: "إضافة / تحديث الجهة",
+                btn_edit_partner: "تعديل",
+                btn_cancel: "إلغاء",
                 table_title: "الشهادات المصدرة",
+                latest_title: "أحدث 3 شهادات",
+                btn_view_all: "عرض جميع الشهادات",
+                btn_hide_all: "إخفاء",
+                placeholder_search: "ابحث بالرقم، الاسم، الدورة...",
                 th_id: "الرقم التعريفي",
                 th_name: "الاسم",
                 th_course: "الدورة",
@@ -345,6 +431,8 @@
                 alert_bulk_failed: "فشل الرفع المتعدد",
                 alert_connection_error: "خطأ في الاتصال",
                 alert_partner_update_error: "خطأ في تحديث الجهة",
+                contact_label: "التواصل",
+                phone_label: "الهاتف",
                 copyright: "&copy; 2026 سايبركسا. جميع الحقوق محفوظة<br>Cyberixa | سايبركسا — خدمات التدريب وحلول تكنولوجيا المعلومات",
                 verify_base: "verify-ar.html",
                 certificate_base: "certificate-ar.html"
@@ -387,10 +475,11 @@
 
             localStorage.setItem('cyberixa_lang', lang);
 
-            if (partnersCache.length > 0) {
+            if (partnersCache.length > 0 || allCerts.length > 0) {
                 renderPartnerOptions();
                 renderPartnersList();
-                loadData();
+                renderLatestCerts();
+                renderFullCerts();
             }
         }
 
@@ -406,7 +495,9 @@
         const API = '/api/manage';
         let token = '';
         let partnersCache = [];
+        let allCerts = [];
         let currentSignature = '';
+        let editingPartnerId = '';
 
         applyLang(currentLang);
 
@@ -422,7 +513,8 @@
                         generateId();
                         await loadPartners();
                         await loadSignature();
-                        loadData();
+                        await loadData();
+                        switchTab('students');
                     } else {
                         sessionStorage.removeItem('adminToken');
                     }
@@ -441,7 +533,8 @@
                     generateId();
                     await loadPartners();
                     await loadSignature();
-                    loadData();
+                    await loadData();
+                    switchTab('students');
                 } else {
                     document.getElementById('loginError').style.display = 'block';
                 }
@@ -458,6 +551,29 @@
             const year = new Date().getFullYear();
             const randomNum = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
             document.getElementById('newId').value = `CYB-${year}-${randomNum}`;
+        }
+
+        // --- TABS ---
+        function switchTab(tab) {
+            document.getElementById('view-students').classList.toggle('hidden', tab !== 'students');
+            document.getElementById('view-partners').classList.toggle('hidden', tab !== 'partners');
+            document.getElementById('tab-students').classList.toggle('active', tab === 'students');
+            document.getElementById('tab-partners').classList.toggle('active', tab === 'partners');
+        }
+
+        function showAllCertificates() {
+            document.getElementById('full-certs-section').classList.remove('hidden');
+            document.getElementById('latest-box').classList.add('hidden');
+            renderFullCerts();
+        }
+
+        function hideFullCertificates() {
+            document.getElementById('full-certs-section').classList.add('hidden');
+            document.getElementById('latest-box').classList.remove('hidden');
+        }
+
+        function filterCerts() {
+            renderFullCerts();
         }
 
         // --- SIGNATURE ---
@@ -539,13 +655,22 @@
             partnersCache.forEach(p => {
                 const div = document.createElement('div');
                 div.className = 'partner-card';
+                const contactHtml = (p.contact_name || p.contact_phone)
+                    ? `<div class="partner-contact">
+                        ${p.contact_name ? `<div><i class="fas fa-user"></i> ${escapeHtml(p.contact_name)}</div>` : ''}
+                        ${p.contact_phone ? `<div><i class="fas fa-phone"></i> ${escapeHtml(p.contact_phone)}</div>` : ''}
+                       </div>` : '';
                 div.innerHTML = `
                     ${p.logo ? `<img src="${p.logo}" alt="logo">` : ''}
-                    <div>
+                    <div style="flex:1; min-width:140px;">
                         <strong>${escapeHtml(p.name)}</strong><br>
                         <span style="font-size:0.75rem; color:#777;">ID: ${escapeHtml(p.id)}</span>
+                        ${contactHtml}
                     </div>
-                    <button onclick="deletePartner('${escapeHtml(p.id)}')" class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem; ${document.documentElement.dir === 'rtl' ? 'margin-right:auto;' : 'margin-left:auto;'}"><i class="fas fa-trash"></i></button>
+                    <div class="partner-actions">
+                        <button onclick="editPartner('${escapeHtml(p.id)}')" class="btn btn-outline" style="padding:4px 8px; font-size:0.75rem;" title="${t().btn_edit_partner}"><i class="fas fa-pen"></i></button>
+                        <button onclick="deletePartner('${escapeHtml(p.id)}')" class="btn btn-danger" style="padding:4px 8px; font-size:0.75rem;"><i class="fas fa-trash"></i></button>
+                    </div>
                 `;
                 wrap.appendChild(div);
             });
@@ -560,31 +685,68 @@
             });
         }
 
-        async function addPartner() {
+        function editPartner(id) {
+            const p = partnersCache.find(x => x.id === id);
+            if (!p) return;
+            editingPartnerId = id;
+            document.getElementById('partnerEditOriginalId').value = id;
+            document.getElementById('partnerId').value = p.id;
+            document.getElementById('partnerName').value = p.name || '';
+            document.getElementById('partnerContactName').value = p.contact_name || '';
+            document.getElementById('partnerContactPhone').value = p.contact_phone || '';
+            document.getElementById('partnerLogoFile').value = '';
+            document.getElementById('btn-cancel-edit-partner').classList.remove('hidden');
+            document.getElementById('partnerId').focus();
+        }
+
+        function resetPartnerForm() {
+            editingPartnerId = '';
+            document.getElementById('partnerEditOriginalId').value = '';
+            document.getElementById('partnerId').value = '';
+            document.getElementById('partnerName').value = '';
+            document.getElementById('partnerContactName').value = '';
+            document.getElementById('partnerContactPhone').value = '';
+            document.getElementById('partnerLogoFile').value = '';
+            document.getElementById('btn-cancel-edit-partner').classList.add('hidden');
+        }
+
+        async function savePartner() {
             const id = document.getElementById('partnerId').value.trim();
             const name = document.getElementById('partnerName').value.trim();
+            const contact_name = document.getElementById('partnerContactName').value.trim();
+            const contact_phone = document.getElementById('partnerContactPhone').value.trim();
             const fileInput = document.getElementById('partnerLogoFile');
 
             if (!id || !name) return alert(t().alert_fill_partner);
 
             let logo = '';
+            const existing = partnersCache.find(p => p.id === editingPartnerId);
             if (fileInput.files[0]) {
                 logo = await fileToBase64(fileInput.files[0]);
+            } else if (existing) {
+                logo = existing.logo || '';
+            }
+
+            // If editing and ID changed, delete the old partner row first
+            if (editingPartnerId && editingPartnerId !== id) {
+                await fetch(`${API}?type=partners`, {
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ id: editingPartnerId })
+                });
             }
 
             const res = await fetch(`${API}?type=partners`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ id, name, logo })
+                body: JSON.stringify({ id, name, logo, contact_name, contact_phone })
             });
 
             if (res.ok) {
                 alert(t().alert_partner_saved);
-                document.getElementById('partnerId').value = '';
-                document.getElementById('partnerName').value = '';
-                fileInput.value = '';
+                resetPartnerForm();
                 await loadPartners();
-                loadData();
+                await loadData();
             } else {
                 alert(t().alert_partner_error);
             }
@@ -599,7 +761,7 @@
             });
             if (res.ok) {
                 await loadPartners();
-                loadData();
+                await loadData();
             } else {
                 alert(t().alert_partner_delete_error);
             }
@@ -608,48 +770,81 @@
         // --- CERTIFICATES ---
         async function loadData() {
             const res = await fetch(API, { headers: { 'Authorization': `Bearer ${token}` }});
-            const data = await res.json();
+            allCerts = await res.json();
+            renderLatestCerts();
+            renderFullCerts();
+        }
+
+        function certRowHtml(cert, includeCheckbox) {
+            const link = cert.link || `${window.location.origin}/${t().verify_base}?id=${cert.id}`;
+            const certUrl = `${t().certificate_base}?id=${encodeURIComponent(cert.id)}`;
+            const optionsHtml = `<option value="">${t().none_partner_option}</option>` +
+                partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+
+            return `
+                ${includeCheckbox ? `<td><input type="checkbox" class="cert-checkbox" value="${escapeHtml(cert.id)}"></td>` : ''}
+                <td><strong>${escapeHtml(cert.id)}</strong></td>
+                <td>${escapeHtml(cert.name)}</td>
+                <td>${escapeHtml(cert.course)}</td>
+                <td>${escapeHtml(cert.date || '')}</td>
+                <td>
+                    ${includeCheckbox
+                        ? `<select onchange="updateCertPartner('${escapeHtml(cert.id)}', this.value)" style="font-size:0.8rem; padding:5px; width:100%;">${optionsHtml}</select>`
+                        : escapeHtml(cert.partner_name || '—')}
+                </td>
+                ${includeCheckbox ? `
+                <td>
+                    <div style="display:flex; gap:5px; align-items:center;">
+                        <input type="text" value="${link}" readonly style="font-size:0.7rem; padding:4px; width:100%; border:1px solid #eee; background:#f9f9f9; direction:ltr;">
+                        <button onclick="copyLink('${link}')" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem;" title="Copy link"><i class="fas fa-copy"></i></button>
+                    </div>
+                </td>` : ''}
+                <td>
+                    <div style="display:flex; gap:5px; align-items:center;">
+                        <button onclick="window.open('${certUrl}', '_blank')" class="btn btn-success" style="padding:5px 8px; font-size:0.8rem;" title="Print / PDF"><i class="fas fa-print"></i></button>
+                        <button onclick="deleteCert('${escapeHtml(cert.id)}')" class="btn btn-danger" style="padding:5px 8px; font-size:0.8rem;" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </td>
+            `;
+        }
+
+        function renderLatestCerts() {
+            const tbody = document.querySelector('#latestTable tbody');
+            tbody.innerHTML = '';
+            const latest = allCerts.slice(0, 3);
+            if (latest.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
+                return;
+            }
+            latest.forEach(cert => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = certRowHtml(cert, false);
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderFullCerts() {
             const tbody = document.querySelector('#certTable tbody');
             tbody.innerHTML = '';
             document.getElementById('selectAllCheckbox').checked = false;
-            
-            if (data.length === 0) {
+
+            const q = (document.getElementById('certSearch')?.value || '').trim().toLowerCase();
+            const filtered = allCerts.filter(c => {
+                if (!q) return true;
+                return (c.id || '').toLowerCase().includes(q)
+                    || (c.name || '').toLowerCase().includes(q)
+                    || (c.course || '').toLowerCase().includes(q)
+                    || (c.partner_name || '').toLowerCase().includes(q);
+            });
+
+            if (filtered.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#999;">${t().no_certs}</td></tr>`;
                 return;
             }
 
-            data.forEach(cert => {
+            filtered.forEach(cert => {
                 const tr = document.createElement('tr');
-                const link = cert.link || `${window.location.origin}/${t().verify_base}?id=${cert.id}`;
-                const certUrl = `${t().certificate_base}?id=${encodeURIComponent(cert.id)}`;
-
-                const optionsHtml = `<option value="">${t().none_partner_option}</option>` +
-                    partnersCache.map(p => `<option value="${escapeHtml(p.id)}" ${cert.partner_id === p.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
-
-                tr.innerHTML = `
-                    <td><input type="checkbox" class="cert-checkbox" value="${escapeHtml(cert.id)}"></td>
-                    <td><strong>${escapeHtml(cert.id)}</strong></td>
-                    <td>${escapeHtml(cert.name)}</td>
-                    <td>${escapeHtml(cert.course)}</td>
-                    <td>${escapeHtml(cert.date || '')}</td>
-                    <td>
-                        <select onchange="updateCertPartner('${escapeHtml(cert.id)}', this.value)" style="font-size:0.8rem; padding:5px; width:100%;">
-                            ${optionsHtml}
-                        </select>
-                    </td>
-                    <td>
-                        <div style="display:flex; gap:5px; align-items:center;">
-                            <input type="text" value="${link}" readonly style="font-size:0.7rem; padding:4px; width:100%; border:1px solid #eee; background:#f9f9f9; direction:ltr;">
-                            <button onclick="copyLink('${link}')" class="btn btn-primary" style="padding:4px 8px; font-size:0.8rem;" title="Copy link"><i class="fas fa-copy"></i></button>
-                        </div>
-                    </td>
-                    <td>
-                        <div style="display:flex; gap:5px; align-items:center;">
-                            <button onclick="window.open('${certUrl}', '_blank')" class="btn btn-success" style="padding:5px 8px; font-size:0.8rem;" title="Print / PDF"><i class="fas fa-print"></i></button>
-                            <button onclick="deleteCert('${escapeHtml(cert.id)}')" class="btn btn-danger" style="padding:5px 8px; font-size:0.8rem;" title="Delete"><i class="fas fa-trash"></i></button>
-                        </div>
-                    </td>
-                `;
+                tr.innerHTML = certRowHtml(cert, true);
                 tbody.appendChild(tr);
             });
         }
@@ -667,6 +862,7 @@
                 })
             });
             if (!res.ok) alert(t().alert_partner_update_error);
+            else loadData();
         }
 
         async function addCertificate() {
