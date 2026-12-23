@@ -69,7 +69,7 @@
 
     /* Enlarged logos */
     .logos-row {
-      top: 62px;
+      top: 56px;
       height: 64px;
       display: flex;
       align-items: center;
@@ -85,14 +85,14 @@
     }
 
     .cert-title {
-      top: 170px;
+      top: 156px;
       font-family: 'Marcellus', serif;
       font-size: 50px;
       line-height: 64px;
     }
 
     .cert-subtitle {
-      top: 246px;
+      top: 232px;
       font-size: 16px;
       font-weight: 500;
       line-height: 24px;
@@ -101,7 +101,7 @@
     }
 
     .recipient-name {
-      top: 286px;
+      top: 270px;
       height: 108px;
       line-height: 108px;
       font-family: 'Alex Brush', 'Aref Ruqaa', cursive;
@@ -111,28 +111,51 @@
 
     .gold-divider {
       position: absolute;
-      top: 400px;
+      top: 384px;
       left: 233px;
       width: 657px;
       height: 2px;
       background: var(--gold);
     }
 
-    .completion-desc {
-      top: 423px;
+    /* New description block */
+    .completion-block {
+      top: 404px;
       left: 221px;
       width: 681px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .completion-line {
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink);
+    }
+    .completion-course {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 28px;
+      color: var(--ink);
+    }
+    .completion-offered {
+      font-size: 15px;
+      line-height: 22px;
+      color: var(--ink);
+    }
+    .completion-through {
       font-size: 14px;
       line-height: 20px;
+      color: var(--ink);
     }
-    .completion-desc strong { font-weight: 600; }
 
     html[dir="rtl"] .recipient-name { font-size: 58px; }
 
     /* Signatures — text under the line only, no text above */
     .sig-col {
       position: absolute;
-      top: 532px;
+      top: 540px;
       width: 260px;
       display: flex;
       flex-direction: column;
@@ -141,22 +164,20 @@
     .sig-start { inset-inline-start: 160px; }
     .sig-end   { inset-inline-end: 161px; }
 
-    /* Space reserved above the line only for signature image */
     .sig-space {
-      height: 74px;
+      height: 70px;
       width: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
     .signature-img {
-      max-height: 70px;
+      max-height: 66px;
       max-width: 200px;
       object-fit: contain;
       display: block;
     }
 
-    /* Gold line */
     .sig-line {
       width: 190px;
       height: 2px;
@@ -164,7 +185,6 @@
       margin: 8px 0 10px;
     }
 
-    /* Label text directly under the line */
     .sig-text {
       font-size: 15px;
       font-weight: 600;
@@ -176,7 +196,7 @@
     /* Seal */
     .seal {
       position: absolute;
-      top: 530px;
+      top: 536px;
       left: 497px;
       width: 129px;
       height: 129px;
@@ -188,7 +208,7 @@
     .seal-year { top: 79px; font-size: 9px; line-height: 13px; }
 
     .meta-line {
-      top: 690px;
+      top: 696px;
       display: flex;
       justify-content: center;
       gap: 50px;
@@ -197,10 +217,10 @@
     }
     .meta-line span { display: flex; gap: 16px; }
 
-    /* QR code (top corner, inside the frame) */
+    /* QR code (top corner) */
     .qr-box {
       position: absolute;
-      top: 70px;
+      top: 64px;
       inset-inline-end: 112px;
       width: 78px;
       display: flex;
@@ -242,7 +262,10 @@
         close_btn: "Close",
         cert_title: "Certificate of Achievement",
         cert_subtitle: "This is to certify that",
-        completion_desc: (course) => `In recognition of active participation, commitment, and completion of all <strong>${course}</strong> requirements and practical tasks.`,
+        completing_line: "for successfully completing",
+        offered_line: (partner) => `offered by ${partner}`,
+        through_line: "through Cyberixa Training Sector",
+        default_partner: "Cyberixa",
         sig_text_left: "Authorized Signature",
         sig_text_right: "Cyberixa Training Sector",
         seal_word: "Completed",
@@ -263,7 +286,10 @@
         close_btn: "إغلاق",
         cert_title: "شهادة إنجاز",
         cert_subtitle: "تشهد بموجبها أن",
-        completion_desc: (course) => `تقديراً للمشاركة الفعّالة والالتزام وإتمام جميع متطلبات ومهام دورة <strong>${course}</strong> العملية.`,
+        completing_line: "لإتمامه بنجاح دورة",
+        offered_line: (partner) => `مقدمة من ${partner}`,
+        through_line: "من خلال Cyberixa Training Sector",
+        default_partner: "Cyberixa",
         sig_text_left: "التوقيع المعتمد",
         sig_text_right: "قطاع التدريب - سايبركسا",
         seal_word: "مكتمل",
@@ -339,7 +365,6 @@
         : '';
     }
 
-    // Signature block: image above line (if any), label text under line only
     function signatureColumn(position, image, labelText) {
       return `
         <div class="sig-col ${position}">
@@ -370,6 +395,15 @@
         const dateStr = String(data.date || new Date().toISOString().slice(0, 10));
         const year = (dateStr.match(/\d{4}/) || [''])[0];
 
+        const partner1Name = data.partner_name || '';
+        const partner2Name = data.partner2_name || '';
+        const partner1Logo = data.partner_logo || '';
+        const partner2Logo = data.partner2_logo || '';
+
+        const partnerText = partner2Name
+          ? `${escapeHtml(partner1Name)} &amp; ${escapeHtml(partner2Name)}`
+          : (partner1Name ? escapeHtml(partner1Name) : t.default_partner);
+
         const actionsHtml = embedMode ? '' : `
           <div class="actions">
             <button class="btn" id="print-btn">${t.print_btn}</button>
@@ -386,8 +420,8 @@
 
             <div class="block logos-row">
               <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
-              ${imageHtml(data.partner_logo, 'Partner 1 Logo')}
-              ${imageHtml(data.partner2_logo, 'Partner 2 Logo')}
+              ${imageHtml(partner1Logo, 'Partner 1 Logo')}
+              ${imageHtml(partner2Logo, 'Partner 2 Logo')}
             </div>
 
             <div class="qr-box">
@@ -399,7 +433,13 @@
             <div class="block cert-subtitle">${t.cert_subtitle}</div>
             <div class="block recipient-name"><span>${escapeHtml(data.name)}</span></div>
             <div class="gold-divider"></div>
-            <p class="block completion-desc">${t.completion_desc(escapeHtml(data.course))}</p>
+
+            <div class="block completion-block">
+              <div class="completion-line">${t.completing_line}</div>
+              <div class="completion-course">${escapeHtml(data.course)}</div>
+              <div class="completion-offered">${t.offered_line(partnerText)}</div>
+              <div class="completion-through">${t.through_line}</div>
+            </div>
 
             ${signatureColumn('sig-start', data.signature, t.sig_text_left)}
 
