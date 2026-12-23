@@ -13,19 +13,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Great+Vibes&display=swap" rel="stylesheet" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
     :root {
-      --primary-blue: #0058a3;
-      --deep-blue: #0b3b6f;
-      --accent-blue: #0088cc;
+      --navy: #0f1a2b;
+      --gold: #c9a227;
+      --gold-light: #e6c55a;
       --text-dark: #1d2939;
-      --text-muted: #475467;
-      --border-gray: #d0d5dd;
+      --text-muted: #555;
+      --primary-blue: #0058a3;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,208 +53,235 @@
     .btn-secondary { background: #333; }
     .btn-secondary:hover { background: #555; }
 
+    /* ================= CERTIFICATE ================= */
     .certificate {
       position: relative;
       width: 1050px;
       height: 740px;
       background: #ffffff;
-      border: 10px solid var(--deep-blue);
+      border: 12px solid var(--navy);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    .certificate::before {
-      content: '';
+    /* Diagonal white wave background */
+    .wave-bg {
       position: absolute;
-      inset: 14px;
-      border: 2px solid var(--accent-blue);
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
       pointer-events: none;
-      z-index: 2;
     }
 
-    .corner {
+    /* Gold corner accents */
+    .gold-accent {
       position: absolute;
-      width: 0;
-      height: 0;
-      z-index: 1;
-    }
-    .corner-tl {
-      top: 0; left: 0;
-      border-top: 90px solid var(--deep-blue);
-      border-right: 90px solid transparent;
-    }
-    .corner-br {
-      bottom: 0; right: 0;
-      border-bottom: 90px solid var(--deep-blue);
-      border-left: 90px solid transparent;
-    }
-    .corner-tr {
-      top: 0; right: 0;
-      border-top: 60px solid var(--accent-blue);
-      border-left: 60px solid transparent;
-    }
-    .corner-bl {
-      bottom: 0; left: 0;
-      border-bottom: 60px solid var(--accent-blue);
-      border-right: 60px solid transparent;
-    }
-
-    .top-banner {
-      position: relative;
+      width: 220px;
       height: 220px;
-      background: linear-gradient(135deg, #0b3b6f 0%, #0058a3 55%, #0088cc 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      z-index: 3;
-      padding: 24px 40px 20px;
-      text-align: center;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .gold-tl {
+      top: -60px; left: -60px;
+      border-radius: 50%;
+      background: conic-gradient(from 200deg, transparent 0 30%, var(--gold) 30% 32%, var(--gold-light) 32% 38%, transparent 38% 100%);
+      opacity: 0.9;
+    }
+    .gold-br {
+      bottom: -60px; right: -60px;
+      border-radius: 50%;
+      background: conic-gradient(from 20deg, transparent 0 60%, var(--gold) 60% 62%, var(--gold-light) 62% 70%, transparent 70% 100%);
+      opacity: 0.9;
     }
 
-    .banner-logos {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      margin-bottom: 6px;
-      min-height: 56px;
-    }
-    .banner-logos img { height: 56px; max-width: 180px; object-fit: contain; display: block; }
-    .banner-logos .brand-logo img { height: 62px; }
-
-    .banner-title {
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 2.4rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin: 0;
-    }
-    .banner-subtitle {
-      color: #cfe8ff;
-      font-size: 0.95rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .main-content {
+    /* Content wrapper */
+    .content {
       position: relative;
+      z-index: 2;
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 16px 64px 8px;
-      z-index: 3;
+      padding: 36px 70px 20px;
     }
 
-    .intro-text { font-size: 15px; color: var(--text-muted); margin-bottom: 4px; }
+    /* Logos row at top-left */
+    .logos-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+    .logos-row img {
+      height: 48px;
+      max-width: 150px;
+      width: auto;
+      object-fit: contain;
+    }
+    .logos-row .partner-logo img { height: 44px; }
+
+    /* Main centered title */
+    .title-block {
+      text-align: center;
+      margin-top: 4px;
+    }
+    .cert-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: 2.9rem;
+      letter-spacing: 3px;
+      color: var(--navy);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .cert-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #333;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Proudly presented to */
+    .proudly {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .name-wrapper {
+      text-align: center;
+      margin-top: 2px;
+    }
     .recipient-name {
       font-family: 'Great Vibes', cursive;
-      font-size: 54px;
-      color: var(--deep-blue);
+      font-size: 48px;
+      color: var(--navy);
       line-height: 1.1;
-      margin: 4px 0 8px;
     }
     .name-underline {
       width: 420px;
-      border-top: 2px solid var(--primary-blue);
-      margin: 0 auto 14px;
+      max-width: 80%;
+      border-top: 1.5px solid var(--navy);
+      margin: 4px auto 16px;
     }
-    .completion-text { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
+
+    /* Course + description */
+    .course-block {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
     .course-title {
-      font-size: 22px;
+      font-size: 1.15rem;
       font-weight: 700;
-      color: var(--primary-blue);
-      margin-bottom: 8px;
-      line-height: 1.3;
-      max-width: 720px;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
     .offered-by {
-      font-size: 13.5px;
-      color: var(--text-dark);
+      font-size: 0.85rem;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
-    .bottom-section {
-      position: relative;
-      height: 150px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 64px 12px;
-      gap: 16px;
-      z-index: 3;
-      background: transparent;
-    }
+    /* Spacer to push footer down */
+    .spacer { flex: 1; }
 
-    .instructor-info {
+    /* Footer row: date | seal | signature */
+    .footer-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 8px;
+    }
+    .footer-col {
+      flex: 1;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      justify-content: flex-end;
-      text-align: left;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--text-dark);
-      flex: 1;
-      height: 100%;
-      padding-bottom: 4px;
+      align-items: center;
     }
-    html[dir="rtl"] .instructor-info { text-align: right; }
-
-    .signature-img {
-      height: 62px;
-      max-width: 200px;
-      object-fit: contain;
-      margin-bottom: 4px;
-      display: block;
+    .footer-line {
+      width: 200px;
+      border-top: 1.5px solid var(--navy);
+      margin-bottom: 6px;
     }
-    .sig-line {
-      width: 190px;
-      border-top: 1.5px solid var(--text-dark);
-      margin-bottom: 4px;
+    .footer-label {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #333;
+      font-weight: 600;
+    }
+    .footer-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
 
-    .qr-section {
+    /* Center seal + QR */
+    .seal-wrapper {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      flex: 1;
+      gap: 4px;
+    }
+    .gold-seal {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%, #8a6d14 100%);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.25), inset 0 0 0 3px rgba(255,255,255,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.55rem;
+      letter-spacing: 1px;
       text-align: center;
-      height: 100%;
+      line-height: 1.1;
+      padding: 6px;
     }
     #qrcode {
-      width: 92px;
-      height: 92px;
+      width: 78px;
+      height: 78px;
       background: #fff;
-      padding: 3px;
-      border: 1px solid var(--border-gray);
+      padding: 2px;
+      border: 1px solid #ddd;
     }
-    .qr-caption { font-size: 10px; color: var(--text-muted); }
-    .cert-id { font-size: 10.5px; color: var(--text-muted); direction: ltr; }
-
-    .date-info {
-      text-align: right;
-      font-size: 14px;
-      line-height: 1.4;
-      color: var(--text-dark);
-      flex: 1;
-      align-self: flex-end;
-      padding-bottom: 6px;
+    .qr-caption {
+      font-size: 9px;
+      color: var(--text-muted);
+      margin-top: 2px;
     }
-    html[dir="rtl"] .date-info { text-align: left; }
-    .date-info .date-value { font-weight: 700; }
+    .cert-id {
+      font-size: 10px;
+      color: var(--text-muted);
+      direction: ltr;
+    }
 
+    /* Signature on right */
+    .signature-img {
+      height: 58px;
+      max-width: 180px;
+      object-fit: contain;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    /* Embed mode */
     body.embed-mode {
       padding: 0;
       margin: 0;
@@ -292,16 +319,16 @@
         print_btn: "🖨️ Print / Save as PDF",
         download_btn: "📥 Download as Image",
         close_btn: "Close",
-        banner_title: "Certificate",
-        banner_subtitle: "Of Achievement",
-        intro: "This is proudly presented to",
-        completed: "for successfully completing",
-        offered_by: (partner) => `offered by ${partner}<br />through the Cyberixa Training Sector.`,
+        cert_title: "Certificate",
+        cert_subtitle: "Of Achievement",
+        proudly: "Proudly Presented To",
+        completed: "For successfully completing",
+        offered_by: (partner) => `Offered by ${partner} through the Cyberixa Training Sector.`,
         default_partner: "Cyberixa Training Sector",
-        sig1: "Authorized Signature",
-        sig2: "Cyberixa Training Sector",
+        date_label: "Date",
+        signature_label: "Signature",
         scan_verify: "Scan to verify",
-        date_label: "Completion Date",
+        seal_text: "BEST<br/>AWARD",
         image_error: "Could not generate the image. Please use Print / Save as PDF instead.",
         verify_url: (certId) => `https://cyberixa.vercel.app/verify.html?id=${encodeURIComponent(certId)}`
       },
@@ -314,16 +341,16 @@
         print_btn: "🖨️ طباعة / حفظ PDF",
         download_btn: "📥 تحميل كصورة",
         close_btn: "إغلاق",
-        banner_title: "شهادة",
-        banner_subtitle: "إنجاز",
-        intro: "تمنح هذه الشهادة بكل فخر إلى",
+        cert_title: "شهادة",
+        cert_subtitle: "إنجاز",
+        proudly: "تُمنح بكل فخر إلى",
         completed: "لإتمامه بنجاح دورة",
-        offered_by: (partner) => `مقدمة من ${partner}<br />من خلال Cyberixa Training Sector.`,
+        offered_by: (partner) => `مقدمة من ${partner} من خلال Cyberixa Training Sector.`,
         default_partner: "Cyberixa Training Sector",
-        sig1: "التوقيع المعتمد",
-        sig2: "Cyberixa Training Sector",
+        date_label: "التاريخ",
+        signature_label: "التوقيع",
         scan_verify: "امسح للتحقق",
-        date_label: "تاريخ الإتمام",
+        seal_text: "أفضل<br/>جائزة",
         image_error: "تعذر إنشاء الصورة. يرجى استخدام خيار طباعة / حفظ PDF بدلاً من ذلك.",
         verify_url: (certId) => `https://cyberixa.vercel.app/verify.html?id=${encodeURIComponent(certId)}&lang=ar`
       }
@@ -400,51 +427,78 @@
           ${actionsHtml}
 
           <div class="certificate" id="certificate">
-            <div class="corner corner-tl"></div>
-            <div class="corner corner-tr"></div>
-            <div class="corner corner-bl"></div>
-            <div class="corner corner-br"></div>
+            <!-- Diagonal wave background -->
+            <svg class="wave-bg" viewBox="0 0 1050 740" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#e8edf3"/>
+                </linearGradient>
+              </defs>
+              <rect width="1050" height="740" fill="#ffffff"/>
+              <polygon points="0,120 1050,640 1050,740 0,740" fill="url(#waveGrad)" opacity="0.85"/>
+              <polygon points="0,0 360,0 0,220" fill="#f1f4f8"/>
+              <polygon points="1050,420 1050,740 720,740" fill="#f1f4f8"/>
+              <line x1="0" y1="200" x2="1050" y2="700" stroke="#d7dee7" stroke-width="1.2"/>
+              <line x1="0" y1="240" x2="1050" y2="740" stroke="#e1e6ed" stroke-width="1"/>
+            </svg>
 
-            <div class="top-banner">
-              <div class="banner-logos">
-                <div class="brand-logo">
-                  <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
-                </div>
+            <!-- Gold accents -->
+            <div class="gold-accent gold-tl"></div>
+            <div class="gold-accent gold-br"></div>
+
+            <div class="content">
+              <!-- Logos -->
+              <div class="logos-row">
+                <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
                 ${partnerLogosHtml}
               </div>
-              <h1 class="banner-title">${t.banner_title}</h1>
-              <div class="banner-subtitle">${t.banner_subtitle}</div>
-            </div>
 
-            <div class="main-content">
-              <p class="intro-text">${t.intro}</p>
-              <div class="recipient-name">${escapeHtml(data.name)}</div>
-              <div class="name-underline"></div>
-              <p class="completion-text">${t.completed}</p>
-              <h2 class="course-title">${escapeHtml(data.course)}</h2>
-              <p class="offered-by">
-                ${t.offered_by(displayPartnerText)}
-              </p>
-            </div>
-
-            <div class="bottom-section">
-              <div class="instructor-info">
-                ${signatureHtml}
-                <div class="sig-line"></div>
-                <div><strong>Cyberixa</strong></div>
-                <div>${t.sig1}</div>
-                <div>${t.sig2}</div>
+              <!-- Title -->
+              <div class="title-block">
+                <div class="cert-title">${t.cert_title}</div>
+                <div class="cert-subtitle">${t.cert_subtitle}</div>
               </div>
 
-              <div class="qr-section">
-                <div id="qrcode"></div>
-                <div class="qr-caption">${t.scan_verify}</div>
-                <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
+              <!-- Proudly presented -->
+              <div class="proudly">${t.proudly}</div>
+              <div class="name-wrapper">
+                <div class="recipient-name">${escapeHtml(data.name)}</div>
+                <div class="name-underline"></div>
               </div>
 
-              <div class="date-info">
-                <div class="date-value">${escapeHtml(dateStr)}</div>
-                <div>${t.date_label}</div>
+              <!-- Course -->
+              <div class="course-block">
+                <div class="course-title">${escapeHtml(data.course)}</div>
+                <p class="offered-by">${t.offered_by(displayPartnerText)}</p>
+              </div>
+
+              <div class="spacer"></div>
+
+              <!-- Footer -->
+              <div class="footer-row">
+                <!-- Date -->
+                <div class="footer-col">
+                  <div class="footer-line"></div>
+                  <div class="footer-label">${t.date_label}</div>
+                  <div class="footer-sub">${escapeHtml(dateStr)}</div>
+                </div>
+
+                <!-- Seal + QR -->
+                <div class="footer-col seal-wrapper">
+                  <div class="gold-seal">${t.seal_text}</div>
+                  <div id="qrcode"></div>
+                  <div class="qr-caption">${t.scan_verify}</div>
+                  <div class="cert-id">Cert ID: ${escapeHtml(certId)}</div>
+                </div>
+
+                <!-- Signature -->
+                <div class="footer-col">
+                  ${signatureHtml}
+                  <div class="footer-line"></div>
+                  <div class="footer-label">${t.signature_label}</div>
+                  <div class="footer-sub">Cyberixa</div>
+                </div>
               </div>
             </div>
           </div>
@@ -453,9 +507,9 @@
         const verifyUrl = t.verify_url(certId);
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 92,
-          height: 92,
-          colorDark: "#0b3b6f",
+          width: 78,
+          height: 78,
+          colorDark: "#0f1a2b",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
         });
