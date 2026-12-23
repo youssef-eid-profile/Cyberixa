@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -21,17 +21,18 @@
   <style>
     :root {
       --primary-blue: #0058a3;
+      --deep-blue: #0b3b6f;
+      --accent-blue: #0088cc;
       --text-dark: #1d2939;
       --text-muted: #475467;
       --border-gray: #d0d5dd;
-      --divider-gray: #e4e7ec;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: #f3f4f6;
+      background-color: #e9eef4;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -55,89 +56,143 @@
     .certificate {
       position: relative;
       width: 1050px;
-      height: 760px;
+      height: 740px;
       background: #ffffff;
-      border: 4px solid var(--border-gray);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      border: 10px solid var(--deep-blue);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    .wave-bg {
+    .certificate::before {
+      content: '';
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 220px;
+      inset: 14px;
+      border: 2px solid var(--accent-blue);
       pointer-events: none;
-      z-index: 0;
-    }
-    html[dir="rtl"] .wave-bg {
-      transform: scaleX(-1);
+      z-index: 2;
     }
 
-    /* Top 75% (3/4) */
-    .top-section {
-      position: relative;
-      height: 75%;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      padding: 28px 64px 10px;
+    .corner {
+      position: absolute;
+      width: 0;
+      height: 0;
       z-index: 1;
     }
+    .corner-tl {
+      top: 0; left: 0;
+      border-top: 90px solid var(--deep-blue);
+      border-right: 90px solid transparent;
+    }
+    .corner-br {
+      bottom: 0; right: 0;
+      border-bottom: 90px solid var(--deep-blue);
+      border-left: 90px solid transparent;
+    }
+    .corner-tr {
+      top: 0; right: 0;
+      border-top: 60px solid var(--accent-blue);
+      border-left: 60px solid transparent;
+    }
+    .corner-bl {
+      bottom: 0; left: 0;
+      border-bottom: 60px solid var(--accent-blue);
+      border-right: 60px solid transparent;
+    }
 
-    .header {
+    .top-banner {
       position: relative;
+      height: 220px;
+      background: linear-gradient(135deg, #0b3b6f 0%, #0058a3 55%, #0088cc 100%);
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 20px;
-      min-height: 72px;
-    }
-    .brand-logo img { height: 70px; width: auto; display: block; }
-
-    .partner-logo.partner-right img {
-      height: 65px; max-width: 180px; width: auto; object-fit: contain; display: block;
-    }
-    .partner-logo.partner-center {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      top: 0;
-    }
-    .partner-logo.partner-center img {
-      height: 65px; max-width: 180px; width: auto; object-fit: contain; display: block;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      z-index: 3;
+      padding: 24px 40px 20px;
+      text-align: center;
     }
 
-    .body-content {
+    .banner-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 6px;
+      min-height: 56px;
+    }
+    .banner-logos img { height: 56px; max-width: 180px; object-fit: contain; display: block; }
+    .banner-logos .brand-logo img { height: 62px; }
+
+    .banner-title {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 2.4rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .banner-subtitle {
+      color: #cfe8ff;
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .main-content {
+      position: relative;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding-bottom: 6px;
+      padding: 16px 64px 8px;
+      z-index: 3;
     }
 
-    .intro-text { font-size: 20px; color: var(--text-dark); margin-bottom: 8px; font-weight: 400; }
-    .recipient-name { font-size: 46px; font-weight: 700; color: var(--primary-blue); margin-bottom: 12px; letter-spacing: -0.02em; line-height: 1.15; }
-    .completion-text { font-size: 20px; color: var(--text-dark); margin-bottom: 8px; font-weight: 400; }
-    .course-title { font-size: 34px; font-weight: 700; color: var(--primary-blue); margin-bottom: 12px; letter-spacing: -0.01em; line-height: 1.25; }
-    .offered-by { font-size: 17px; line-height: 1.45; color: var(--text-dark); }
+    .intro-text { font-size: 15px; color: var(--text-muted); margin-bottom: 4px; }
+    .recipient-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 54px;
+      color: var(--deep-blue);
+      line-height: 1.1;
+      margin: 4px 0 8px;
+    }
+    .name-underline {
+      width: 420px;
+      border-top: 2px solid var(--primary-blue);
+      margin: 0 auto 14px;
+    }
+    .completion-text { font-size: 14px; color: var(--text-muted); margin-bottom: 4px; }
+    .course-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary-blue);
+      margin-bottom: 8px;
+      line-height: 1.3;
+      max-width: 720px;
+    }
+    .offered-by {
+      font-size: 13.5px;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
 
-    /* Bottom 25% (1/4) */
     .bottom-section {
       position: relative;
-      height: 25%;
+      height: 150px;
       width: 100%;
-      border-top: 1px solid var(--divider-gray);
-      padding: 10px 64px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 0 64px 12px;
       gap: 16px;
-      z-index: 1;
-      background: #ffffff;
+      z-index: 3;
+      background: transparent;
     }
 
     .instructor-info {
@@ -146,23 +201,26 @@
       align-items: flex-start;
       justify-content: flex-end;
       text-align: left;
-      font-size: 14px;
-      line-height: 1.35;
+      font-size: 13px;
+      line-height: 1.4;
       color: var(--text-dark);
       flex: 1;
       height: 100%;
-      padding-bottom: 2px;
+      padding-bottom: 4px;
     }
-    html[dir="rtl"] .instructor-info {
-      text-align: right;
-    }
+    html[dir="rtl"] .instructor-info { text-align: right; }
 
     .signature-img {
-      height: 95px;
-      max-width: 240px;
+      height: 62px;
+      max-width: 200px;
       object-fit: contain;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
       display: block;
+    }
+    .sig-line {
+      width: 190px;
+      border-top: 1.5px solid var(--text-dark);
+      margin-bottom: 4px;
     }
 
     .qr-section {
@@ -176,30 +234,27 @@
       height: 100%;
     }
     #qrcode {
-      width: 96px;
-      height: 96px;
+      width: 92px;
+      height: 92px;
       background: #fff;
       padding: 3px;
-      border: 1px solid #e4e7ec;
+      border: 1px solid var(--border-gray);
     }
     .qr-caption { font-size: 10px; color: var(--text-muted); }
-    .cert-id { font-size: 11px; color: var(--text-muted); letter-spacing: 0.01em; direction: ltr; }
+    .cert-id { font-size: 10.5px; color: var(--text-muted); direction: ltr; }
 
     .date-info {
       text-align: right;
-      font-size: 16px;
+      font-size: 14px;
       line-height: 1.4;
       color: var(--text-dark);
       flex: 1;
       align-self: flex-end;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
     }
-    html[dir="rtl"] .date-info {
-      text-align: left;
-    }
+    html[dir="rtl"] .date-info { text-align: left; }
     .date-info .date-value { font-weight: 700; }
 
-    /* Embed mode (used by bulk ZIP export iframe) */
     body.embed-mode {
       padding: 0;
       margin: 0;
@@ -237,7 +292,9 @@
         print_btn: "🖨️ Print / Save as PDF",
         download_btn: "📥 Download as Image",
         close_btn: "Close",
-        intro: "This certificate is awarded to",
+        banner_title: "Certificate",
+        banner_subtitle: "Of Achievement",
+        intro: "This is proudly presented to",
         completed: "for successfully completing",
         offered_by: (partner) => `offered by ${partner}<br />through the Cyberixa Training Sector.`,
         default_partner: "Cyberixa Training Sector",
@@ -257,7 +314,9 @@
         print_btn: "🖨️ طباعة / حفظ PDF",
         download_btn: "📥 تحميل كصورة",
         close_btn: "إغلاق",
-        intro: "تمنح هذه الشهادة إلى",
+        banner_title: "شهادة",
+        banner_subtitle: "إنجاز",
+        intro: "تمنح هذه الشهادة بكل فخر إلى",
         completed: "لإتمامه بنجاح دورة",
         offered_by: (partner) => `مقدمة من ${partner}<br />من خلال Cyberixa Training Sector.`,
         default_partner: "Cyberixa Training Sector",
@@ -291,9 +350,7 @@
     const embedMode = params.get('embed') === '1';
     const root = document.getElementById('root');
 
-    if (embedMode) {
-      document.body.classList.add('embed-mode');
-    }
+    if (embedMode) document.body.classList.add('embed-mode');
 
     if (!id) {
       root.innerHTML = `<p style="color:#e74c3c;font-size:1.2rem;">${t.no_id}</p>`;
@@ -318,9 +375,9 @@
         const partner1Logo = data.partner_logo || '';
         const partner2Logo = data.partner2_logo || '';
 
-        const partnerLogoHtml = `
-          ${partner1Logo ? `<div class="partner-logo partner-right"><img src="${partner1Logo}" alt="Partner 1 Logo" crossorigin="anonymous"></div>` : ''}
-          ${partner2Logo ? `<div class="partner-logo partner-center"><img src="${partner2Logo}" alt="Partner 2 Logo" crossorigin="anonymous"></div>` : ''}
+        const partnerLogosHtml = `
+          ${partner1Logo ? `<img src="${partner1Logo}" alt="Partner 1 Logo" crossorigin="anonymous">` : ''}
+          ${partner2Logo ? `<img src="${partner2Logo}" alt="Partner 2 Logo" crossorigin="anonymous">` : ''}
         `;
 
         const displayPartnerText = partner2Name
@@ -343,47 +400,37 @@
           ${actionsHtml}
 
           <div class="certificate" id="certificate">
-            <svg class="wave-bg" viewBox="0 0 1050 260" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-              <g opacity="0.22" stroke="#98a2b3" stroke-width="0.9">
-                <path d="M-20 180 C 180 40, 420 190, 620 60 C 780 -40, 920 140, 1080 180" />
-                <path d="M-20 168 C 185 32, 425 182, 625 52 C 785 -46, 925 130, 1080 168" />
-                <path d="M-20 156 C 190 24, 430 174, 630 44 C 790 -52, 930 120, 1080 156" />
-                <path d="M-20 144 C 195 16, 435 166, 635 36 C 795 -58, 935 110, 1080 144" />
-                <path d="M-20 132 C 200 8, 440 158, 640 28 C 800 -64, 940 100, 1080 132" />
-                <path d="M-20 120 C 205 0, 445 150, 645 20 C 805 -70, 945 90, 1080 120" />
-                <path d="M-20 108 C 210 -8, 450 142, 650 12 C 810 -76, 950 80, 1080 108" />
-                <path d="M-20 96 C 215 -16, 455 134, 655 4 C 815 -82, 955 70, 1080 96" />
-                <path d="M-20 84 C 220 -24, 460 126, 660 -4 C 820 -88, 960 60, 1080 84" />
-                <path d="M-20 72 C 225 -32, 465 118, 665 -12 C 825 -94, 965 50, 1080 72" />
-                <path d="M-20 60 C 230 -40, 470 110, 670 -20 C 830 -100, 970 40, 1080 60" />
-                <path d="M-20 48 C 235 -48, 475 102, 675 -28 C 835 -106, 975 30, 1080 48" />
-              </g>
-            </svg>
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
 
-            <!-- TOP 3/4 SECTION -->
-            <div class="top-section">
-              <div class="header">
+            <div class="top-banner">
+              <div class="banner-logos">
                 <div class="brand-logo">
                   <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
                 </div>
-                ${partnerLogoHtml}
+                ${partnerLogosHtml}
               </div>
-
-              <div class="body-content">
-                <p class="intro-text">${t.intro}</p>
-                <h1 class="recipient-name">${escapeHtml(data.name)}</h1>
-                <p class="completion-text">${t.completed}</p>
-                <h2 class="course-title">${escapeHtml(data.course)}</h2>
-                <p class="offered-by">
-                  ${t.offered_by(displayPartnerText)}
-                </p>
-              </div>
+              <h1 class="banner-title">${t.banner_title}</h1>
+              <div class="banner-subtitle">${t.banner_subtitle}</div>
             </div>
 
-            <!-- BOTTOM 1/4 SECTION -->
+            <div class="main-content">
+              <p class="intro-text">${t.intro}</p>
+              <div class="recipient-name">${escapeHtml(data.name)}</div>
+              <div class="name-underline"></div>
+              <p class="completion-text">${t.completed}</p>
+              <h2 class="course-title">${escapeHtml(data.course)}</h2>
+              <p class="offered-by">
+                ${t.offered_by(displayPartnerText)}
+              </p>
+            </div>
+
             <div class="bottom-section">
               <div class="instructor-info">
                 ${signatureHtml}
+                <div class="sig-line"></div>
                 <div><strong>Cyberixa</strong></div>
                 <div>${t.sig1}</div>
                 <div>${t.sig2}</div>
@@ -406,9 +453,9 @@
         const verifyUrl = t.verify_url(certId);
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 96,
-          height: 96,
-          colorDark: "#0058a3",
+          width: 92,
+          height: 92,
+          colorDark: "#0b3b6f",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
         });
