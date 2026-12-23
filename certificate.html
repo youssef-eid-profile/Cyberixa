@@ -65,7 +65,6 @@
       overflow: hidden;
     }
 
-    /* Outer gold dots on navy border */
     .corner-dot {
       position: absolute;
       width: 9px;
@@ -79,7 +78,6 @@
     .dot-bl { bottom: 7px; left: 7px; }
     .dot-br { bottom: 7px; right: 7px; }
 
-    /* Inner cream sheet with double gold frame and concave corner notches */
     .paper {
       position: relative;
       flex: 1;
@@ -88,12 +86,11 @@
       border-radius: 4px;
       display: flex;
       flex-direction: column;
-      padding: 26px 58px 22px;
+      padding: 20px 58px 16px;
       overflow: hidden;
       z-index: 2;
     }
 
-    /* Inner thin gold frame */
     .paper::before {
       content: '';
       position: absolute;
@@ -103,7 +100,6 @@
       z-index: 1;
     }
 
-    /* Concave corner cutouts (gold quarter-circles) */
     .corner-cut {
       position: absolute;
       width: 56px;
@@ -136,7 +132,6 @@
       box-shadow: inset 2px 2px 0 var(--gold);
     }
 
-    /* Content column */
     .content {
       position: relative;
       z-index: 2;
@@ -145,16 +140,25 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
+      justify-content: space-between;
+      padding: 2px 0;
     }
 
-    /* Top logos (no white boxes, transparent) */
+    /* Top group */
+    .top-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
     .logos-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 26px;
       height: 54px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
     .logos-row img {
       height: 46px;
@@ -164,14 +168,13 @@
       display: block;
     }
 
-    /* Title */
     .cert-title {
       font-family: 'Cormorant Garamond', serif;
       font-weight: 600;
       font-size: 3.2rem;
       color: var(--navy);
       line-height: 1.05;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .cert-subtitle {
@@ -180,45 +183,59 @@
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 700;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    /* Recipient name */
     .recipient-name {
       font-family: 'Great Vibes', cursive;
       font-size: 62px;
       color: var(--navy);
       line-height: 1.05;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
     .gold-divider {
       width: 520px;
       max-width: 80%;
       border-top: 1.5px solid var(--gold);
-      margin: 6px auto 14px;
+      margin: 4px auto 10px;
     }
 
-    /* Description */
+    /* Middle description — vertically centered naturally by space-between */
+    .middle-desc {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 4px 0;
+    }
+
     .completion-desc {
-      font-size: 1rem;
+      font-size: 1.1rem;
       color: var(--text-dark);
-      line-height: 1.9;
+      line-height: 2.4;
       max-width: 680px;
       margin: 0 auto;
       text-align: center;
     }
     .completion-desc strong { color: var(--navy); }
 
-    /* Footer pinned closer to bottom, balanced */
+    /* Footer anchored at bottom of content */
+    .footer-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
     .footer-row {
-      margin-top: auto;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       width: 100%;
       gap: 18px;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
     }
 
     .sig-col {
@@ -228,11 +245,11 @@
       align-items: center;
       justify-content: flex-end;
       text-align: center;
-      min-height: 110px;
+      min-height: 96px;
     }
     .signature-img {
-      height: 62px;
-      max-width: 180px;
+      height: 58px;
+      max-width: 170px;
       object-fit: contain;
       margin-bottom: 2px;
       display: block;
@@ -423,40 +440,46 @@
               <div class="corner-cut cut-br"></div>
 
               <div class="content">
-                <div class="logos-row">
-                  <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
-                  ${partnerLogosHtml}
+                <div class="top-group">
+                  <div class="logos-row">
+                    <img src="images/logo.png" alt="Cyberixa Logo" crossorigin="anonymous" onerror="this.style.display='none'">
+                    ${partnerLogosHtml}
+                  </div>
+
+                  <div class="cert-title">${t.cert_title}</div>
+                  <div class="cert-subtitle">${t.cert_subtitle}</div>
+
+                  <div class="recipient-name">${escapeHtml(data.name)}</div>
+                  <div class="gold-divider"></div>
                 </div>
 
-                <div class="cert-title">${t.cert_title}</div>
-                <div class="cert-subtitle">${t.cert_subtitle}</div>
-
-                <div class="recipient-name">${escapeHtml(data.name)}</div>
-                <div class="gold-divider"></div>
-
-                <p class="completion-desc">${t.completion_desc(courseSafe)}</p>
-
-                <div class="footer-row">
-                  <div class="sig-col">
-                    ${signatureHtml}
-                    <div class="sig-line"></div>
-                    <div class="sig-role">${t.sig_label_left}</div>
-                  </div>
-
-                  <div class="qr-col">
-                    <div id="qrcode"></div>
-                    <div class="qr-caption">${t.scan_verify}</div>
-                  </div>
-
-                  <div class="sig-col">
-                    <div class="sig-line"></div>
-                    <div class="sig-role">${t.sig_label_right}</div>
-                  </div>
+                <div class="middle-desc">
+                  <p class="completion-desc">${t.completion_desc(courseSafe)}</p>
                 </div>
 
-                <div class="meta-line">
-                  <span>${t.cert_id_label} <strong>${escapeHtml(certId)}</strong></span>
-                  <span>${t.issue_date_label} <strong>${escapeHtml(dateStr)}</strong></span>
+                <div class="footer-wrap">
+                  <div class="footer-row">
+                    <div class="sig-col">
+                      ${signatureHtml}
+                      <div class="sig-line"></div>
+                      <div class="sig-role">${t.sig_label_left}</div>
+                    </div>
+
+                    <div class="qr-col">
+                      <div id="qrcode"></div>
+                      <div class="qr-caption">${t.scan_verify}</div>
+                    </div>
+
+                    <div class="sig-col">
+                      <div class="sig-line"></div>
+                      <div class="sig-role">${t.sig_label_right}</div>
+                    </div>
+                  </div>
+
+                  <div class="meta-line">
+                    <span>${t.cert_id_label} <strong>${escapeHtml(certId)}</strong></span>
+                    <span>${t.issue_date_label} <strong>${escapeHtml(dateStr)}</strong></span>
+                  </div>
                 </div>
               </div>
             </div>
