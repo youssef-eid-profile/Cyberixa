@@ -13,17 +13,17 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
     :root {
-      --navy: #14224a;
+      --navy: #1b2751;
       --gold: #c5a25d;
       --gold-light: #d9bc82;
-      --gold-soft: #e8d6ae;
+      --gold-soft: #eadcb9;
       --text-dark: #1d2939;
       --text-muted: #475467;
     }
@@ -38,8 +38,8 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
-      gap: 14px;
+      padding: 18px;
+      gap: 12px;
     }
     html[dir="rtl"] body {
       font-family: 'Alexandria', 'Inter', sans-serif;
@@ -59,60 +59,84 @@
       width: 1050px;
       height: 740px;
       background: var(--navy);
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
       display: flex;
       overflow: hidden;
     }
 
+    /* Outer gold dots on navy border */
+    .corner-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      border-radius: 50%;
+      z-index: 6;
+    }
+    .dot-tl { top: 7px; left: 7px; }
+    .dot-tr { top: 7px; right: 7px; }
+    .dot-bl { bottom: 7px; left: 7px; }
+    .dot-br { bottom: 7px; right: 7px; }
+
+    /* Inner cream sheet with double gold frame and concave corner notches */
     .paper {
       position: relative;
       flex: 1;
       background: #fffdf8;
       border: 2px solid var(--gold);
-      border-radius: 6px;
+      border-radius: 4px;
       display: flex;
       flex-direction: column;
-      padding: 22px 48px 18px;
+      padding: 26px 58px 22px;
       overflow: hidden;
+      z-index: 2;
     }
 
+    /* Inner thin gold frame */
     .paper::before {
       content: '';
       position: absolute;
-      inset: 8px;
+      inset: 10px;
       border: 1px solid var(--gold-soft);
       pointer-events: none;
       z-index: 1;
     }
 
-    .corner-dot {
+    /* Concave corner cutouts (gold quarter-circles) */
+    .corner-cut {
       position: absolute;
-      width: 10px;
-      height: 10px;
-      background: var(--gold);
-      border-radius: 50%;
-      z-index: 5;
+      width: 56px;
+      height: 56px;
+      z-index: 3;
+      pointer-events: none;
     }
-    .dot-tl { top: 6px; left: 6px; }
-    .dot-tr { top: 6px; right: 6px; }
-    .dot-bl { bottom: 6px; left: 6px; }
-    .dot-br { bottom: 6px; right: 6px; }
-
-    .notch {
-      position: absolute;
-      width: 46px;
-      height: 46px;
-      border: 2px solid var(--gold);
+    .cut-tl {
+      top: -2px; left: -2px;
       background: var(--navy);
-      z-index: 4;
-      border-radius: 12px;
+      border-bottom-right-radius: 56px;
+      box-shadow: inset -2px -2px 0 var(--gold);
     }
-    .notch-tl { top: -23px; left: -23px; }
-    .notch-tr { top: -23px; right: -23px; }
-    .notch-bl { bottom: -23px; left: -23px; }
-    .notch-br { bottom: -23px; right: -23px; }
+    .cut-tr {
+      top: -2px; right: -2px;
+      background: var(--navy);
+      border-bottom-left-radius: 56px;
+      box-shadow: inset 2px -2px 0 var(--gold);
+    }
+    .cut-bl {
+      bottom: -2px; left: -2px;
+      background: var(--navy);
+      border-top-right-radius: 56px;
+      box-shadow: inset -2px 2px 0 var(--gold);
+    }
+    .cut-br {
+      bottom: -2px; right: -2px;
+      background: var(--navy);
+      border-top-left-radius: 56px;
+      box-shadow: inset 2px 2px 0 var(--gold);
+    }
 
+    /* Content column */
     .content {
       position: relative;
       z-index: 2;
@@ -120,23 +144,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;   /* vertical center for the whole middle block */
       text-align: center;
-      padding: 2px 16px 0;
     }
 
-    /* Logos */
+    /* Top logos (no white boxes, transparent) */
     .logos-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      margin-bottom: 4px;
-      min-height: 46px;
+      gap: 26px;
+      height: 54px;
+      margin-bottom: 10px;
     }
     .logos-row img {
-      height: 48px;
-      max-width: 160px;
+      height: 46px;
+      max-width: 150px;
       width: auto;
       object-fit: contain;
       display: block;
@@ -145,63 +167,60 @@
     /* Title */
     .cert-title {
       font-family: 'Cormorant Garamond', serif;
-      font-weight: 700;
-      font-size: 3.1rem;
+      font-weight: 600;
+      font-size: 3.2rem;
       color: var(--navy);
-      line-height: 1.1;
-      margin-top: 2px;
+      line-height: 1.05;
+      margin-top: 4px;
     }
 
     .cert-subtitle {
-      font-size: 0.85rem;
-      letter-spacing: 2.8px;
+      font-size: 0.82rem;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 700;
-      margin-top: 6px;
+      margin-top: 10px;
     }
 
     /* Recipient name */
     .recipient-name {
       font-family: 'Great Vibes', cursive;
-      font-size: 60px;
+      font-size: 62px;
       color: var(--navy);
-      line-height: 1.1;
+      line-height: 1.05;
       margin-top: 6px;
-      text-align: center;
     }
 
     .gold-divider {
-      width: 600px;
-      max-width: 85%;
+      width: 520px;
+      max-width: 80%;
       border-top: 1.5px solid var(--gold);
-      margin: 6px auto 12px;
+      margin: 6px auto 14px;
     }
 
     /* Description */
     .completion-desc {
-      font-size: 1.15rem;
+      font-size: 1rem;
       color: var(--text-dark);
-      line-height: 2.2;          /* line spacing between 2 and 2.5 */
-      max-width: 760px;
+      line-height: 1.9;
+      max-width: 680px;
       margin: 0 auto;
-      text-align: center;        /* centered text */
+      text-align: center;
     }
-    .completion-desc strong {
-      color: var(--navy);
-    }
+    .completion-desc strong { color: var(--navy); }
 
-    .spacer { flex: 1; min-height: 6px; }
-
-    /* Footer signatures */
+    /* Footer pinned closer to bottom, balanced */
     .footer-row {
+      margin-top: auto;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       width: 100%;
       gap: 18px;
-      margin-bottom: 6px;
+      padding-bottom: 6px;
     }
+
     .sig-col {
       flex: 1;
       display: flex;
@@ -209,26 +228,26 @@
       align-items: center;
       justify-content: flex-end;
       text-align: center;
+      min-height: 110px;
     }
     .signature-img {
       height: 62px;
-      max-width: 190px;
+      max-width: 180px;
       object-fit: contain;
       margin-bottom: 2px;
       display: block;
     }
     .sig-line {
-      width: 200px;
+      width: 190px;
       border-top: 1.5px solid var(--navy);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
     .sig-role {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    /* QR centered */
     .qr-col {
       flex: 1;
       display: flex;
@@ -238,48 +257,37 @@
       gap: 2px;
     }
     #qrcode {
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       background: #fff;
       padding: 2px;
-      border: 1px solid #e2d8c3;
+      border: 1px solid var(--gold-soft);
     }
     .qr-caption {
       font-size: 9px;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
-    /* Bottom meta line */
     .meta-line {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 36px;
-      font-size: 0.85rem;
+      gap: 40px;
+      font-size: 0.82rem;
       color: var(--navy);
-      margin-top: 2px;
-      padding-bottom: 2px;
+      margin-top: 4px;
       width: 100%;
     }
-    .meta-line span strong {
-      font-weight: 700;
-    }
+    .meta-line strong { font-weight: 700; }
 
     /* Embed mode */
     body.embed-mode {
-      padding: 0;
-      margin: 0;
-      background: #ffffff;
-      gap: 0;
-      justify-content: flex-start;
-      align-items: flex-start;
+      padding: 0; margin: 0; background: #fff; gap: 0;
+      justify-content: flex-start; align-items: flex-start;
     }
     body.embed-mode .actions { display: none; }
-    body.embed-mode .certificate {
-      box-shadow: none;
-      margin: 0;
-    }
+    body.embed-mode .certificate { box-shadow: none; margin: 0; }
 
     @media print {
       body { background: none; padding: 0; gap: 0; }
@@ -291,7 +299,7 @@
 </head>
 <body>
 
-  <div id="root" style="display:flex;flex-direction:column;align-items:center;gap:14px;"></div>
+  <div id="root" style="display:flex;flex-direction:column;align-items:center;gap:12px;"></div>
 
   <script>
     const translations = {
@@ -377,7 +385,6 @@
         }
 
         const dateStr = data.date || new Date().toISOString().slice(0, 10);
-
         const partner1Logo = data.partner_logo || '';
         const partner2Logo = data.partner2_logo || '';
 
@@ -410,10 +417,10 @@
             <div class="corner-dot dot-br"></div>
 
             <div class="paper">
-              <div class="notch notch-tl"></div>
-              <div class="notch notch-tr"></div>
-              <div class="notch notch-bl"></div>
-              <div class="notch notch-br"></div>
+              <div class="corner-cut cut-tl"></div>
+              <div class="corner-cut cut-tr"></div>
+              <div class="corner-cut cut-bl"></div>
+              <div class="corner-cut cut-br"></div>
 
               <div class="content">
                 <div class="logos-row">
@@ -428,8 +435,6 @@
                 <div class="gold-divider"></div>
 
                 <p class="completion-desc">${t.completion_desc(courseSafe)}</p>
-
-                <div class="spacer"></div>
 
                 <div class="footer-row">
                   <div class="sig-col">
@@ -461,9 +466,9 @@
         const verifyUrl = t.verify_url(certId);
         new QRCode(document.getElementById("qrcode"), {
           text: verifyUrl,
-          width: 76,
-          height: 76,
-          colorDark: "#14224a",
+          width: 82,
+          height: 82,
+          colorDark: "#1b2751",
           colorLight: "#ffffff",
           correctLevel: QRCode.CorrectLevel.H
         });
