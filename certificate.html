@@ -69,7 +69,7 @@
 
     /* Enlarged logos */
     .logos-row {
-      top: 56px;
+      top: 52px;
       height: 64px;
       display: flex;
       align-items: center;
@@ -85,14 +85,14 @@
     }
 
     .cert-title {
-      top: 156px;
+      top: 150px;
       font-family: 'Marcellus', serif;
       font-size: 50px;
       line-height: 64px;
     }
 
     .cert-subtitle {
-      top: 232px;
+      top: 226px;
       font-size: 16px;
       font-weight: 500;
       line-height: 24px;
@@ -101,7 +101,7 @@
     }
 
     .recipient-name {
-      top: 270px;
+      top: 264px;
       height: 108px;
       line-height: 108px;
       font-family: 'Alex Brush', 'Aref Ruqaa', cursive;
@@ -111,78 +111,63 @@
 
     .gold-divider {
       position: absolute;
-      top: 384px;
+      top: 378px;
       left: 233px;
       width: 657px;
       height: 2px;
       background: var(--gold);
     }
 
-    /* New description block */
+    /* Description block */
     .completion-block {
-      top: 404px;
+      top: 396px;
       left: 221px;
       width: 681px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
-    .completion-line {
-      font-size: 15px;
-      line-height: 22px;
-      color: var(--ink);
-    }
-    .completion-course {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 28px;
-      color: var(--ink);
-    }
-    .completion-offered {
-      font-size: 15px;
-      line-height: 22px;
-      color: var(--ink);
-    }
-    .completion-through {
-      font-size: 14px;
-      line-height: 20px;
-      color: var(--ink);
-    }
+    .completion-line { font-size: 15px; line-height: 22px; color: var(--ink); }
+    .completion-course { font-size: 20px; font-weight: 700; line-height: 28px; color: var(--ink); }
+    .completion-offered { font-size: 15px; line-height: 22px; color: var(--ink); }
+    .completion-through { font-size: 14px; line-height: 20px; color: var(--ink); }
 
     html[dir="rtl"] .recipient-name { font-size: 58px; }
 
-    /* Signatures — text under the line only, no text above */
+    /* Signatures */
     .sig-col {
       position: absolute;
-      top: 540px;
-      width: 260px;
+      top: 500px;
+      width: 320px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    .sig-start { inset-inline-start: 160px; }
-    .sig-end   { inset-inline-end: 161px; }
+    .sig-start { inset-inline-start: 130px; }
+    .sig-end   { inset-inline-end: 131px; }
 
     .sig-space {
-      height: 70px;
+      height: 120px;
       width: 100%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
     .signature-img {
-      max-height: 66px;
-      max-width: 200px;
+      max-height: 115px;
+      max-width: 300px;
+      width: auto;
+      height: auto;
       object-fit: contain;
       display: block;
     }
 
     .sig-line {
-      width: 190px;
+      width: 220px;
       height: 2px;
       background: var(--gold);
-      margin: 8px 0 10px;
+      margin: 6px 0 10px;
     }
 
     .sig-text {
@@ -196,7 +181,7 @@
     /* Seal */
     .seal {
       position: absolute;
-      top: 536px;
+      top: 530px;
       left: 497px;
       width: 129px;
       height: 129px;
@@ -208,7 +193,7 @@
     .seal-year { top: 79px; font-size: 9px; line-height: 13px; }
 
     .meta-line {
-      top: 696px;
+      top: 700px;
       display: flex;
       justify-content: center;
       gap: 50px;
@@ -217,11 +202,11 @@
     }
     .meta-line span { display: flex; gap: 16px; }
 
-    /* QR code (top corner) */
+    /* QR code */
     .qr-box {
       position: absolute;
-      top: 64px;
-      inset-inline-end: 112px;
+      top: 60px;
+      inset-inline-end: 108px;
       width: 78px;
       display: flex;
       flex-direction: column;
