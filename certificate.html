@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Marcellus&family=Alex+Brush&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Marcellus&family=Alex+Brush&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -91,6 +91,14 @@
       line-height: 64px;
     }
 
+    /* Arabic serif title matching Marcellus style */
+    html[dir="rtl"] .cert-title {
+      font-family: 'Amiri', 'Aref Ruqaa', serif;
+      font-size: 46px;
+      line-height: 64px;
+      font-weight: 700;
+    }
+
     .cert-subtitle {
       top: 226px;
       font-size: 16px;
@@ -98,6 +106,11 @@
       line-height: 24px;
       text-transform: uppercase;
       color: var(--gold-dark);
+    }
+    html[dir="rtl"] .cert-subtitle {
+      font-family: 'Alexandria', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
     }
 
     .recipient-name {
@@ -131,6 +144,16 @@
     .completion-course { font-size: 20px; font-weight: 700; line-height: 28px; color: var(--ink); }
     .completion-offered { font-size: 15px; line-height: 22px; color: var(--ink); }
     .completion-through { font-size: 14px; line-height: 20px; color: var(--ink); }
+
+    html[dir="rtl"] .completion-line,
+    html[dir="rtl"] .completion-offered,
+    html[dir="rtl"] .completion-through {
+      font-family: 'Alexandria', sans-serif;
+    }
+    html[dir="rtl"] .completion-course {
+      font-family: 'Alexandria', sans-serif;
+      direction: ltr;
+    }
 
     html[dir="rtl"] .recipient-name { font-size: 58px; }
 
@@ -175,6 +198,9 @@
       color: var(--ink);
       white-space: nowrap;
     }
+    html[dir="rtl"] .sig-text {
+      font-family: 'Alexandria', sans-serif;
+    }
 
     /* Seal */
     .seal {
@@ -199,6 +225,9 @@
       line-height: 20px;
     }
     .meta-line span { display: flex; gap: 16px; }
+    html[dir="rtl"] .meta-line {
+      font-family: 'Alexandria', sans-serif;
+    }
 
     /* QR code */
     .qr-box {
@@ -212,6 +241,7 @@
     }
     #qrcode { width: 70px; height: 70px; }
     .qr-caption { font-size: 9px; margin-top: 3px; white-space: nowrap; }
+    html[dir="rtl"] .qr-caption { font-family: 'Alexandria', sans-serif; }
 
     /* Embed mode */
     body.embed-mode {
